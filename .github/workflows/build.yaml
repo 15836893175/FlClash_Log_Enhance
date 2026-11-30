@@ -203,12 +203,12 @@ jobs:
             echo 'No Go tests found in core/; the test step would pass vacuously.' >&2
             exit 1
           fi
-          test -z "$(gofmt -l ./*.go ./cmd ./mobile ./platform ./timezone ./tun)" || {
-            gofmt -l ./*.go ./cmd ./mobile ./platform ./timezone ./tun >&2
+          test -z "$(gofmt -l ./*.go ./cmd ./history ./mobile ./platform ./timezone ./tun)" || {
+            gofmt -l ./*.go ./cmd ./history ./mobile ./platform ./timezone ./tun >&2
             exit 1
           }
-          go test -count=1 .
-          go vet . ./cmd/...
+          go test -count=1 . ./history
+          go vet . ./cmd/... ./history
           GOOS=linux go vet ./platform
 
       - name: Validate the Android core library

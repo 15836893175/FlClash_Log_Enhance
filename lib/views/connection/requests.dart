@@ -4,16 +4,19 @@ import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/core/controller.dart';
 import 'package:fl_clash/core/method.dart';
 import 'package:fl_clash/enum/enum.dart';
+import 'package:fl_clash/features/connection/request_history_detail.dart';
 import 'package:fl_clash/features/features.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/state.dart';
+import 'package:fl_clash/ui/icons/icons.dart';
 import 'package:fl_clash/widgets/widgets.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'connection_poller.dart';
 import 'http_capture.dart';
+import 'request_history.dart';
 import 'requests_detail_pane.dart';
 
 export 'requests_detail_pane.dart' show RequestsSegment;
@@ -68,6 +71,7 @@ class _RequestsViewState extends ConsumerState<RequestsView>
   final _httpFeed = HttpRequestFeed();
   final _httpFilters = httpFilters();
   final _httpSelected = ValueNotifier<int?>(null);
+  late final _history = RequestHistoryController(() => _core);
   List<MitmExchangeSummary>? _httpOffered;
   var _httpRuns = 0;
 
@@ -104,6 +108,7 @@ class _RequestsViewState extends ConsumerState<RequestsView>
         !_showsHttp(ref.read(patchClashConfigProvider))) {
       _segment = RequestsSegment.connections;
     }
+    if (_segment == RequestsSegment.history) _history.open();
     ref.listenManual(patchClashConfigProvider.select(_showsHttp), (_, shows) {
       if (!shows && _segment == RequestsSegment.http) {
         _setSegment(RequestsSegment.connections);
@@ -200,6 +205,7 @@ class _RequestsViewState extends ConsumerState<RequestsView>
     _httpFeed.dispose();
     _httpFilters.dispose();
     _httpSelected.dispose();
+    _history.dispose();
     super.dispose();
   }
 
@@ -313,6 +319,8 @@ class _RequestsViewState extends ConsumerState<RequestsView>
         _setDnsQueries(ref.read(dnsQueriesProvider).list);
       case RequestsSegment.http:
         unawaited(_readHttp());
+      case RequestsSegment.history:
+        _history.open();
       case RequestsSegment.connections || RequestsSegment.dns:
         break;
     }
@@ -339,6 +347,8 @@ class _RequestsViewState extends ConsumerState<RequestsView>
         _dnsFeed.search(_query);
       case RequestsSegment.http:
         _httpFeed.search(_query);
+      case RequestsSegment.history:
+        _history.search(_query);
     }
   }
 
@@ -372,6 +382,13 @@ class _RequestsViewState extends ConsumerState<RequestsView>
     if (!_split && _sheet == null) {
       _openSheet();
     }
+  }
+
+  void _selectHistory(String id) {
+    _history.selectedId.value = _split && _history.selectedId.value == id
+        ? null
+        : id;
+    _showSelected();
   }
 
   Future<void> _clearDnsCache() async {
@@ -412,6 +429,7 @@ class _RequestsViewState extends ConsumerState<RequestsView>
     final segment = _segment;
     final dnsQuery = _dnsSelected.value;
     final httpId = _httpSelected.value;
+    final historyEntry = _history.selected;
     await showNestedSheet<void>(
       context,
       builder: (context) {
@@ -432,6 +450,7 @@ class _RequestsViewState extends ConsumerState<RequestsView>
             id: httpId!,
             showsConnection: true,
           ),
+          RequestsSegment.history => RequestHistoryDetail(entry: historyEntry!),
         };
       },
     );
@@ -451,12 +470,16 @@ class _RequestsViewState extends ConsumerState<RequestsView>
     if (kept != RequestsSegment.http) {
       _httpSelected.value = null;
     }
+    if (kept != RequestsSegment.history) {
+      _history.selectedId.value = null;
+    }
   }
 
   bool get _hasSelection => switch (_segment) {
     RequestsSegment.connections => _selected.value != null,
     RequestsSegment.dns => _dnsSelected.value != null,
     RequestsSegment.http => _httpSelected.value != null,
+    RequestsSegment.history => _history.selected != null,
   };
 
   void _closeSheet() {
@@ -472,7 +495,7 @@ class _RequestsViewState extends ConsumerState<RequestsView>
     final id = _selected.value;
     if (id != null && _infoOf(id) == null) {
       _selected.value = null;
-      _closeSheet();
+      if (_segment != RequestsSegment.history) _closeSheet();
     }
   }
 
@@ -535,13 +558,24 @@ class _RequestsViewState extends ConsumerState<RequestsView>
       ...switch (_segment) {
         RequestsSegment.connections => [
           PopupMenuItem(
+            label: appLocalizations.historyTitle,
+            section: section,
+            onPressed: () => _setSegment(RequestsSegment.history),
+          ),
+          PopupMenuItem(
             label: appLocalizations.closeActiveConnections,
             danger: true,
-            section: section,
             onPressed: hasActive ? _closeActiveConnections : null,
           ),
         ],
         RequestsSegment.http => const <PopupMenuItem>[],
+        RequestsSegment.history => [
+          PopupMenuItem(
+            label: appLocalizations.historyRetention,
+            section: section,
+            onPressed: () => _history.chooseRetention(context),
+          ),
+        ],
         RequestsSegment.dns => [
           PopupMenuItem(
             label: appLocalizations.clearDnsCache,
@@ -632,6 +666,11 @@ class _RequestsViewState extends ConsumerState<RequestsView>
         ),
       ),
       RequestsSegment.http => _buildHttp(scrollController),
+      RequestsSegment.history => RequestHistoryList(
+        history: _history,
+        scrollController: scrollController,
+        onSelect: _selectHistory,
+      ),
       RequestsSegment.dns => DnsQueryList(
         feed: _dnsFeed,
         filters: _dnsFilters,
@@ -671,9 +710,26 @@ class _RequestsViewState extends ConsumerState<RequestsView>
         ? body
         : TrackerSelection(selected: _selected, onSelect: _select, child: body);
     final header = _buildHeader(showsHttp: showsHttp);
+    final historyFilter = _segment == RequestsSegment.history
+        ? IconButtonData(
+            glyph: AppGlyphs.filter,
+            tooltip: context.appLocalizations.filters,
+            onPressed: () => _history.chooseFilter(context),
+          )
+        : null;
     return Scaffold(
       title: PageLabel.requests.label,
       searchState: AppBarSearchState(onSearch: _search),
+      searchActions: [?historyFilter],
+      iconActions: [
+        ?historyFilter,
+        if (_segment == RequestsSegment.history)
+          IconButtonData(
+            glyph: AppGlyphs.refresh,
+            tooltip: context.appLocalizations.update,
+            onPressed: _history.refresh,
+          ),
+      ],
       header: split ? null : header,
       menuItems: _buildMenuItems(
         hasActive: hasActive,
@@ -721,6 +777,7 @@ class _RequestsViewState extends ConsumerState<RequestsView>
                 rows: _rows,
                 dnsSelected: _dnsSelected,
                 httpSelected: _httpSelected,
+                history: _history,
                 detailTitle: _detailTitle,
                 top: _headerTop,
                 onOpenConnection: _openConnection,
@@ -751,6 +808,7 @@ class _RequestsViewState extends ConsumerState<RequestsView>
                 ),
                 if (showsHttp) (RequestsSegment.http, 'HTTP'),
                 (RequestsSegment.dns, 'DNS'),
+                (RequestsSegment.history, context.appLocalizations.historyTab),
               ],
               value: _segment,
               onChanged: _setSegment,
@@ -764,6 +822,7 @@ class _RequestsViewState extends ConsumerState<RequestsView>
               controller: _httpFilters,
             ),
             RequestsSegment.dns => ConditionFilterRow(controller: _dnsFilters),
+            RequestsSegment.history => RequestHistoryHeader(history: _history),
           },
         ],
       ),

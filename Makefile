@@ -126,15 +126,15 @@ check: hooks-test pub-get fmt-check analyze coverage ## Run CI's dart job: hooks
 ##@ Go core
 
 core-check: ## gofmt, go vet and the Android go vet of the core wrapper, as CI does
-	cd core && files="$$(gofmt -l ./*.go ./cmd ./mobile ./platform ./timezone ./tun)"; \
+	cd core && files="$$(gofmt -l ./*.go ./cmd ./history ./mobile ./platform ./timezone ./tun)"; \
 		test -z "$$files" || { echo "$$files" >&2; exit 1; }
-	cd core && CGO_ENABLED=0 go vet . ./cmd/...
+	cd core && CGO_ENABLED=0 go vet . ./cmd/... ./history
 	cd core && CGO_ENABLED=0 GOOS=linux go vet ./platform
 	cd core && CGO_ENABLED=0 GOOS=android GOARCH=arm64 \
 		go vet "-tags=$$(sed -n 's/^tags: *//p' ../build_config.yaml)" . ./mobile ./tun ./platform
 
 core-test: ## go test the core wrapper without cgo
-	cd core && CGO_ENABLED=0 go test -count=1 .
+	cd core && CGO_ENABLED=0 go test -count=1 . ./history
 
 ##@ Package
 

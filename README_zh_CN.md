@@ -95,19 +95,43 @@ com.follow.clash.action.TOGGLE
 adb shell am start -a com.follow.clash.action.TOGGLE
 ```
 
+### 查询连接历史
+
+打开「请求 → 历史」，在搜索框输入部分域名、目标 IP 或进程名。例如，输入 `codex` 可找到 `Codex.exe` 的连接。需要同时限定域名和进程，或按本地日期、状态缩小范围时，打开「筛选」。点选一条连接即可查看时间线和详细信息。历史保存在应用数据目录下的 `history/request_history.sqlite`，默认保留 30 天。在「更多 → 历史保留设置」中可以调整天数和已结束连接的条数上限，条数填 0 表示不限。两项同时启用时，先达到的限制会淘汰开始时间最早的已结束连接。
+
+其他程序可以在内核运行时通过外部控制器读取同一份历史。在应用中开启「外部控制器」，使用其密钥访问 `GET /history/connections`。下面的 PowerShell 示例从环境变量 `FLCLASH_SECRET` 读取密钥，查询一天内的失败连接。
+
+```powershell
+$headers = @{ Authorization = "Bearer $env:FLCLASH_SECRET" }
+$url = 'http://127.0.0.1:9090/history/connections?from=2026-11-01T00:00:00Z&to=2026-11-02T00:00:00Z&status=failed&limit=100'
+$page = Invoke-RestMethod -Uri $url -Headers $headers
+$page.items
+if ($page.nextCursor) { Invoke-RestMethod -Uri "$url&cursor=$($page.nextCursor)" -Headers $headers }
+```
+
+传入 `q=codex` 可同时搜索域名、目标 IP 和进程名，任一字段包含该文本即可命中。传入 `hostContains=example&processContains=codex` 可要求域名或目标 IP 包含 `example`，同时进程名包含 `codex`。这些条件也可与日期、状态组合使用。
+
+`from` 包含起点，`to` 排除终点，均按连接开始时间筛选，接受带时区的 RFC 3339 时间或 Unix 毫秒。时间中的加号在 URL 中写作 `%2B`。可选的 `host` 精确匹配域名或目标 IP，`process` 精确匹配进程，`status` 接受 `active`、`closed`、`failed`、`interrupted`。首页传入 `includeTotal=true` 即可获得符合筛选条件的总数 `total`。新记录在可用时包含进程路径 `processPath`。每页默认 100 条，最多 500 条，按开始时间倒序。保持筛选条件不变，使用返回的 `nextCursor` 读取下一页，直到游标为空。记录中的时间以 Unix 毫秒表示，流量以字节表示；中断连接的结束时间可能未知。
+
 ## 从源码构建
 
 需要 [Flutter](https://docs.flutter.dev/get-started/install) 3.50（正式版构建使用 3.50.1）、[Go](https://go.dev/dl/) 1.27，
 以及通过 rustup 安装的 [Rust](https://rustup.rs/)。桌面端需要在对应系统上构建，Android 在任意系统上都能构建。
 
 ```bash
-git clone --recursive https://github.com/chen08209/FlClash.git
-cd FlClash
+git clone --recursive --branch codex/request-history https://github.com/15836893175/FlClash_Log_Enhance.git
+cd FlClash_Log_Enhance
 flutter pub get
 dart run tool/package.dart android   # 或 windows、macos、linux
 ```
 
 安装包输出到 `dist/`。Go 内核和 Rust 库会在 Flutter 构建过程中一并编译。
+
+构建此分支的 Windows 正式安装包时，显式指定 `--env stable` 即可关闭右上角的 `PRE` 角标。`--tag` 指定本次发布的版本号。
+
+```powershell
+dart tool/package.dart windows --env stable --tag v0.9.5-history.4 --targets exe
+```
 
 | 平台 | 额外依赖 |
 | --- | --- |

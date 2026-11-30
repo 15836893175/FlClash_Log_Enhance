@@ -4,6 +4,7 @@ package core
 
 import (
 	"errors"
+	"fmt"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -38,6 +39,21 @@ func canReclaim(homeDir string, uid int) bool {
 	}
 	stat, ok := info.Sys().(*syscall.Stat_t)
 	return ok && int(stat.Uid) == uid
+}
+
+func checkHistoryOwner(path string, createdByCore bool) error {
+	info, err := os.Lstat(path)
+	if err != nil {
+		return err
+	}
+	stat, ok := info.Sys().(*syscall.Stat_t)
+	if !info.IsDir() || !ok || info.Mode().Perm()&0022 != 0 {
+		return fmt.Errorf("unsafe request history directory: %s", path)
+	}
+	if int(stat.Uid) != realUid && !(createdByCore && isElevated() && stat.Uid == 0) {
+		return fmt.Errorf("unexpected request history directory owner: %s", path)
+	}
+	return nil
 }
 
 func shouldReclaimEntry(info fs.FileInfo, uid int) bool {

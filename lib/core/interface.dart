@@ -6,6 +6,7 @@ import 'package:fl_clash/models/models.dart';
 
 import 'desktop/model.dart';
 import 'method.dart';
+import 'request_history.dart';
 import 'spill.dart';
 
 /// A method answers its result or throws: a [CoreMethodException] for what the
@@ -341,6 +342,54 @@ abstract class CoreHandlerInterface {
   Future<void> closeConnections() => _command(CoreMethod.connectionCloseAll);
 
   Future<void> resetConnections() => _command(CoreMethod.connectionReset);
+
+  Future<RequestHistoryPage> queryRequestHistory({
+    DateTime? from,
+    DateTime? to,
+    String host = '',
+    String process = '',
+    String q = '',
+    String hostContains = '',
+    String processContains = '',
+    String status = '',
+    String cursor = '',
+    int limit = 100,
+    bool includeTotal = false,
+  }) {
+    return _query(
+      CoreMethod.historyQuery,
+      _cast<RequestHistoryPage>,
+      arguments: {
+        if (from != null) 'from': from.millisecondsSinceEpoch,
+        if (to != null) 'to': to.millisecondsSinceEpoch,
+        if (host.isNotEmpty) 'host': host,
+        if (process.isNotEmpty) 'process': process,
+        if (q.isNotEmpty) 'q': q,
+        if (hostContains.isNotEmpty) 'hostContains': hostContains,
+        if (processContains.isNotEmpty) 'processContains': processContains,
+        if (status.isNotEmpty) 'status': status,
+        if (cursor.isNotEmpty) 'cursor': cursor,
+        if (includeTotal) 'includeTotal': true,
+        'limit': limit,
+      },
+      model: RequestHistoryPage.fromJson,
+    );
+  }
+
+  Future<RequestHistorySettings> getRequestHistorySettings() {
+    return _query(
+      CoreMethod.historySettings,
+      _model(RequestHistorySettings.fromJson),
+    );
+  }
+
+  Future<void> setRequestHistorySettings({
+    required int days,
+    required int maxRecords,
+  }) => _command(
+    CoreMethod.historySetSettings,
+    arguments: {'days': days, 'maxRecords': maxRecords},
+  );
 
   Future<void> clearDnsCache() => _command(CoreMethod.dnsClearCache);
 

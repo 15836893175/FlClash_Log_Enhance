@@ -7,3 +7,7 @@ func initOwnership(homeDir string) {}
 func scheduleReclaimOwnership() {}
 
 func reclaimDirOwnership(path string) {}
+
+func reclaimOwnership(dir string) {}
+
+func checkHistoryOwner(path string, createdByCore bool) error { return nil }

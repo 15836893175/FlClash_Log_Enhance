@@ -292,6 +292,23 @@ void main() {
     await teardownView(tester);
   });
 
+  testWidgets('a bare search finds a process by part of its executable name', (
+    tester,
+  ) async {
+    seedRequests([
+      _tracker(id: 'a', host: 'one.test', process: 'chrome.exe'),
+      _tracker(id: 'b', host: 'two.test', process: 'other.exe'),
+    ]);
+    await pumpRequests(tester);
+    await tester.tap(find.byTooltip('Search'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'CHROM');
+    await tester.pumpAndSettle();
+    expect(targetOf('one.test'), findsOneWidget);
+    expect(targetOf('two.test'), findsNothing);
+    await teardownView(tester);
+  });
+
   testWidgets('a request arriving after mount reaches the list', (
     tester,
   ) async {
@@ -1866,7 +1883,7 @@ void main() {
         for (final item in tester.widgetList<PopupMenu>(find.byType(PopupMenu)))
           for (final entry in item.items) (entry.label, entry.danger),
       ],
-      [('Close all active connections', true)],
+      [('Connection history', false), ('Close all active connections', true)],
     );
 
     await tester.tap(inMenu(find.text('Close all active connections')));
@@ -1898,7 +1915,7 @@ void main() {
     final close = tester
         .widgetList<PopupMenu>(find.byType(PopupMenu))
         .expand((menu) => menu.items)
-        .single;
+        .singleWhere((item) => item.danger);
     expect(close.label, 'Close all active connections');
     expect(close.onPressed, isNull);
     await tester.sendKeyEvent(LogicalKeyboardKey.escape);

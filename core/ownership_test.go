@@ -11,6 +11,19 @@ import (
 	"testing"
 )
 
+func TestHistoryOwnerRequiresCallerDirectoryWithoutSharedWrite(t *testing.T) {
+	dir := t.TempDir()
+	if err := checkHistoryOwner(dir, false); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Chmod(dir, 0770); err != nil {
+		t.Fatal(err)
+	}
+	if err := checkHistoryOwner(dir, false); err == nil {
+		t.Fatal("accepted a group-writable directory for history")
+	}
+}
+
 func TestCanReclaimRequiresADirectoryOwnedByTheCaller(t *testing.T) {
 	homeDir := t.TempDir()
 	uid := os.Getuid()

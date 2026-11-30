@@ -9,6 +9,62 @@ class AppLocalizationsFr extends AppLocalizations {
   AppLocalizationsFr([String locale = 'fr']) : super(locale);
 
   @override
+  String get historyTab => 'Historique';
+
+  @override
+  String historyResultCount(Object count) {
+    return '$count au total';
+  }
+
+  @override
+  String get noConnectionHistory => 'Aucun historique de connexion';
+
+  @override
+  String get historyTitle => 'Historique des connexions';
+
+  @override
+  String get historyFrom => 'Date de début';
+
+  @override
+  String get historyThrough => 'Date de fin';
+
+  @override
+  String get historyMatchHint =>
+      'Saisissez une partie du domaine, de l’IP de destination ou du nom du processus. Par exemple, codex trouve Codex.exe.';
+
+  @override
+  String get historyDateError =>
+      'Saisissez des dates valides au format AAAA-MM-JJ. La date de fin doit être égale ou postérieure à la date de début.';
+
+  @override
+  String get historyRetention => 'Conservation de l’historique';
+
+  @override
+  String get historyDays => 'Durée en jours';
+
+  @override
+  String get historyRetentionHint =>
+      'Saisissez 0 pour ne pas limiter le nombre d’entrées. Dès qu’une limite est atteinte, les connexions terminées les plus anciennes sont supprimées.';
+
+  @override
+  String get historyRetentionError =>
+      'Saisissez entre 1 et 36500 jours et un nombre entier positif ou nul d’entrées.';
+
+  @override
+  String get historyInterrupted => 'Interrompue';
+
+  @override
+  String get previousPage => 'Page précédente';
+
+  @override
+  String get nextPage => 'Page suivante';
+
+  @override
+  String historyPage(Object number) {
+    return 'Page $number';
+  }
+
+  @override
   String get rule => 'Règle';
 
   @override

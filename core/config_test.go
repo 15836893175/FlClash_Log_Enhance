@@ -309,8 +309,8 @@ func TestUpdateConfigServesTheControllerBehindTheSecretItWasGiven(t *testing.T) 
 		t.Fatalf("updateConfig error: %v", err)
 	}
 
-	status := func(authorization string) int {
-		request, _ := http.NewRequest(http.MethodGet, "http://"+address+"/version", nil)
+	status := func(path, authorization string) int {
+		request, _ := http.NewRequest(http.MethodGet, "http://"+address+path, nil)
 		if authorization != "" {
 			request.Header.Set("Authorization", authorization)
 		}
@@ -327,11 +327,17 @@ func TestUpdateConfigServesTheControllerBehindTheSecretItWasGiven(t *testing.T) 
 			time.Sleep(50 * time.Millisecond)
 		}
 	}
-	if got := status(""); got != http.StatusUnauthorized {
-		t.Errorf("without the secret: status %d, want %d", got, http.StatusUnauthorized)
+	if err := startRequestHistory(t.TempDir()); err != nil {
+		t.Fatal(err)
 	}
-	if got := status("Bearer " + secret); got != http.StatusOK {
-		t.Errorf("with the secret: status %d, want %d", got, http.StatusOK)
+	t.Cleanup(stopRequestHistory)
+	for _, path := range []string{"/version", "/history/connections"} {
+		if got := status(path, ""); got != http.StatusUnauthorized {
+			t.Errorf("%s without the secret: status %d, want %d", path, got, http.StatusUnauthorized)
+		}
+		if got := status(path, "Bearer "+secret); got != http.StatusOK {
+			t.Errorf("%s with the secret: status %d, want %d", path, got, http.StatusOK)
+		}
 	}
 }
 

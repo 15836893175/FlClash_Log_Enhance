@@ -39,6 +39,23 @@ class _RecordingCoreHandler extends CoreHandlerInterface {
     calls[method] = arguments;
     final result = switch (method) {
       CoreMethod.coreInitialized => true,
+      CoreMethod.historyQuery => {
+        'items': [
+          {
+            'id': 'stored-1',
+            'host': 'example.test',
+            'destinationIP': '192.0.2.1',
+            'processPath': '/opt/example',
+            'start': 1800000000000,
+            'end': 0,
+            'status': 'interrupted',
+            'upload': 9,
+          },
+        ],
+        'nextCursor': 'cursor',
+        if (arguments is Map && arguments['includeTotal'] == true) 'total': 28,
+      },
+      CoreMethod.historySettings => {'days': 30, 'maxRecords': 0},
       CoreMethod.trafficCurrent ||
       CoreMethod.trafficTotal => {'up': 12, 'down': 34},
       CoreMethod.proxyTestDelay => {
@@ -383,6 +400,45 @@ void main() {
       MitmList.urlRewrite: {1: 'unknown type "x"'},
     });
   });
+
+  test(
+    'connection history shares its filters and limits with the core',
+    () async {
+      final handler = _RecordingCoreHandler();
+      final day = DateTime.utc(2026, 11, 1);
+      final page = await handler.queryRequestHistory(
+        from: day,
+        host: 'example.test',
+        q: 'codex',
+        hostContains: 'example',
+        processContains: 'Codex.exe',
+        includeTotal: true,
+      );
+      expect(handler.calls[CoreMethod.historyQuery], {
+        'from': day.millisecondsSinceEpoch,
+        'host': 'example.test',
+        'q': 'codex',
+        'hostContains': 'example',
+        'processContains': 'Codex.exe',
+        'includeTotal': true,
+        'limit': 100,
+      });
+      final row = page.items.single;
+      expect(row.processPath, '/opt/example');
+      expect(page.total, 28);
+      expect((await handler.queryRequestHistory()).total, isNull);
+      expect(row.destinationIP, '192.0.2.1');
+      expect(row.upload, 9);
+      expect(row.end, isNull);
+      expect(page.nextCursor, 'cursor');
+      expect((await handler.getRequestHistorySettings()).days, 30);
+      await handler.setRequestHistorySettings(days: 60, maxRecords: 1000000);
+      expect(handler.calls[CoreMethod.historySetSettings], {
+        'days': 60,
+        'maxRecords': 1000000,
+      });
+    },
+  );
 
   test('captured requests are listed by connection and read by id', () async {
     final handler = _RecordingCoreHandler();

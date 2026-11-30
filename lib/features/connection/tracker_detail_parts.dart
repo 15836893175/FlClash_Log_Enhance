@@ -191,13 +191,18 @@ class _RailPainter extends CustomPainter {
 /// speed while open.
 class TrackerTrafficSummary extends StatelessWidget {
   final TrackerInfo trackerInfo;
+  final bool showSpeed;
 
-  const TrackerTrafficSummary({super.key, required this.trackerInfo});
+  const TrackerTrafficSummary({
+    super.key,
+    required this.trackerInfo,
+    this.showSpeed = true,
+  });
 
   @override
   Widget build(BuildContext context) {
     final appLocalizations = context.appLocalizations;
-    final active = trackerInfo.isActive;
+    final active = showSpeed && trackerInfo.isActive;
     return Row(
       spacing: 8,
       children: [

@@ -108,6 +108,102 @@ abstract class AppLocalizations {
     Locale('zh'),
   ];
 
+  /// No description provided for @historyTab.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get historyTab;
+
+  /// No description provided for @historyResultCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} total'**
+  String historyResultCount(Object count);
+
+  /// No description provided for @noConnectionHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection history'**
+  String get noConnectionHistory;
+
+  /// No description provided for @historyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection history'**
+  String get historyTitle;
+
+  /// No description provided for @historyFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From date'**
+  String get historyFrom;
+
+  /// No description provided for @historyThrough.
+  ///
+  /// In en, this message translates to:
+  /// **'Through date'**
+  String get historyThrough;
+
+  /// No description provided for @historyMatchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter part of a domain, destination IP or process name. For example, codex matches Codex.exe.'**
+  String get historyMatchHint;
+
+  /// No description provided for @historyDateError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter valid dates in YYYY-MM-DD format. The end date must be on or after the start date.'**
+  String get historyDateError;
+
+  /// No description provided for @historyRetention.
+  ///
+  /// In en, this message translates to:
+  /// **'History retention'**
+  String get historyRetention;
+
+  /// No description provided for @historyDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days to keep'**
+  String get historyDays;
+
+  /// No description provided for @historyRetentionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the maximum records to 0 for no count limit. Reaching either limit removes the oldest finished connections.'**
+  String get historyRetentionHint;
+
+  /// No description provided for @historyRetentionError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 1–36500 days and a nonnegative whole number of records.'**
+  String get historyRetentionError;
+
+  /// No description provided for @historyInterrupted.
+  ///
+  /// In en, this message translates to:
+  /// **'Interrupted'**
+  String get historyInterrupted;
+
+  /// No description provided for @previousPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous page'**
+  String get previousPage;
+
+  /// No description provided for @nextPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Next page'**
+  String get nextPage;
+
+  /// No description provided for @historyPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {number}'**
+  String historyPage(Object number);
+
   /// No description provided for @rule.
   ///
   /// In en, this message translates to:

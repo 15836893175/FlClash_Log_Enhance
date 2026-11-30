@@ -225,6 +225,9 @@ var methodHandlers = map[CoreMethod]methodHandler{
 	connectionCloseMethod:    command(handleCloseConnection),
 	connectionCloseAllMethod: action(handleCloseConnections),
 	connectionResetMethod:    action(handleResetConnections),
+	historyQueryMethod:       withFallible(queryRequestHistory),
+	historySettingsMethod:    fallibleWithoutArguments(getRequestHistorySettings),
+	historySetSettingsMethod: command(setRequestHistorySettings),
 	dnsClearCacheMethod:      action(handleClearDnsCache),
 	networkChangedMethod:     action(handleNetworkChanged),
 

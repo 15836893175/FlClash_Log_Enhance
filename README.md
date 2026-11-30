@@ -102,6 +102,21 @@ From a computer, the same works over adb:
 adb shell am start -a com.follow.clash.action.TOGGLE
 ```
 
+### Query connection history
+
+Open **Requests → History** and search for part of a domain, destination IP, or process name. For example, `codex` matches `Codex.exe`. Use **Filters** to combine a host and a process or narrow the search by local date or status. Select a connection to see its timeline and details. Records live in `history/request_history.sqlite` in the app data directory. **More → History retention** defaults to 30 days and an unlimited number of finished connections. A positive record limit also removes the oldest finished connections by start time.
+
+With the core running and the external controller enabled, other programs can read the same records using its bearer secret. This example reads the first page of failed connections.
+
+```bash
+curl -H "Authorization: Bearer $FLCLASH_SECRET" \
+  'http://127.0.0.1:9090/history/connections?status=failed&limit=100'
+```
+
+Use `q=codex` to search across the domain, destination IP and process name. To search specific fields, use `hostContains=example&processContains=codex`. These filters match literal substrings and can be combined with date and status filters.
+
+The optional `from` (inclusive) and `to` (exclusive) filter start times in RFC 3339 or Unix milliseconds. URL-encode a positive timezone offset as `%2B`. Use `host` for an exact domain or IP match, `process` for an exact process match, and `status` for `active`, `closed`, `failed`, or `interrupted`. The response contains `items` in descending start-time order and a `nextCursor`. Pass that value as `cursor` with the same filters until it is empty. Request `includeTotal=true` on the first page for the total matching all filters. New records include `processPath` when available. Pages default to 100 records and allow up to 500. Times are Unix milliseconds, traffic is in bytes, and an interrupted connection can have an unknown end time.
+
 ## Build from source
 
 You need [Flutter](https://docs.flutter.dev/get-started/install) 3.50 (release builds use 3.50.1),
@@ -109,13 +124,19 @@ You need [Flutter](https://docs.flutter.dev/get-started/install) 3.50 (release b
 host, except Android, which builds anywhere.
 
 ```bash
-git clone --recursive https://github.com/chen08209/FlClash.git
-cd FlClash
+git clone --recursive --branch codex/request-history https://github.com/15836893175/FlClash_Log_Enhance.git
+cd FlClash_Log_Enhance
 flutter pub get
 dart run tool/package.dart android   # or windows, macos, linux
 ```
 
 Packages land in `dist/`. The Go core and the Rust libraries are compiled as part of the Flutter build.
+
+For a Windows release of the history fork, set the stable environment explicitly. The environment controls the `PRE` banner, and the tag identifies the release.
+
+```powershell
+dart tool/package.dart windows --env stable --tag v0.9.5-history.4 --targets exe
+```
 
 | Platform | Also needed |
 | --- | --- |

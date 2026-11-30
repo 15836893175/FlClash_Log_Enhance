@@ -31,6 +31,9 @@ func handleInit(params *InitParams) error {
 	sdkVersion.Store(int32(params.Version))
 	constant.SetHomeDir(params.HomeDir)
 	initOwnership(params.HomeDir)
+	if err := startRequestHistory(params.HomeDir); err != nil {
+		logError("[History] open: %v", err)
+	}
 	clearSpilledResponses()
 	isInit.Store(true)
 	return nil
@@ -99,6 +102,7 @@ func handleShutdown() {
 	listener.StopListener()
 	updater.StopGeoUpdater()
 	executor.Shutdown()
+	stopRequestHistory()
 	currentConfig = nil
 	isInit.Store(false)
 	configMu.Unlock()

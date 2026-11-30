@@ -1,4 +1,5 @@
 import 'package:fl_clash/common/common.dart';
+import 'package:fl_clash/features/connection/request_history_detail.dart';
 import 'package:fl_clash/features/features.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/ui/ui.dart';
@@ -6,7 +7,9 @@ import 'package:fl_clash/widgets/widgets.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
-enum RequestsSegment { connections, http, dns }
+import 'request_history.dart';
+
+enum RequestsSegment { connections, http, dns, history }
 
 const _detailMinWidth = 480.0;
 const _detailMargin = EdgeInsetsDirectional.fromSTEB(4, 0, 12, 12);
@@ -23,6 +26,7 @@ class RequestsDetailPane extends StatelessWidget {
   final ConnectionRows rows;
   final ValueListenable<DnsQuery?> dnsSelected;
   final ValueListenable<int?> httpSelected;
+  final RequestHistoryController history;
   final String detailTitle;
   final double top;
   final ValueChanged<TrackerInfo> onOpenConnection;
@@ -34,6 +38,7 @@ class RequestsDetailPane extends StatelessWidget {
     required this.rows,
     required this.dnsSelected,
     required this.httpSelected,
+    required this.history,
     required this.detailTitle,
     required this.top,
     required this.onOpenConnection,
@@ -42,7 +47,12 @@ class RequestsDetailPane extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: Listenable.merge([selected, dnsSelected, httpSelected]),
+      listenable: Listenable.merge([
+        selected,
+        dnsSelected,
+        httpSelected,
+        history.selectedId,
+      ]),
       builder: (context, _) {
         final appLocalizations = context.appLocalizations;
         final dnsQuery = dnsSelected.value;
@@ -84,6 +94,18 @@ class RequestsDetailPane extends StatelessWidget {
             label: appLocalizations.selectDnsQuery,
             description: appLocalizations.selectDnsQueryHint,
           ),
+          RequestsSegment.history => switch (history.selected) {
+            final entry? => RequestHistoryDetail(
+              key: ValueKey(entry.id),
+              entry: entry,
+              inPane: true,
+            ),
+            null => NullStatus(
+              key: const ValueKey(RequestsSegment.history),
+              illustration: NullStatusIllustration.connections,
+              label: appLocalizations.selectConnection,
+            ),
+          },
         };
         return Padding(
           padding: EdgeInsets.only(

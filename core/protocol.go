@@ -60,6 +60,9 @@ const (
 	connectionCloseMethod    CoreMethod = "connection.close"
 	connectionCloseAllMethod CoreMethod = "connection.closeAll"
 	connectionResetMethod    CoreMethod = "connection.reset"
+	historyQueryMethod       CoreMethod = "history.query"
+	historySettingsMethod    CoreMethod = "history.settings"
+	historySetSettingsMethod CoreMethod = "history.setSettings"
 	dnsClearCacheMethod      CoreMethod = "dns.clearCache"
 	networkChangedMethod     CoreMethod = "network.changed"
 

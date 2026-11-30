@@ -241,9 +241,9 @@ too, except the cgo one in `timezone/`, which only the gomobile build compiles:
 
 ```bash
 cd core
-gofmt -l ./*.go ./cmd ./mobile ./platform ./timezone ./tun   # prints nothing when formatted
-CGO_ENABLED=0 go test -count=1 .
-CGO_ENABLED=0 go vet . ./cmd/...
+gofmt -l ./*.go ./cmd ./history ./mobile ./platform ./timezone ./tun   # prints nothing when formatted
+CGO_ENABLED=0 go test -count=1 . ./history
+CGO_ENABLED=0 go vet . ./cmd/... ./history
 CGO_ENABLED=0 GOOS=linux go vet ./platform
 GOOS=android GOARCH=arm64 CGO_ENABLED=0 go vet "-tags=$(sed -n 's/^tags: *//p' ../build_config.yaml)" \
   . ./mobile ./tun ./platform

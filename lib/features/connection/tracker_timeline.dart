@@ -307,7 +307,28 @@ class TrackerTimeline extends ConsumerWidget {
               ref.watch(activeRulesProvider).value,
             ),
     );
-    final timed = trackerInfo.timing != null;
+    return TrackerTimelineSection(
+      trackerInfo: trackerInfo,
+      events: events,
+      timed: trackerInfo.timing != null,
+    );
+  }
+}
+
+class TrackerTimelineSection extends StatelessWidget {
+  final TrackerInfo trackerInfo;
+  final List<TimelineEvent> events;
+  final bool timed;
+
+  const TrackerTimelineSection({
+    super.key,
+    required this.trackerInfo,
+    required this.events,
+    required this.timed,
+  });
+
+  @override
+  Widget build(BuildContext context) {
     final times = timed ? _timeLabels(context, events) : null;
     return generateSection(
       atTop: true,
