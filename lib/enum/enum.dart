@@ -477,7 +477,7 @@ enum StatusCardStyle { classic, bloom }
 
 enum UsagePeriod { day, week, month }
 
-enum RequestsSegment { connections, http, dns }
+enum RequestsSegment { connections, http, dns, history }
 
 /// A dashboard card's list, which the requests page can be opened on.
 enum RequestsEntry { activeConnections, recentConnections, dns }

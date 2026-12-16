@@ -103,6 +103,10 @@ From a computer, the same works over adb:
 adb shell am start -a com.follow.clash.action.TOGGLE
 ```
 
+### Query connection history
+
+Open **Requests → History** and search for part of a domain, destination IP, or process name. For example, `codex` matches `Codex.exe`. Use **Filters** to combine a host and a process or narrow the search by local date or status. Select a connection to see its timeline and details. Records live in `history/request_history.sqlite` in the app data directory (compatible with databases created by `v0.9.5-history`), and desktop builds keep recording while minimized to the tray. **More → History retention** defaults to 30 days and an unlimited number of finished connections. A positive record limit also removes the oldest finished connections by start time.
+
 ## Build from source
 
 You need [Flutter](https://docs.flutter.dev/get-started/install) 3.50 (release builds use 3.50.2),

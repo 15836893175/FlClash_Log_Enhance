@@ -1,10 +1,15 @@
+import 'package:fl_clash/common/common.dart';
+import 'package:fl_clash/database/request_history.dart';
 import 'package:fl_clash/enum/enum.dart';
+import 'package:fl_clash/features/connection/request_history_detail.dart';
 import 'package:fl_clash/features/features.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/views/dashboard/style.dart';
 import 'package:fl_clash/widgets/widgets.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
+
+import 'request_history.dart';
 
 const _detailMinWidth = 480.0;
 const _listWidth = 392.0;
@@ -68,6 +73,7 @@ class RequestsDetailSheet extends StatelessWidget {
   final ConnectionRows rows;
   final DnsQuery? dnsQuery;
   final int? httpId;
+  final RequestHistoryEntry? historyEntry;
   final String detailTitle;
 
   const RequestsDetailSheet({
@@ -78,6 +84,7 @@ class RequestsDetailSheet extends StatelessWidget {
     required this.rows,
     required this.dnsQuery,
     required this.httpId,
+    required this.historyEntry,
     required this.detailTitle,
   });
 
@@ -98,6 +105,7 @@ class RequestsDetailSheet extends StatelessWidget {
       id: httpId!,
       showsConnection: true,
     ),
+    RequestsSegment.history => RequestHistoryDetail(entry: historyEntry!),
   };
 }
 
@@ -110,9 +118,10 @@ class RequestsDetailPane extends StatelessWidget {
   final ConnectionRows rows;
   final ValueListenable<DnsQuery?> dnsSelected;
   final ValueListenable<int?> httpSelected;
+  final RequestHistoryController history;
   final String detailTitle;
   final double top;
-  final Widget overview;
+  final Widget? overview;
   final ValueChanged<TrackerInfo> onOpenConnection;
 
   const RequestsDetailPane({
@@ -122,6 +131,7 @@ class RequestsDetailPane extends StatelessWidget {
     required this.rows,
     required this.dnsSelected,
     required this.httpSelected,
+    required this.history,
     required this.detailTitle,
     required this.top,
     required this.overview,
@@ -131,10 +141,16 @@ class RequestsDetailPane extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: Listenable.merge([selected, dnsSelected, httpSelected]),
+      listenable: Listenable.merge([
+        selected,
+        dnsSelected,
+        httpSelected,
+        history.selectedId,
+      ]),
       builder: (context, _) {
         final dnsQuery = dnsSelected.value;
         final httpId = httpSelected.value;
+        final historyEntry = history.selected;
         final detail = switch (segment) {
           RequestsSegment.connections when selected.value != null =>
             TrackerSelectedDetail(
@@ -154,8 +170,21 @@ class RequestsDetailPane extends StatelessWidget {
             dnsQuery: dnsQuery,
             onOpenConnection: onOpenConnection,
           ),
+          RequestsSegment.history when historyEntry != null =>
+            RequestHistoryDetail(
+              key: ValueKey(historyEntry.id),
+              entry: historyEntry,
+              inPane: true,
+            ),
           _ => null,
         };
+        final empty =
+            overview ??
+            NullStatus(
+              key: const ValueKey(RequestsSegment.history),
+              illustration: NullStatusIllustration.connections,
+              label: context.appLocalizations.selectConnection,
+            );
         return Padding(
           padding: EdgeInsets.only(
             top: MediaQuery.paddingOf(context).top + top,
@@ -163,7 +192,7 @@ class RequestsDetailPane extends StatelessWidget {
           ),
           child: Padding(
             padding: _detailMargin,
-            child: detail == null ? overview : _DetailCard(detail),
+            child: detail == null ? empty : _DetailCard(detail),
           ),
         );
       },

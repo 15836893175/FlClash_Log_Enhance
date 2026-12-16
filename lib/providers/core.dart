@@ -1,4 +1,6 @@
 import 'package:fl_clash/core/core.dart';
+import 'package:fl_clash/database/request_history.dart';
+import 'package:fl_clash/database/request_history_recorder.dart';
 import 'package:fl_clash/providers/action.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -18,6 +20,13 @@ bool separateCore(Ref ref) => coreLib == null;
 /// pages that show connections read it on their own cadence.
 @Riverpod(keepAlive: true)
 ConnectionBook connectionBook(Ref ref) => ConnectionBook();
+
+@Riverpod(keepAlive: true)
+RequestHistoryRecorder requestHistoryRecorder(Ref ref) {
+  final recorder = RequestHistoryRecorder(requestHistoryDatabase);
+  ref.onDispose(recorder.dispose);
+  return recorder;
+}
 
 @Riverpod(keepAlive: true)
 CoreStateSync coreStateSync(Ref ref) => CoreStateSync();

@@ -95,6 +95,10 @@ com.follow.clash.action.TOGGLE
 adb shell am start -a com.follow.clash.action.TOGGLE
 ```
 
+### 查询连接历史
+
+打开「请求 → 历史」，在搜索框输入部分域名、目标 IP 或进程名。例如，输入 `codex` 可找到 `Codex.exe` 的连接。需要同时限定域名和进程，或按本地日期、状态缩小范围时，打开「筛选」。点选一条连接即可查看时间线和详细信息。历史保存在应用数据目录下的 `history/request_history.sqlite`（兼容 `v0.9.5-history` 生成的历史数据库），桌面端最小化到托盘期间也会持续记录。默认保留 30 天，在「更多 → 历史保留设置」中可以调整天数和已结束连接的条数上限，条数填 0 表示不限。两项同时启用时，先达到的限制会淘汰开始时间最早的已结束连接。
+
 ## 从源码构建
 
 需要 [Flutter](https://docs.flutter.dev/get-started/install) 3.50（正式版构建使用 3.50.2）、[Go](https://go.dev/dl/) 1.27，

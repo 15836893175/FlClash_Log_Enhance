@@ -85,7 +85,10 @@ void stubSilentFeeds(MockCoreApi api) {
     ),
   );
   when(
-    () => api.watchConnections(maxBatchMs: any(named: 'maxBatchMs')),
+    () => api.watchConnections(
+      maxBatchMs: any(named: 'maxBatchMs'),
+      counters: any(named: 'counters'),
+    ),
   ).thenAnswer((_) => const Stream.empty());
   when(() => api.watchProxies()).thenAnswer((_) => const Stream.empty());
   when(() => api.watchRoute()).thenAnswer((_) => const Stream.empty());

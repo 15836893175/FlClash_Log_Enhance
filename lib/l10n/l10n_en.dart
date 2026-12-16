@@ -9,6 +9,59 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get historyTab => 'History';
+
+  @override
+  String historyResultCount(Object count) {
+    return '$count total';
+  }
+
+  @override
+  String get noConnectionHistory => 'No connection history';
+
+  @override
+  String get historyFrom => 'From date';
+
+  @override
+  String get historyThrough => 'Through date';
+
+  @override
+  String get historyMatchHint =>
+      'Enter part of a domain, destination IP or process name. For example, codex matches Codex.exe.';
+
+  @override
+  String get historyDateError =>
+      'Enter valid dates in YYYY-MM-DD format. The end date must be on or after the start date.';
+
+  @override
+  String get historyRetention => 'History retention';
+
+  @override
+  String get historyDays => 'Days to keep';
+
+  @override
+  String get historyRetentionHint =>
+      'Set the maximum records to 0 for no count limit. Reaching either limit removes the oldest finished connections.';
+
+  @override
+  String get historyRetentionError =>
+      'Enter 1–36500 days and a nonnegative whole number of records.';
+
+  @override
+  String get historyInterrupted => 'Interrupted';
+
+  @override
+  String get previousPage => 'Previous page';
+
+  @override
+  String get nextPage => 'Next page';
+
+  @override
+  String historyPage(Object number) {
+    return 'Page $number';
+  }
+
+  @override
   String get rule => 'Rule';
 
   @override

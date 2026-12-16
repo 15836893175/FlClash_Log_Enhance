@@ -9,6 +9,59 @@ class AppLocalizationsRu extends AppLocalizations {
   AppLocalizationsRu([String locale = 'ru']) : super(locale);
 
   @override
+  String get historyTab => 'История';
+
+  @override
+  String historyResultCount(Object count) {
+    return 'Всего $count';
+  }
+
+  @override
+  String get noConnectionHistory => 'История подключений пуста';
+
+  @override
+  String get historyFrom => 'Начальная дата';
+
+  @override
+  String get historyThrough => 'Конечная дата';
+
+  @override
+  String get historyMatchHint =>
+      'Введите часть домена, IP-адреса назначения или имени процесса. Например, по запросу codex найдётся Codex.exe.';
+
+  @override
+  String get historyDateError =>
+      'Введите допустимые даты в формате ГГГГ-ММ-ДД. Конечная дата должна быть не раньше начальной.';
+
+  @override
+  String get historyRetention => 'Хранение истории';
+
+  @override
+  String get historyDays => 'Срок хранения в днях';
+
+  @override
+  String get historyRetentionHint =>
+      'Укажите 0, чтобы не ограничивать число записей. При достижении любого из ограничений удаляются самые старые завершённые соединения.';
+
+  @override
+  String get historyRetentionError =>
+      'Укажите от 1 до 36500 дней и целое неотрицательное число записей.';
+
+  @override
+  String get historyInterrupted => 'Прервано';
+
+  @override
+  String get previousPage => 'Предыдущая страница';
+
+  @override
+  String get nextPage => 'Следующая страница';
+
+  @override
+  String historyPage(Object number) {
+    return 'Страница $number';
+  }
+
+  @override
   String get rule => 'Правило';
 
   @override

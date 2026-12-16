@@ -229,6 +229,7 @@ const _$RequestsSegmentEnumMap = {
   RequestsSegment.connections: 'connections',
   RequestsSegment.http: 'http',
   RequestsSegment.dns: 'dns',
+  RequestsSegment.history: 'history',
 };
 
 _RecordFilterProps _$RecordFilterPropsFromJson(Map<String, dynamic> json) =>

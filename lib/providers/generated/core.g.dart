@@ -144,6 +144,54 @@ final class ConnectionBookProvider
 
 String _$connectionBookHash() => r'c084bac9d322cdd66b3e543b5a1766025705398c';
 
+@ProviderFor(requestHistoryRecorder)
+final requestHistoryRecorderProvider = RequestHistoryRecorderProvider._();
+
+final class RequestHistoryRecorderProvider
+    extends
+        $FunctionalProvider<
+          RequestHistoryRecorder,
+          RequestHistoryRecorder,
+          RequestHistoryRecorder
+        >
+    with $Provider<RequestHistoryRecorder> {
+  RequestHistoryRecorderProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'requestHistoryRecorderProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$requestHistoryRecorderHash();
+
+  @$internal
+  @override
+  $ProviderElement<RequestHistoryRecorder> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  RequestHistoryRecorder create(Ref ref) {
+    return requestHistoryRecorder(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(RequestHistoryRecorder value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<RequestHistoryRecorder>(value),
+    );
+  }
+}
+
+String _$requestHistoryRecorderHash() =>
+    r'2dce4b0d36ed64d72c8c1778c0d8f22e98e2afce';
+
 @ProviderFor(coreStateSync)
 final coreStateSyncProvider = CoreStateSyncProvider._();
 

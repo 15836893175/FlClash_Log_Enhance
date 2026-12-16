@@ -9,6 +9,58 @@ class AppLocalizationsJa extends AppLocalizations {
   AppLocalizationsJa([String locale = 'ja']) : super(locale);
 
   @override
+  String get historyTab => '履歴';
+
+  @override
+  String historyResultCount(Object count) {
+    return '全 $count 件';
+  }
+
+  @override
+  String get noConnectionHistory => '接続履歴はありません';
+
+  @override
+  String get historyFrom => '開始日';
+
+  @override
+  String get historyThrough => '終了日';
+
+  @override
+  String get historyMatchHint =>
+      'ドメイン、宛先 IP、プロセス名の一部で検索できます。たとえば codex で Codex.exe が見つかります。';
+
+  @override
+  String get historyDateError =>
+      'YYYY-MM-DD 形式で有効な日付を入力してください。終了日は開始日以降にしてください。';
+
+  @override
+  String get historyRetention => '履歴の保存設定';
+
+  @override
+  String get historyDays => '保存日数';
+
+  @override
+  String get historyRetentionHint =>
+      '最大件数を 0 にすると件数は無制限です。どちらかの上限に達すると、終了した接続のうち古いものから削除されます。';
+
+  @override
+  String get historyRetentionError => '日数は 1～36500 の整数、件数は 0 以上の整数を入力してください。';
+
+  @override
+  String get historyInterrupted => '中断';
+
+  @override
+  String get previousPage => '前のページ';
+
+  @override
+  String get nextPage => '次のページ';
+
+  @override
+  String historyPage(Object number) {
+    return '$number ページ';
+  }
+
+  @override
   String get rule => 'ルール';
 
   @override

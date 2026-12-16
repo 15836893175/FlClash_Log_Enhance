@@ -124,6 +124,7 @@ class _CoreContainerState extends ConsumerState<CoreManager> {
       if (prev == CoreStatus.connected && next != CoreStatus.connected) {
         ref.read(connectionBookProvider).clear();
         ref.read(requestsProvider.notifier).closeAll();
+        unawaited(ref.read(requestHistoryRecorderProvider).endSession());
       }
       _syncUsage();
     }, fireImmediately: true);
@@ -154,6 +155,10 @@ class _CoreContainerState extends ConsumerState<CoreManager> {
     unawaited(ref.read(usageActionProvider.notifier).collect());
   }
 
+  bool _shouldPauseAway(String name) =>
+      _pausedAway.contains(name) ||
+      (name == 'history' && !ref.read(separateCoreProvider));
+
   void _feed<T>(String name, Stream<T> stream, void Function(T value) onData) {
     unawaited(_feeds.remove(name)?.cancel());
     _feeds[name] = stream.listen(
@@ -167,7 +172,7 @@ class _CoreContainerState extends ConsumerState<CoreManager> {
         logLevel: coreFailureLogLevel(error),
       ),
     );
-    if (_away && _pausedAway.contains(name)) {
+    if (_away && _shouldPauseAway(name)) {
       _feeds[name]!.pause();
     }
   }
@@ -199,10 +204,16 @@ class _CoreContainerState extends ConsumerState<CoreManager> {
 
   /// Kept for the session: a new watch's snapshot misses what closed meanwhile.
   void _openConnections() {
+    ref.read(requestHistoryRecorderProvider).startSession();
     _feed(
       'connections',
       _core.api.watchConnections(maxBatchMs: 250, counters: false),
       _onConnections,
+    );
+    _feed(
+      'history',
+      _core.api.watchConnections(maxBatchMs: 1000, counters: false),
+      _onHistoryConnections,
     );
     _syncConnectionCounters();
   }
@@ -231,11 +242,14 @@ class _CoreContainerState extends ConsumerState<CoreManager> {
     if (!away) {
       _shownSince = DateTime.now().millisecondsSinceEpoch;
     }
-    for (final name in _pausedAway) {
+    for (final MapEntry(key: name, value: feed) in _feeds.entries) {
+      if (!_shouldPauseAway(name)) {
+        continue;
+      }
       if (away) {
-        _feeds[name]?.pause();
+        feed.pause();
       } else {
-        _feeds[name]?.resume();
+        feed.resume();
       }
     }
   }
@@ -429,6 +443,10 @@ class _CoreContainerState extends ConsumerState<CoreManager> {
     if (counters.isNotEmpty) {
       ref.read(requestsProvider.notifier).updateTraffic(counters);
     }
+  }
+
+  void _onHistoryConnections(ConnectionUpdate update) {
+    ref.read(requestHistoryRecorderProvider).apply(update);
   }
 
   Future<void> _onLoaded(String providerName) async {

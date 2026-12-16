@@ -9,6 +9,59 @@ class AppLocalizationsKo extends AppLocalizations {
   AppLocalizationsKo([String locale = 'ko']) : super(locale);
 
   @override
+  String get historyTab => '기록';
+
+  @override
+  String historyResultCount(Object count) {
+    return '총 $count개';
+  }
+
+  @override
+  String get noConnectionHistory => '연결 기록이 없습니다';
+
+  @override
+  String get historyFrom => '시작일';
+
+  @override
+  String get historyThrough => '종료일';
+
+  @override
+  String get historyMatchHint =>
+      '도메인, 대상 IP 또는 프로세스 이름의 일부를 입력하세요. 예를 들어 codex로 Codex.exe를 찾을 수 있습니다.';
+
+  @override
+  String get historyDateError =>
+      'YYYY-MM-DD 형식의 올바른 날짜를 입력하세요. 종료일은 시작일과 같거나 그 이후여야 합니다.';
+
+  @override
+  String get historyRetention => '기록 보관 설정';
+
+  @override
+  String get historyDays => '보관 일수';
+
+  @override
+  String get historyRetentionHint =>
+      '최대 기록 수를 0으로 설정하면 개수 제한이 없습니다. 두 제한 중 하나에 도달하면 종료된 연결 중 가장 오래된 기록부터 삭제합니다.';
+
+  @override
+  String get historyRetentionError =>
+      '일수는 1~36500 사이의 정수로, 기록 수는 0 이상의 정수로 입력하세요.';
+
+  @override
+  String get historyInterrupted => '중단됨';
+
+  @override
+  String get previousPage => '이전 페이지';
+
+  @override
+  String get nextPage => '다음 페이지';
+
+  @override
+  String historyPage(Object number) {
+    return '$number페이지';
+  }
+
+  @override
   String get rule => '규칙';
 
   @override

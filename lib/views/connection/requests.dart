@@ -2,9 +2,11 @@ import 'dart:async';
 
 import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/enum/enum.dart';
+import 'package:fl_clash/features/connection/request_history_detail.dart';
 import 'package:fl_clash/features/features.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/providers/providers.dart';
+import 'package:fl_clash/ui/icons/icons.dart';
 import 'package:fl_clash/widgets/widgets.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -12,6 +14,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'capture_hosts.dart';
 import 'capture_overview.dart';
 import 'http_capture.dart';
+import 'request_history.dart';
 import 'requests_connections.dart';
 import 'requests_detail_pane.dart';
 import 'requests_dns.dart';
@@ -48,6 +51,9 @@ class _RequestsViewState extends ConsumerState<RequestsView>
   late final ConnectionsSegmentController _connections;
   late final DnsSegmentController _dns;
   late final HttpSegmentController _http;
+  late final _history = RequestHistoryController(
+    () => ref.read(requestHistoryRecorderProvider),
+  );
   ProviderSubscription<bool>? _httpVisibilitySubscription;
 
   var _query = '';
@@ -79,7 +85,11 @@ class _RequestsViewState extends ConsumerState<RequestsView>
       isShowing: () => isPageActive && _segment == RequestsSegment.connections,
       updateWhenRouteSettled: (update) =>
           updateWhenRouteSettled(update, key: RequestsSegment.connections),
-      onSelectionGone: _closeSheet,
+      onSelectionGone: () {
+        if (_segment == RequestsSegment.connections) {
+          _closeSheet();
+        }
+      },
     );
     _dns = DnsSegmentController(
       ref: ref,
@@ -94,6 +104,9 @@ class _RequestsViewState extends ConsumerState<RequestsView>
       httpQuery: widget.httpQuery,
       isMounted: () => mounted,
     );
+    if (_segment == RequestsSegment.history) {
+      _history.open();
+    }
     _httpVisibilitySubscription = ref.listenManual(
       patchClashConfigProvider.select(_showsHttp),
       (_, shows) {
@@ -116,6 +129,7 @@ class _RequestsViewState extends ConsumerState<RequestsView>
     _connections.dispose();
     _dns.dispose();
     _http.dispose();
+    _history.dispose();
     super.dispose();
   }
 
@@ -142,6 +156,8 @@ class _RequestsViewState extends ConsumerState<RequestsView>
     switch (segment) {
       case RequestsSegment.http:
         unawaited(_http.poll());
+      case RequestsSegment.history:
+        _history.open();
       case _:
         _catchUpShown();
     }
@@ -162,7 +178,7 @@ class _RequestsViewState extends ConsumerState<RequestsView>
         _connections.catchUpIfBehind();
       case RequestsSegment.dns:
         _dns.catchUpIfBehind();
-      case RequestsSegment.http:
+      case RequestsSegment.http || RequestsSegment.history:
         break;
     }
   }
@@ -186,6 +202,8 @@ class _RequestsViewState extends ConsumerState<RequestsView>
         _dns.search(_query);
       case RequestsSegment.http:
         _http.search(_query);
+      case RequestsSegment.history:
+        _history.search(_query);
     }
   }
 
@@ -225,11 +243,29 @@ class _RequestsViewState extends ConsumerState<RequestsView>
     }
   }
 
+  void _selectHistory(String id) {
+    if (ViewScope.isMobileOf(context, listen: false)) {
+      final entry = _history.entryOf(id);
+      if (entry != null) {
+        showNestedSheet<void>(
+          context,
+          builder: (_) => RequestHistoryDetail(entry: entry),
+        );
+      }
+      return;
+    }
+    _history.selectedId.value = _split && _history.selectedId.value == id
+        ? null
+        : id;
+    _showSelected();
+  }
+
   /// The selection of the segment shown, which closing the sheet drops.
   Future<void> _openSheet() async {
     final segment = _segment;
     final dnsQuery = _dns.selected.value;
     final httpId = _http.selected.value;
+    final historyEntry = _history.selected;
     await showNestedSheet<void>(
       context,
       builder: (context) {
@@ -241,6 +277,7 @@ class _RequestsViewState extends ConsumerState<RequestsView>
           rows: _connections.rows,
           dnsQuery: dnsQuery,
           httpId: httpId,
+          historyEntry: historyEntry,
           detailTitle: connectionDetailTitle(context),
         );
       },
@@ -261,12 +298,16 @@ class _RequestsViewState extends ConsumerState<RequestsView>
     if (kept != RequestsSegment.http) {
       _http.clearSelection();
     }
+    if (kept != RequestsSegment.history) {
+      _history.selectedId.value = null;
+    }
   }
 
   bool get _hasSelection => switch (_segment) {
     RequestsSegment.connections => _connections.selected.value != null,
     RequestsSegment.dns => _dns.selected.value != null,
     RequestsSegment.http => _http.selected.value != null,
+    RequestsSegment.history => _history.selected != null,
   };
 
   void _closeSheet() {
@@ -308,6 +349,13 @@ class _RequestsViewState extends ConsumerState<RequestsView>
             label: appLocalizations.clearDnsCache,
             section: section,
             onPressed: () => _dns.clearCache(appLocalizations),
+          ),
+        ],
+        RequestsSegment.history => [
+          PopupMenuItem(
+            label: appLocalizations.historyRetention,
+            section: section,
+            onPressed: () => _history.chooseRetention(context),
           ),
         ],
       },
@@ -402,6 +450,11 @@ class _RequestsViewState extends ConsumerState<RequestsView>
         onSelect: _selectDns,
         onFollow: _dns.follow,
       ),
+      RequestsSegment.history => RequestHistoryList(
+        history: _history,
+        scrollController: scrollController,
+        onSelect: _selectHistory,
+      ),
     };
   }
 
@@ -443,10 +496,28 @@ class _RequestsViewState extends ConsumerState<RequestsView>
       connectionsFilters: _connections.filters,
       httpFilters: _http.filters,
       dnsFilters: _dns.filters,
+      history: _history,
     );
+    final historyFilter = _segment == RequestsSegment.history
+        ? IconButtonData(
+            glyph: AppGlyphs.filter,
+            tooltip: context.appLocalizations.filters,
+            onPressed: () => _history.chooseFilter(context),
+          )
+        : null;
     return Scaffold(
       title: PageLabel.requests.label,
       searchState: AppBarSearchState(onSearch: _search),
+      searchActions: [?historyFilter],
+      iconActions: [
+        ?historyFilter,
+        if (_segment == RequestsSegment.history)
+          IconButtonData(
+            glyph: AppGlyphs.refresh,
+            tooltip: context.appLocalizations.update,
+            onPressed: _history.refresh,
+          ),
+      ],
       header: split ? null : header,
       menuItems: _buildMenuItems(
         hasActive: hasActive,
@@ -462,25 +533,30 @@ class _RequestsViewState extends ConsumerState<RequestsView>
                 rows: _connections.rows,
                 dnsSelected: _dns.selected,
                 httpSelected: _http.selected,
+                history: _history,
                 detailTitle: connectionDetailTitle(context),
                 top: _headerTop,
-                overview: CaptureOverview(
-                  http: _http,
-                  filter: switch (_segment) {
-                    RequestsSegment.connections => HostFilter<TrackerInfo>(
+                overview: switch (_segment) {
+                  RequestsSegment.connections => CaptureOverview(
+                    http: _http,
+                    filter: HostFilter<TrackerInfo>(
                       _connections.filters,
                       ConnectionField.host,
                     ),
-                    RequestsSegment.http => HostFilter<MitmExchangeSummary>(
+                  ),
+                  RequestsSegment.http => CaptureOverview(
+                    http: _http,
+                    filter: HostFilter<MitmExchangeSummary>(
                       _http.filters,
                       HttpField.host,
                     ),
-                    RequestsSegment.dns => HostFilter<DnsQuery>(
-                      _dns.filters,
-                      DnsField.domain,
-                    ),
-                  },
-                ),
+                  ),
+                  RequestsSegment.dns => CaptureOverview(
+                    http: _http,
+                    filter: HostFilter<DnsQuery>(_dns.filters, DnsField.domain),
+                  ),
+                  RequestsSegment.history => null,
+                },
                 onOpenConnection: _openConnection,
               ),
             )
@@ -496,6 +572,7 @@ class _RequestsHeader extends StatelessWidget {
   final ConnectionFilterController connectionsFilters;
   final HttpFilterController httpFilters;
   final DnsFilterController dnsFilters;
+  final RequestHistoryController history;
 
   const _RequestsHeader({
     required this.segment,
@@ -504,6 +581,7 @@ class _RequestsHeader extends StatelessWidget {
     required this.connectionsFilters,
     required this.httpFilters,
     required this.dnsFilters,
+    required this.history,
   });
 
   @override
@@ -526,6 +604,7 @@ class _RequestsHeader extends StatelessWidget {
                 ),
                 if (showsHttp) (RequestsSegment.http, 'HTTP'),
                 (RequestsSegment.dns, 'DNS'),
+                (RequestsSegment.history, context.appLocalizations.historyTab),
               ],
               value: segment,
               onChanged: onChanged,
@@ -539,6 +618,7 @@ class _RequestsHeader extends StatelessWidget {
             ),
             RequestsSegment.http => ConditionFilterRow(controller: httpFilters),
             RequestsSegment.dns => ConditionFilterRow(controller: dnsFilters),
+            RequestsSegment.history => RequestHistoryHeader(history: history),
           },
         ],
       ),

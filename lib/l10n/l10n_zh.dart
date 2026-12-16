@@ -9,6 +9,56 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
+  String get historyTab => '历史';
+
+  @override
+  String historyResultCount(Object count) {
+    return '共 $count 条';
+  }
+
+  @override
+  String get noConnectionHistory => '暂无连接历史';
+
+  @override
+  String get historyFrom => '开始日期';
+
+  @override
+  String get historyThrough => '结束日期';
+
+  @override
+  String get historyMatchHint =>
+      '可输入部分域名、目标 IP 或进程名。例如，输入 codex 可匹配 Codex.exe。';
+
+  @override
+  String get historyDateError => '请输入有效的 YYYY-MM-DD 日期，结束日期须晚于或等于开始日期。';
+
+  @override
+  String get historyRetention => '历史保留设置';
+
+  @override
+  String get historyDays => '保留天数';
+
+  @override
+  String get historyRetentionHint => '最大记录数设为 0 表示不限条数。达到天数或条数上限时，会清理最早已结束的连接。';
+
+  @override
+  String get historyRetentionError => '天数须为 1 至 36500 的整数，记录数须为非负整数。';
+
+  @override
+  String get historyInterrupted => '已中断';
+
+  @override
+  String get previousPage => '上一页';
+
+  @override
+  String get nextPage => '下一页';
+
+  @override
+  String historyPage(Object number) {
+    return '第 $number 页';
+  }
+
+  @override
   String get rule => '规则';
 
   @override
