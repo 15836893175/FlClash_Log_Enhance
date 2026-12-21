@@ -5,6 +5,7 @@ import 'package:fl_clash/features/env_inspector/env_checkup.dart';
 import 'package:fl_clash/providers/app.dart';
 import 'package:fl_clash/providers/config.dart';
 import 'package:fl_clash/providers/core.dart';
+import 'package:fl_clash/providers/state.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 final envAuditRecorderProvider = Provider<EnvAuditRecorder>((ref) {
@@ -33,6 +34,7 @@ class EnvCheckupNotifier extends Notifier<EnvCheckupState> {
     try {
       final recorder = ref.read(envAuditRecorderProvider);
       await recorder.ensureLoaded();
+      final profileId = ref.read(currentProfileIdProvider);
       final report = await runEnvCheckup(
         core: ref.read(coreHandlerProvider),
         recorder: recorder,
@@ -40,7 +42,9 @@ class EnvCheckupNotifier extends Notifier<EnvCheckupState> {
         groups: ref.read(groupsProvider),
         isDesktop: isDesktop ?? system.isDesktop,
         systemProxyEnabled: ref.read(networkSettingProvider).systemProxy,
-        readHostConfig: ref.read(currentProfileIdProvider) != null,
+        activeProfile: profileId == null
+            ? null
+            : ref.read(profileProvider(profileId)),
       );
       if (generation != _generation) {
         return;

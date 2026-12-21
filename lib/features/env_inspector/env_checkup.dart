@@ -6,12 +6,14 @@ import 'dart:math';
 import 'package:dio/dio.dart';
 import 'package:fl_clash/common/ip_quality.dart';
 import 'package:fl_clash/common/path.dart';
+import 'package:fl_clash/common/recipe.dart';
 import 'package:fl_clash/common/request.dart';
 import 'package:fl_clash/core/api/model_api.dart';
 import 'package:fl_clash/core/controller.dart';
 import 'package:fl_clash/core/service_probe.dart';
 import 'package:fl_clash/database/env_audit.dart';
 import 'package:fl_clash/database/env_audit_recorder.dart';
+import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/features/env_inspector/env_checkup_models.dart';
 import 'package:fl_clash/features/env_inspector/env_rule_audit.dart';
 import 'package:fl_clash/features/env_inspector/env_watch_rules.dart';
@@ -112,11 +114,29 @@ typedef _ProbeBundle = ({
 
 Future<EnvRuleAudit> _loadRuleAudit(
   CoreController core, {
-  required bool readHostConfig,
+  Profile? activeProfile,
 }) async {
-  if (readHostConfig) {
+  if (activeProfile != null && activeProfile.type != ProfileType.custom) {
     try {
-      final path = await appPath.configFilePath;
+      final recipe = await sourceRecipeOf(
+        profileId: activeProfile.id,
+        type: activeProfile.type,
+        trustInbounds: activeProfile.trustInbounds,
+        scriptId: activeProfile.scriptId,
+      );
+      final preview = await core.previewProfile(recipe, document: true);
+      final document = preview.document ?? '';
+      if (document.isNotEmpty) {
+        final audit = await Isolate.run(
+          () => EnvRuleAudit.fromConfigYaml(document),
+        );
+        if (audit.hasRules) {
+          return audit;
+        }
+      }
+    } catch (_) {}
+    try {
+      final path = await appPath.getProfilePath('${activeProfile.id}');
       final file = File(path);
       if (file.existsSync()) {
         final audit = await Isolate.run(() {
@@ -139,7 +159,7 @@ Future<EnvRuleAudit> _loadRuleAudit(
 Future<_ProbeBundle> _runParallelProbes(
   CoreController core,
   EnvAuditRecorder recorder, {
-  required bool readHostConfig,
+  Profile? activeProfile,
   EnvRuleAudit? ruleAuditOverride,
 }) async {
   final nonce = _randomNonce();
@@ -206,7 +226,7 @@ Future<_ProbeBundle> _runParallelProbes(
 
   final ruleAuditFuture = ruleAuditOverride != null
       ? Future.value(ruleAuditOverride)
-      : _loadRuleAudit(core, readHostConfig: readHostConfig);
+      : _loadRuleAudit(core, activeProfile: activeProfile);
 
   final (
     directExit,
@@ -244,7 +264,7 @@ Future<EnvCheckupReport> runEnvCheckup({
   required List<Group> groups,
   required bool isDesktop,
   bool systemProxyEnabled = false,
-  bool readHostConfig = false,
+  Profile? activeProfile,
   EnvHostContext? hostContext,
   EnvRuleAudit? ruleAudit,
   Dio? dio,
@@ -252,7 +272,7 @@ Future<EnvCheckupReport> runEnvCheckup({
   final probed = await _runParallelProbes(
     core,
     recorder,
-    readHostConfig: readHostConfig,
+    activeProfile: activeProfile,
     ruleAuditOverride: ruleAudit,
   );
 

@@ -109,7 +109,7 @@ Open **Requests → History** and search for part of a domain, destination IP, o
 
 ## Build from source
 
-You need [Flutter](https://docs.flutter.dev/get-started/install) 3.50 (release builds use 3.50.2),
+You need [Flutter](https://docs.flutter.dev/get-started/install) 3.50 (release builds use 3.50.3),
 [Go](https://go.dev/dl/) 1.27 and [Rust](https://rustup.rs/) installed through rustup. Each platform builds on its own
 host, except Android, which builds anywhere.
 

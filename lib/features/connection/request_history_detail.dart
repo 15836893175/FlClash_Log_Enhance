@@ -115,8 +115,8 @@ class RequestHistoryDetail extends StatelessWidget {
       entry.network.toUpperCase(),
       endpoint,
     ].where((part) => part.isNotEmpty).join(' ');
-    return ListView(
-      padding: detailTabPaddingOf(context),
+    return SectionsView(
+      bottom: context.listInsets.margin,
       children: [
         TrackerTimelineSection(
           trackerInfo: tracker,
@@ -179,13 +179,12 @@ class RequestHistoryDetail extends StatelessWidget {
       (l.creationTime, entry.start.showFull),
       (l.closingTime, entry.end?.showFull ?? ''),
     ];
-    return ListView(
-      padding: detailTabPaddingOf(context),
+    return SectionsView(
+      bottom: context.listInsets.margin,
       children: [
         if (entry.failure.isNotEmpty)
           generateSection(
             title: l.connectionsFailed,
-            atTop: true,
             items: [
               DetailRow.stacked(
                 title: l.error,
@@ -197,7 +196,6 @@ class RequestHistoryDetail extends StatelessWidget {
         if (path.isNotEmpty)
           generateSection(
             title: l.connectionPath,
-            atTop: entry.failure.isEmpty,
             items: [
               for (final (index, (label, value)) in path.indexed)
                 TrackerRailRow(
