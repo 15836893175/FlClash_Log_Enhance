@@ -24,7 +24,12 @@ abstract final class EnvPromptExporter {
     );
     _writeServices(buf, l: l, report: report);
     _writeFindings(buf, l: l, report: report);
-    _writeLeaks(buf, l: l, recentLeaks: recentLeaks);
+    _writeLeaks(
+      buf,
+      l: l,
+      checkedAt: report.checkedAt,
+      recentLeaks: recentLeaks,
+    );
     buf
       ..writeln()
       ..writeln('## ${l.envPromptRequirementsHeading}')
@@ -59,6 +64,18 @@ abstract final class EnvPromptExporter {
               : report.edns!.geo)
         : 'unavailable';
 
+    final ipv6Summary = _formatIpv6Summary(
+      ipv6Exit: report.ipv6Exit,
+      proxyExit: report.proxyExit,
+    );
+    final ruleSource = switch (report.ruleAudit.source) {
+      EnvRuleAuditSource.profileYaml =>
+        'profile YAML (full rules & no-resolve)',
+      EnvRuleAuditSource.liveRules =>
+        'live rule table (no-resolve unavailable)',
+      EnvRuleAuditSource.none => 'unavailable',
+    };
+
     buf
       ..writeln('## ${l.envPromptSnapshotHeading}')
       ..writeln('- Platform: ${isDesktop ? 'Desktop' : 'Mobile'}')
@@ -79,12 +96,11 @@ abstract final class EnvPromptExporter {
       ..writeln(
         '- Checkup grade: ${envGradeLetter(report.grade)} (${report.score}/100)',
       )
+      ..writeln('- Rule audit source: $ruleSource')
       ..writeln('- Direct exit region: $directRegion (IP redacted)')
       ..writeln('- Proxy exit region: $proxyRegion$qualityNote')
       ..writeln('- EDNS resolver region: $ednsRegion')
-      ..writeln(
-        '- IPv6 exposure: ${report.ipv6Exit?.ok == true ? report.ipv6Exit!.country : 'none'}',
-      );
+      ..writeln('- IPv6 exposure: $ipv6Summary');
     final sanitizedDns = [
       for (final item in config.dns.nameserver) sanitizeUpstreamDisplay(item),
     ];
@@ -133,12 +149,14 @@ abstract final class EnvPromptExporter {
   static void _writeLeaks(
     StringBuffer buf, {
     required AppLocalizations l,
+    required DateTime checkedAt,
     required List<EnvAuditEvent> recentLeaks,
   }) {
     if (recentLeaks.isEmpty) {
       return;
     }
     final seen = <String>{};
+    final proxyAliases = <String, String>{};
     final lines = <String>[];
     for (final event in recentLeaks) {
       final host = event.host.isNotEmpty ? event.host : event.destinationIp;
@@ -146,8 +164,14 @@ abstract final class EnvPromptExporter {
       if (host.isEmpty || !seen.add(key)) {
         continue;
       }
-      final via = event.outbound.isNotEmpty ? event.outbound : event.upstream;
-      lines.add('- [${envLeakKindLabel(l, event.kind)}] $host (via: $via)');
+      final via = _anonymizeVia(event, proxyAliases);
+      final age = _formatAge(checkedAt.difference(event.lastSeenAt));
+      final meta = [
+        if (via.isNotEmpty) 'via: $via',
+        if (event.hitCount > 1) '${event.hitCount}x',
+        age,
+      ].join(', ');
+      lines.add('- [${envLeakKindLabel(l, event.kind)}] $host ($meta)');
       if (lines.length >= 15) {
         break;
       }
@@ -157,9 +181,73 @@ abstract final class EnvPromptExporter {
     }
     buf
       ..writeln()
-      ..writeln('## ${l.envPromptLeaksHeading}');
-    for (final line in lines) {
-      buf.writeln(line);
+      ..writeln('## ${l.envPromptLeaksHeading}')
+      ..writeln(lines.join('\n'));
+  }
+
+  static String _formatIpv6Summary({
+    required EnvExitReading? ipv6Exit,
+    required EnvExitReading? proxyExit,
+  }) {
+    if (ipv6Exit == null || !ipv6Exit.ok) {
+      return 'none (IPv4 only)';
     }
+    final v6Direct = ipv6Exit.node.toUpperCase() == 'DIRECT';
+    final v4Country = proxyExit?.country ?? '';
+    final v6Country = ipv6Exit.country.isNotEmpty ? ipv6Exit.country : 'known';
+    final v6Mismatch =
+        v4Country.isNotEmpty &&
+        ipv6Exit.country.isNotEmpty &&
+        ipv6Exit.country != v4Country;
+    if (v6Direct || v6Mismatch) {
+      final reason = v6Direct ? 'DIRECT' : 'mismatched exit';
+      return 'leak ($v6Country, $reason)';
+    }
+    return 'via proxy only ($v6Country, no direct leak)';
+  }
+
+  static String _anonymizeVia(
+    EnvAuditEvent event,
+    Map<String, String> proxyAliases,
+  ) {
+    final outbound = event.outbound.trim();
+    if (outbound.isEmpty) {
+      return event.upstream.isEmpty
+          ? ''
+          : sanitizeUpstreamDisplay(event.upstream);
+    }
+    final upper = outbound.toUpperCase();
+    if (const {
+      'DIRECT',
+      'REJECT',
+      'REJECT-DROP',
+      'REJECT-NO-DROP',
+      'PASS',
+      'COMPATIBLE',
+    }.contains(upper)) {
+      return upper;
+    }
+    return proxyAliases.putIfAbsent(outbound, () {
+      final index = proxyAliases.length;
+      final label = index < 26
+          ? String.fromCharCode(65 + index)
+          : '${index + 1}';
+      return 'Proxy-$label';
+    });
+  }
+
+  static String _formatAge(Duration diff) {
+    final minutes = diff.inMinutes;
+    if (minutes <= 0) {
+      return 'just now';
+    }
+    if (minutes < 60) {
+      return '${minutes}m ago';
+    }
+    final hours = diff.inHours;
+    if (hours < 24) {
+      return '${hours}h ago';
+    }
+    return '${diff.inDays}d ago';
   }
 }

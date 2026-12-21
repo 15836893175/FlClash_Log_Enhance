@@ -212,7 +212,10 @@ Future<_ProbeBundle> _runParallelProbes(
       .probeOutboundIp(
         OutboundIpParams(
           proxyName: routedOutbound,
-          urls: ['https://$nonce.edns.ip-api.com/json'],
+          urls: [
+            'http://$nonce.edns.ip-api.com/json',
+            'https://edns.ip-api.com/json',
+          ],
           timeout: 6000,
         ),
       )

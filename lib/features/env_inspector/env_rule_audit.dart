@@ -1,8 +1,11 @@
 import 'package:fl_clash/features/env_inspector/env_watch_rules.dart';
 import 'package:yaml/yaml.dart';
 
+enum EnvRuleAuditSource { none, profileYaml, liveRules }
+
 class EnvRuleAudit {
   final bool hasRules;
+  final EnvRuleAuditSource source;
   final bool matchIsDirect;
   final bool desktopGeoipCnMissingNoResolve;
   final bool lanMissingNoResolve;
@@ -12,6 +15,7 @@ class EnvRuleAudit {
 
   const EnvRuleAudit({
     this.hasRules = false,
+    this.source = EnvRuleAuditSource.none,
     this.matchIsDirect = false,
     this.desktopGeoipCnMissingNoResolve = false,
     this.lanMissingNoResolve = false,
@@ -74,6 +78,7 @@ class EnvRuleAudit {
     }
     return EnvRuleAudit(
       hasRules: true,
+      source: EnvRuleAuditSource.liveRules,
       matchIsDirect: matchIsDirect,
       wechatMainProcessDirect: wechatMainDirect,
       quicBlocked: quicBlocked,
@@ -133,6 +138,7 @@ class EnvRuleAudit {
     }
     return EnvRuleAudit(
       hasRules: true,
+      source: EnvRuleAuditSource.profileYaml,
       matchIsDirect: matchIsDirect,
       desktopGeoipCnMissingNoResolve: geoipCnResolving,
       lanMissingNoResolve: lanResolving,

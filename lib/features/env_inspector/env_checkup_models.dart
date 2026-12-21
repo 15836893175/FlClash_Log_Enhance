@@ -264,9 +264,14 @@ String normalizeCountryCode(String raw) {
   var score = 100;
   for (final finding in findings) {
     score -= switch (finding.severity) {
-      EnvSeverity.high => 25,
+      EnvSeverity.high =>
+        finding.code == EnvFindingCode.recentHighLeaks ? 15 : 25,
       EnvSeverity.medium => 10,
-      EnvSeverity.info => 3,
+      EnvSeverity.info => switch (finding.impact) {
+        DomesticWorkImpact.caution => 0,
+        DomesticWorkImpact.low => 1,
+        DomesticWorkImpact.none => 2,
+      },
     };
   }
   if (score < 0) {
@@ -592,13 +597,15 @@ void _collectHostAndTunFindings(
             hostContext.utcOffsetHours > expectedTz.$2);
     final langOff = expectedLangs != null && !expectedLangs.contains(lang);
     if (tzOff || langOff) {
+      final detail = !tzOff
+          ? '${hostContext.localeTag} (${hostContext.timeZoneName} matches $proxyCountry)'
+          : '${hostContext.localeTag} / ${hostContext.timeZoneName} vs $proxyCountry';
       findings.add(
         EnvFinding(
           code: EnvFindingCode.localeTimezoneMismatch,
           severity: EnvSeverity.info,
           impact: DomesticWorkImpact.low,
-          detail:
-              '${hostContext.localeTag} / ${hostContext.timeZoneName} vs $proxyCountry',
+          detail: detail,
         ),
       );
     }
@@ -747,5 +754,6 @@ String sanitizeUpstreamDisplay(String raw) {
     return trimmed.split('#').first.split('?').first;
   }
   final port = uri.hasPort ? ':${uri.port}' : '';
-  return '${uri.scheme}://${uri.host}$port';
+  final path = uri.path == '/dns-query' ? '/dns-query' : '';
+  return '${uri.scheme}://${uri.host}$port$path';
 }

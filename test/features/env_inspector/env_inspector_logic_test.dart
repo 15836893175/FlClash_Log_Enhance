@@ -338,6 +338,7 @@ rules:
 ''';
         final audit = EnvRuleAudit.fromConfigYaml(yaml);
         expect(audit.hasRules, isTrue);
+        expect(audit.source, EnvRuleAuditSource.profileYaml);
         expect(audit.matchIsDirect, isTrue);
         expect(audit.desktopGeoipCnMissingNoResolve, isTrue);
         expect(audit.lanMissingNoResolve, isTrue);
@@ -409,6 +410,37 @@ rules:
           (f) => f.code == EnvFindingCode.dnsDomesticDoh3,
         );
         expect(doh3Finding.detail, isNot(contains('secret')));
+        expect(doh3Finding.detail, contains('/dns-query'));
+
+        final cleanResidential = evaluateEnvironmentFindings(
+          config: const PatchClashConfig(tun: Tun(enable: true)),
+          isDesktop: true,
+          hostContext: const EnvHostContext(
+            localeTag: 'zh-CN',
+            timeZoneName: 'PST',
+            utcOffsetHours: -8,
+            systemProxyEnabled: true,
+          ),
+          auditStats: const EnvAuditStats(total: 1, highCount: 1),
+          autoGroupWarnings: const {},
+          proxyExit: const EnvExitReading(
+            id: 'proxy',
+            ip: '203.0.113.10',
+            country: 'US',
+            node: 'US-01',
+          ),
+          ruleAudit: const EnvRuleAudit(
+            hasRules: true,
+            source: EnvRuleAuditSource.profileYaml,
+          ),
+        );
+        final localeFinding = cleanResidential.firstWhere(
+          (f) => f.code == EnvFindingCode.localeTimezoneMismatch,
+        );
+        expect(localeFinding.detail, contains('matches US'));
+        final graded = computeEnvGrade(cleanResidential);
+        expect(graded.grade, EnvGrade.b);
+        expect(graded.score, 80);
       },
     );
 
@@ -417,8 +449,8 @@ rules:
       () {
         final report = EnvCheckupReport(
           checkedAt: DateTime.utc(2026, 12, 20, 12, 0),
-          grade: EnvGrade.c,
-          score: 70,
+          grade: EnvGrade.b,
+          score: 80,
           directExit: const EnvExitReading(
             id: 'direct',
             ip: '114.242.199.88',
@@ -430,12 +462,22 @@ rules:
             country: 'US',
             node: 'US-01',
           ),
+          ipv6Exit: const EnvExitReading(
+            id: 'ipv6',
+            ip: '2001:db8::1',
+            country: 'US',
+            node: 'US-01',
+          ),
           hostContext: const EnvHostContext(
             localeTag: 'zh-CN',
             timeZoneName: 'CST',
             utcOffsetHours: 8,
             proxyEnvVars: ['HTTPS_PROXY'],
             systemProxyEnabled: true,
+          ),
+          ruleAudit: const EnvRuleAudit(
+            hasRules: true,
+            source: EnvRuleAuditSource.profileYaml,
           ),
           findings: const [
             EnvFinding(
@@ -450,7 +492,10 @@ rules:
           report: report,
           config: const PatchClashConfig(
             dns: Dns(
-              nameserver: ['https://dns.example.test/secret-token-path'],
+              nameserver: [
+                'https://1.1.1.1/dns-query',
+                'https://dns.example.test/secret-token-path',
+              ],
             ),
           ),
           isDesktop: true,
@@ -462,12 +507,42 @@ rules:
               familyId: 'ai_flags',
               host: 'statsigapi.net',
               outbound: 'DIRECT',
-              createdAt: DateTime.utc(2026, 12, 20, 12, 0),
+              hitCount: 3,
+              createdAt: DateTime.utc(2026, 12, 20, 10, 0),
+              lastSeenAt: DateTime.utc(2026, 12, 20, 10, 0),
+            ),
+            EnvAuditEvent(
+              dedupeKey: 'drift:github:github.com:ProxyA',
+              kind: EnvLeakKind.sensitiveExitDrift,
+              severity: EnvSeverity.medium,
+              familyId: 'github',
+              host: 'github.com',
+              outbound: 'SecretNodeA',
+              createdAt: DateTime.utc(2026, 12, 19, 12, 0),
+              lastSeenAt: DateTime.utc(2026, 12, 19, 12, 0),
+            ),
+            EnvAuditEvent(
+              dedupeKey: 'drift:github:raw.githubusercontent.com:ProxyB',
+              kind: EnvLeakKind.sensitiveExitDrift,
+              severity: EnvSeverity.medium,
+              familyId: 'github',
+              host: 'raw.githubusercontent.com',
+              outbound: 'SecretNodeB',
+              createdAt: DateTime.utc(2026, 12, 20, 11, 30),
+              lastSeenAt: DateTime.utc(2026, 12, 20, 11, 30),
             ),
           ],
         );
         expect(prompt, isNot(contains('114.242.199.88')));
         expect(prompt, isNot(contains('secret-token-path')));
+        expect(prompt, isNot(contains('SecretNodeA')));
+        expect(prompt, isNot(contains('SecretNodeB')));
+        expect(prompt, contains('https://1.1.1.1/dns-query'));
+        expect(prompt, contains('via proxy only (US, no direct leak)'));
+        expect(prompt, contains('Rule audit source: profile YAML'));
+        expect(prompt, contains('Proxy-A'));
+        expect(prompt, contains('Proxy-B'));
+        expect(prompt, contains('via: DIRECT, 3x, 2h ago'));
         expect(prompt, contains('HTTPS_PROXY'));
         expect(prompt, contains('statsigapi.net'));
         expect(prompt, contains('WeChatAppEx'));
