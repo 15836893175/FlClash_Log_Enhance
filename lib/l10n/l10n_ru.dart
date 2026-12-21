@@ -5390,4 +5390,439 @@ class AppLocalizationsRu extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get envInspector => 'Аудит среды';
+
+  @override
+  String get envRunCheckup => 'Запустить проверку';
+
+  @override
+  String get envChecking => 'Проверка среды…';
+
+  @override
+  String get envTabOverview => 'Обзор';
+
+  @override
+  String get envTabWatchlist => 'Отслеживание';
+
+  @override
+  String get envTabLeaks => 'Утечки';
+
+  @override
+  String get envTabExitLog => 'Выходы';
+
+  @override
+  String envGradeLabel(Object grade) {
+    return 'Оценка $grade';
+  }
+
+  @override
+  String get envNotCheckedYet => 'Проверка ещё не запускалась';
+
+  @override
+  String get envNotCheckedHint =>
+      'Запустите проверку, чтобы оценить выходы, соответствие EDNS DNS, утечки IPv6 и защищаемые сервисы без изменения правил.';
+
+  @override
+  String get envNoFindingsTitle => 'Среда выглядит согласованной';
+
+  @override
+  String envFindingsSummary(Object count) {
+    return 'Найдено пунктов: $count';
+  }
+
+  @override
+  String get envExitMatrix => 'Сравнение выходов';
+
+  @override
+  String get envDirectExit => 'Прямой выход';
+
+  @override
+  String get envProxyExit => 'Основной прокси-выход';
+
+  @override
+  String get envIpv6Exit => 'Выход IPv6';
+
+  @override
+  String get envEdnsResolver => 'DNS-резолвер EDNS';
+
+  @override
+  String get envHostLocale => 'Язык и часовой пояс ОС';
+
+  @override
+  String get envUnavailable => 'Недоступно';
+
+  @override
+  String get envIpv6SafeNone => 'Не раскрыт (только IPv4)';
+
+  @override
+  String get envFindingsSection => 'Находки и рекомендации';
+
+  @override
+  String get envSeverityHigh => 'Высокий';
+
+  @override
+  String get envSeverityMedium => 'Средний';
+
+  @override
+  String get envSeverityInfo => 'Инфо';
+
+  @override
+  String get envImpactNone => 'Локальная работа: без влияния';
+
+  @override
+  String get envImpactLow => 'Локальная работа: малое влияние';
+
+  @override
+  String get envImpactCaution => 'Локальная работа: может затронуть звонки/LAN';
+
+  @override
+  String get envFindingDirectModeTitle => 'Включён режим Direct';
+
+  @override
+  String get envFindingDirectModeDesc =>
+      'Весь трафик идёт напрямую и раскрывает локальный IP отслеживаемым сервисам.';
+
+  @override
+  String get envFindingRestrictedAiTitle =>
+      'Сервис попал в ограниченный регион';
+
+  @override
+  String envFindingRestrictedAiDesc(Object subject, Object detail) {
+    return '$subject определил ограниченный регион $detail. Закрепите узел в поддерживаемом регионе.';
+  }
+
+  @override
+  String get envFindingSplitAiTitle =>
+      'ИИ-сервисы используют разные выходные IP';
+
+  @override
+  String envFindingSplitAiDesc(Object detail) {
+    return 'Держите связанные домены ИИ на одном стабильном выходе: $detail';
+  }
+
+  @override
+  String get envFindingAutoGroupTitle =>
+      'Чувствительный сервис использует автогруппу';
+
+  @override
+  String envFindingAutoGroupDesc(Object detail) {
+    return 'Группы автовыбора могут менять IP посреди сессии: $detail';
+  }
+
+  @override
+  String get envFindingDnsMismatchTitle =>
+      'Страна EDNS DNS не совпадает с прокси-выходом';
+
+  @override
+  String envFindingDnsMismatchDesc(Object detail) {
+    return 'Регион резолвера ($detail) может выдать прокси или утечку DNS.';
+  }
+
+  @override
+  String get envFindingDnsDomesticTitle =>
+      'Переопределение DNS использует только локальные серверы';
+
+  @override
+  String get envFindingDnsDomesticDesc =>
+      'Включите respect-rules или добавьте зарубежный fallback, чтобы избежать утечки DNS.';
+
+  @override
+  String get envFindingIpv6LeakTitle => 'Утечка IPv6 в обход IPv4-прокси';
+
+  @override
+  String envFindingIpv6LeakDesc(Object detail) {
+    return 'IPv6 вышел через $detail, что не совпадает с прокси IPv4.';
+  }
+
+  @override
+  String get envFindingDatacenterTitle =>
+      'Выходной IP помечен как дата-центр или рискованный';
+
+  @override
+  String envFindingDatacenterDesc(Object detail) {
+    return 'Строгие сервисы вроде Claude или Meta могут ограничивать IP дата-центров ($detail).';
+  }
+
+  @override
+  String get envFindingLocaleTitle =>
+      'Язык или часовой пояс ОС не совпадает с регионом выхода';
+
+  @override
+  String envFindingLocaleDesc(Object detail) {
+    return 'Параметры ОС: $detail. Строгие сайты сверяют язык, время и IP.';
+  }
+
+  @override
+  String get envFindingMitmTitle =>
+      'Расшифровка HTTPS затрагивает отслеживаемые хосты';
+
+  @override
+  String envFindingMitmDesc(Object detail) {
+    return 'MITM для этих хостов ($detail) меняет TLS-отпечаток и может вызвать блокировку.';
+  }
+
+  @override
+  String get envFindingTunStrictTitle => 'Параметр TUN strict-route отключён';
+
+  @override
+  String get envFindingTunStrictDesc =>
+      'Включение снижает утечки маршрутов, но проверьте доступ к LAN и корпоративному VPN.';
+
+  @override
+  String get envFindingTunIcmpTitle => 'TUN пересылает ICMP напрямую с хоста';
+
+  @override
+  String get envFindingTunIcmpDesc =>
+      'Включение disable-icmp-forwarding блокирует прямые ICMP-запросы, но отключит ping.';
+
+  @override
+  String get envFindingTunFakeIpTitle =>
+      'TUN использует стандартный диапазон 198.18.x.x';
+
+  @override
+  String envFindingTunFakeIpDesc(Object detail) {
+    return 'Некоторые сайты узнают $detail как прокси-TUN; при необходимости ограничьте WebRTC UDP в браузере.';
+  }
+
+  @override
+  String get envFindingRecentLeaksTitle =>
+      'Зафиксированы критичные утечки в истории';
+
+  @override
+  String envFindingRecentLeaksDesc(Object detail) {
+    return 'Обнаружено критичных событий утечки: $detail. Проверьте вкладку «Утечки».';
+  }
+
+  @override
+  String get envWatchlistHeader => 'Отслеживаемые семейства';
+
+  @override
+  String get envCustomDomains => 'Свои отслеживаемые домены';
+
+  @override
+  String get envAddCustomDomain => 'Добавить домен';
+
+  @override
+  String get envCustomDomainHint => 'Суффикс домена, напр. example.com';
+
+  @override
+  String get envNoCustomDomains => 'Своих доменов пока нет';
+
+  @override
+  String get envFamilyPinned => 'Фиксированная группа';
+
+  @override
+  String envFamilyAutoGroup(Object group) {
+    return 'Автогруппа: $group';
+  }
+
+  @override
+  String envFamilyLastExit(Object exit) {
+    return 'Последний выход: $exit';
+  }
+
+  @override
+  String get envFamilyNoTraffic => 'Недавний трафик не зафиксирован';
+
+  @override
+  String envFamilyLeakCount(Object count) {
+    return 'Предупреждений: $count';
+  }
+
+  @override
+  String get envLeakFilterAll => 'Все';
+
+  @override
+  String get envLeakFilterRequest => 'Прямые';
+
+  @override
+  String get envLeakFilterDns => 'DNS';
+
+  @override
+  String get envLeakFilterDrift => 'Смена';
+
+  @override
+  String get envLeakFilterStunDoh => 'STUN / DoH';
+
+  @override
+  String get envScanHistory => 'Сканировать историю';
+
+  @override
+  String envScanHistoryDone(Object count) {
+    return 'Сканирование завершено: найдено $count событий утечки.';
+  }
+
+  @override
+  String get envNoLeaks => 'Утечек не зафиксировано';
+
+  @override
+  String get envNoLeaksHint =>
+      'Фоновый аудит фиксирует прямые утечки доменов, смену выходов, прямой STUN, обход DoT/DoH и локальные утечки DNS.';
+
+  @override
+  String get envClearLeaksConfirm => 'Очистить все записи об утечках?';
+
+  @override
+  String get envClearExitsConfirm => 'Очистить всю историю выходов?';
+
+  @override
+  String get envNoExitSnapshots => 'История выходов пока пуста';
+
+  @override
+  String get envNoExitSnapshotsHint =>
+      'Запустите проверку, чтобы отслеживать изменения IP и регионов выхода.';
+
+  @override
+  String get envLeakKindSensitiveDirect => 'Прямая утечка домена';
+
+  @override
+  String get envLeakKindExitDrift => 'Смена выхода сервиса';
+
+  @override
+  String get envLeakKindStunDirect => 'Прямой STUN / WebRTC';
+
+  @override
+  String get envLeakKindDnsBypass => 'Обход DNS (DoT / DoH)';
+
+  @override
+  String get envLeakKindDnsDomestic => 'Локальная утечка DNS';
+
+  @override
+  String envHitCount(Object count) {
+    return '$count×';
+  }
+
+  @override
+  String get envEventDetail => 'Детали события аудита';
+
+  @override
+  String get envUpstreamDns => 'Вышестоящий DNS';
+
+  @override
+  String get envCustomFamily => 'Свой';
+
+  @override
+  String get envLastSeen => 'Последний раз';
+
+  @override
+  String get envFirstSeen => 'Первый раз';
+
+  @override
+  String get envSearchLeaksHint => 'Поиск по хосту, процессу, выходу, DNS';
+
+  @override
+  String get envProxyEnvVars => 'Переменные прокси в shell';
+
+  @override
+  String get envProxyEnvClean => 'Не обнаружены';
+
+  @override
+  String get envCopyAiPrompt => 'Копировать промпт для ИИ';
+
+  @override
+  String get envFindingGoogleAuthSplitTitle =>
+      'Разные выходы у входа Google и Gemini/AI';
+
+  @override
+  String envFindingGoogleAuthSplitDesc(Object detail) {
+    return 'Закрепите accounts.google.com и oauth2.googleapis.com на том же чистом выходе, что и Gemini/Antigravity ($detail).';
+  }
+
+  @override
+  String get envFindingShellProxyEnvTitle =>
+      'Обнаружены переменные прокси в shell';
+
+  @override
+  String envFindingShellProxyEnvDesc(Object detail) {
+    return 'Найдено: $detail. При активном TUN очистите эти переменные, чтобы Claude Code и CLI-инструменты не выдавали прокси-отпечаток.';
+  }
+
+  @override
+  String get envFindingTunSystemProxyTitle =>
+      'Одновременно включены TUN и системный прокси';
+
+  @override
+  String get envFindingTunSystemProxyDesc =>
+      'Отключение системного прокси при работе TUN снижает число признаков прокси для настольных ИИ-приложений без вреда для локальной работы.';
+
+  @override
+  String get envFindingDomesticDoh3Title =>
+      'Локальный DNS использует HTTP/3 (h3://)';
+
+  @override
+  String envFindingDomesticDoh3Desc(Object detail) {
+    return 'Найдено: $detail. NAT домашних роутеров часто сбрасывает UDP 443; переключитесь на TCP HTTP/2 https:// для стабильности.';
+  }
+
+  @override
+  String get envFindingMatchDirectTitle =>
+      'Итоговое правило MATCH ведёт в DIRECT';
+
+  @override
+  String get envFindingMatchDirectDesc =>
+      'В режиме чёрного списка новые домены Claude/OpenAI и флаги функций сразу утекают через локальный IP. Направьте MATCH в прокси-группу.';
+
+  @override
+  String get envFindingDesktopGeoipCnTitle =>
+      'Правило GEOIP,CN на ПК резолвит DNS локально';
+
+  @override
+  String get envFindingDesktopGeoipCnDesc =>
+      'Добавьте no-resolve к GEOIP,CN / CN-IP на ПК, чтобы редкие зарубежные ИИ-домены не уходили в локальный DNS; для мини-программ WeChat разрешите WeChatAppEx.';
+
+  @override
+  String get envFindingLanNoResolveTitle =>
+      'В правиле LAN отсутствует no-resolve';
+
+  @override
+  String get envFindingLanNoResolveDesc =>
+      'Добавьте no-resolve к правилам GEOIP,LAN / локальных сетей, чтобы отравленный DNS с ответом 127.0.0.1 или 0.0.0.0 не уходил в DIRECT.';
+
+  @override
+  String get envFindingWechatMainDirectTitle =>
+      'Весь процесс WeChat направлен в DIRECT';
+
+  @override
+  String get envFindingWechatMainDirectDesc =>
+      'Сузьте правило до подпроцесса мини-программ (WeChatAppEx / WeChatAppEx.exe), чтобы ссылки из чатов по-прежнему шли через прокси.';
+
+  @override
+  String get envFindingQuicNotBlockedTitle =>
+      'Исходящий QUIC (UDP 443) не блокируется';
+
+  @override
+  String get envFindingQuicNotBlockedDesc =>
+      'Отклонение исходящего UDP 443 заставляет браузеры и ИИ-клиенты мгновенно перейти на TCP/HTTPS через туннель.';
+
+  @override
+  String get envPromptIntro =>
+      'Проведите аудит и усиление моих правил Clash / Mihomo / Concord на основе этого обезличенного отчёта (без паролей, подписок и домашнего IP).';
+
+  @override
+  String get envPromptSnapshotHeading => 'Снимок окружения';
+
+  @override
+  String get envPromptServicesHeading => 'Результаты проверок сервисов';
+
+  @override
+  String get envPromptFindingsHeading => 'Выявленные замечания';
+
+  @override
+  String get envPromptLeaksHeading => 'Недавние утечки (без дублей)';
+
+  @override
+  String get envPromptRequirementsHeading => 'Требования к усилению';
+
+  @override
+  String get envPromptRequirementsBody =>
+      '1. Не нарушать повседневную локальную работу: домены/IP материкового Китая, рабочие сервисы и мини-программы WeChat остаются DIRECT (на ПК только WeChatAppEx, не весь WeChat).\n2. Усилить Claude (anthropic.com, claude.ai, claude.com, clau.de, claudeusercontent.com), OpenAI, Gemini/Antigravity, вход Google (accounts.google.com, oauth2.googleapis.com) и флаги функций (statsigapi.net, featuregates.org) через единую фиксированную прокси-группу.\n3. Оставить no-resolve для GEOIP,CN (на ПК) и LAN, не вести MATCH в DIRECT, заменить локальный h3:// на https://, отключить IPv6, блокировать исходящий UDP 443 и напомнить очистить переменные прокси shell при TUN.\n4. Вывести минимальные YAML-фрагменты Clash/Mihomo с понятными комментариями без вымышленных URL и учётных данных.';
+
+  @override
+  String get quicBlockedLabel => 'QUIC заблокирован';
+
+  @override
+  String get quicAgingNote =>
+      'Заблокировано мгновенно; таймер — очистка неактивной UDP-сессии';
 }

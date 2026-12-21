@@ -9446,6 +9446,726 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 inbound of this subscription was ignored. You can trust the subscription in its settings.} other{{count} inbounds of this subscription were ignored. You can trust the subscription in its settings.}}'**
   String ignoredInbounds(num count);
+
+  /// No description provided for @envInspector.
+  ///
+  /// In en, this message translates to:
+  /// **'Environment Inspector'**
+  String get envInspector;
+
+  /// No description provided for @envRunCheckup.
+  ///
+  /// In en, this message translates to:
+  /// **'Run checkup'**
+  String get envRunCheckup;
+
+  /// No description provided for @envChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Inspecting environment…'**
+  String get envChecking;
+
+  /// No description provided for @envTabOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get envTabOverview;
+
+  /// No description provided for @envTabWatchlist.
+  ///
+  /// In en, this message translates to:
+  /// **'Watchlist'**
+  String get envTabWatchlist;
+
+  /// No description provided for @envTabLeaks.
+  ///
+  /// In en, this message translates to:
+  /// **'Leak Log'**
+  String get envTabLeaks;
+
+  /// No description provided for @envTabExitLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit Trail'**
+  String get envTabExitLog;
+
+  /// No description provided for @envGradeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Grade {grade}'**
+  String envGradeLabel(Object grade);
+
+  /// No description provided for @envNotCheckedYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No checkup run yet'**
+  String get envNotCheckedYet;
+
+  /// No description provided for @envNotCheckedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Run a checkup to inspect multi-exit routing, EDNS DNS alignment, IPv6 leaks, and watched service exposure without changing your rules.'**
+  String get envNotCheckedHint;
+
+  /// No description provided for @envNoFindingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Environment looks consistent'**
+  String get envNoFindingsTitle;
+
+  /// No description provided for @envFindingsSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} item(s) to review'**
+  String envFindingsSummary(Object count);
+
+  /// No description provided for @envExitMatrix.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit comparison'**
+  String get envExitMatrix;
+
+  /// No description provided for @envDirectExit.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct (domestic)'**
+  String get envDirectExit;
+
+  /// No description provided for @envProxyExit.
+  ///
+  /// In en, this message translates to:
+  /// **'Default proxy exit'**
+  String get envProxyExit;
+
+  /// No description provided for @envIpv6Exit.
+  ///
+  /// In en, this message translates to:
+  /// **'IPv6 exit'**
+  String get envIpv6Exit;
+
+  /// No description provided for @envEdnsResolver.
+  ///
+  /// In en, this message translates to:
+  /// **'EDNS DNS resolver'**
+  String get envEdnsResolver;
+
+  /// No description provided for @envHostLocale.
+  ///
+  /// In en, this message translates to:
+  /// **'Host locale & timezone'**
+  String get envHostLocale;
+
+  /// No description provided for @envUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable'**
+  String get envUnavailable;
+
+  /// No description provided for @envIpv6SafeNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Not exposed (IPv4 only)'**
+  String get envIpv6SafeNone;
+
+  /// No description provided for @envFindingsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Findings & hardening notes'**
+  String get envFindingsSection;
+
+  /// No description provided for @envSeverityHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get envSeverityHigh;
+
+  /// No description provided for @envSeverityMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get envSeverityMedium;
+
+  /// No description provided for @envSeverityInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Notice'**
+  String get envSeverityInfo;
+
+  /// No description provided for @envImpactNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Domestic work: no impact'**
+  String get envImpactNone;
+
+  /// No description provided for @envImpactLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Domestic work: low impact'**
+  String get envImpactLow;
+
+  /// No description provided for @envImpactCaution.
+  ///
+  /// In en, this message translates to:
+  /// **'Domestic work: may affect calls/LAN'**
+  String get envImpactCaution;
+
+  /// No description provided for @envFindingDirectModeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Outbound mode is set to Direct'**
+  String get envFindingDirectModeTitle;
+
+  /// No description provided for @envFindingDirectModeDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'All traffic bypasses proxies, exposing watched services to your local IP.'**
+  String get envFindingDirectModeDesc;
+
+  /// No description provided for @envFindingRestrictedAiTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Watched service landed in a restricted region'**
+  String get envFindingRestrictedAiTitle;
+
+  /// No description provided for @envFindingRestrictedAiDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'{subject} saw region {detail}. Pin it to a clean supported region.'**
+  String envFindingRestrictedAiDesc(Object subject, Object detail);
+
+  /// No description provided for @envFindingSplitAiTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI services use different exit IPs'**
+  String get envFindingSplitAiTitle;
+
+  /// No description provided for @envFindingSplitAiDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep related AI domains on one stable exit to avoid cross-exit risk: {detail}'**
+  String envFindingSplitAiDesc(Object detail);
+
+  /// No description provided for @envFindingAutoGroupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sensitive family uses an auto-switching group'**
+  String get envFindingAutoGroupTitle;
+
+  /// No description provided for @envFindingAutoGroupDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-test or load-balance groups can silently change exit IPs mid-session: {detail}'**
+  String envFindingAutoGroupDesc(Object detail);
+
+  /// No description provided for @envFindingDnsMismatchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'EDNS DNS resolver country differs from proxy exit'**
+  String get envFindingDnsMismatchTitle;
+
+  /// No description provided for @envFindingDnsMismatchDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Resolver location ({detail}) may expose proxy usage or split DNS.'**
+  String envFindingDnsMismatchDesc(Object detail);
+
+  /// No description provided for @envFindingDnsDomesticTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'DNS override uses domestic resolvers only'**
+  String get envFindingDnsDomesticTitle;
+
+  /// No description provided for @envFindingDnsDomesticDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable respect-rules or configure foreign fallback resolvers so overseas domains do not leak to domestic DNS.'**
+  String get envFindingDnsDomesticDesc;
+
+  /// No description provided for @envFindingIpv6LeakTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'IPv6 traffic leaked outside the IPv4 proxy'**
+  String get envFindingIpv6LeakTitle;
+
+  /// No description provided for @envFindingIpv6LeakDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'IPv6 exited via {detail}, inconsistent with the IPv4 proxy.'**
+  String envFindingIpv6LeakDesc(Object detail);
+
+  /// No description provided for @envFindingDatacenterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Proxy exit IP is flagged as hosting or risky'**
+  String get envFindingDatacenterTitle;
+
+  /// No description provided for @envFindingDatacenterDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Strict services such as Claude or Meta may challenge hosting IPs ({detail}).'**
+  String envFindingDatacenterDesc(Object detail);
+
+  /// No description provided for @envFindingLocaleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Host language or timezone differs from exit region'**
+  String get envFindingLocaleTitle;
+
+  /// No description provided for @envFindingLocaleDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Host reports {detail}. High-risk sites can cross-check browser locale and clock against IP.'**
+  String envFindingLocaleDesc(Object detail);
+
+  /// No description provided for @envFindingMitmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'HTTPS decryption includes watched sensitive hosts'**
+  String get envFindingMitmTitle;
+
+  /// No description provided for @envFindingMitmDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Decrypting watched hosts ({detail}) alters TLS fingerprints and can trigger strict blocks.'**
+  String envFindingMitmDesc(Object detail);
+
+  /// No description provided for @envFindingTunStrictTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'TUN strict-route is disabled'**
+  String get envFindingTunStrictTitle;
+
+  /// No description provided for @envFindingTunStrictDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Enabling strict-route reduces system route leaks, but verify LAN or corporate VPN access.'**
+  String get envFindingTunStrictDesc;
+
+  /// No description provided for @envFindingTunIcmpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'TUN forwards ICMP directly from host'**
+  String get envFindingTunIcmpTitle;
+
+  /// No description provided for @envFindingTunIcmpDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Enabling disable-icmp-forwarding prevents direct ICMP probes, though ping diagnostics stop working.'**
+  String get envFindingTunIcmpDesc;
+
+  /// No description provided for @envFindingTunFakeIpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'TUN uses the default 198.18.x.x Fake-IP range'**
+  String get envFindingTunFakeIpTitle;
+
+  /// No description provided for @envFindingTunFakeIpDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Local interface probes can recognize {detail} as a proxy TUN adapter; restrict browser non-proxied WebRTC UDP if needed.'**
+  String envFindingTunFakeIpDesc(Object detail);
+
+  /// No description provided for @envFindingRecentLeaksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Historical high-severity leaks recorded'**
+  String get envFindingRecentLeaksTitle;
+
+  /// No description provided for @envFindingRecentLeaksDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'{detail} high-severity request or DNS leak event(s) were captured. Inspect the Leak Log tab.'**
+  String envFindingRecentLeaksDesc(Object detail);
+
+  /// No description provided for @envWatchlistHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Monitored service families'**
+  String get envWatchlistHeader;
+
+  /// No description provided for @envCustomDomains.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom watched domains'**
+  String get envCustomDomains;
+
+  /// No description provided for @envAddCustomDomain.
+  ///
+  /// In en, this message translates to:
+  /// **'Add watched domain'**
+  String get envAddCustomDomain;
+
+  /// No description provided for @envCustomDomainHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Domain suffix, e.g. example.com'**
+  String get envCustomDomainHint;
+
+  /// No description provided for @envNoCustomDomains.
+  ///
+  /// In en, this message translates to:
+  /// **'No custom domains yet'**
+  String get envNoCustomDomains;
+
+  /// No description provided for @envFamilyPinned.
+  ///
+  /// In en, this message translates to:
+  /// **'Pinned group'**
+  String get envFamilyPinned;
+
+  /// No description provided for @envFamilyAutoGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto group: {group}'**
+  String envFamilyAutoGroup(Object group);
+
+  /// No description provided for @envFamilyLastExit.
+  ///
+  /// In en, this message translates to:
+  /// **'Observed exit: {exit}'**
+  String envFamilyLastExit(Object exit);
+
+  /// No description provided for @envFamilyNoTraffic.
+  ///
+  /// In en, this message translates to:
+  /// **'No recent traffic observed'**
+  String get envFamilyNoTraffic;
+
+  /// No description provided for @envFamilyLeakCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} alert(s)'**
+  String envFamilyLeakCount(Object count);
+
+  /// No description provided for @envLeakFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get envLeakFilterAll;
+
+  /// No description provided for @envLeakFilterRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct'**
+  String get envLeakFilterRequest;
+
+  /// No description provided for @envLeakFilterDns.
+  ///
+  /// In en, this message translates to:
+  /// **'DNS'**
+  String get envLeakFilterDns;
+
+  /// No description provided for @envLeakFilterDrift.
+  ///
+  /// In en, this message translates to:
+  /// **'Drift'**
+  String get envLeakFilterDrift;
+
+  /// No description provided for @envLeakFilterStunDoh.
+  ///
+  /// In en, this message translates to:
+  /// **'STUN / DoH'**
+  String get envLeakFilterStunDoh;
+
+  /// No description provided for @envScanHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan history'**
+  String get envScanHistory;
+
+  /// No description provided for @envScanHistoryDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan complete: {count} leak event(s) found in recent history.'**
+  String envScanHistoryDone(Object count);
+
+  /// No description provided for @envNoLeaks.
+  ///
+  /// In en, this message translates to:
+  /// **'No leak events recorded'**
+  String get envNoLeaks;
+
+  /// No description provided for @envNoLeaksHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Background auditing records direct leaks of watched domains, exit drifts, direct STUN, DoT/DoH bypasses, and domestic DNS leaks.'**
+  String get envNoLeaksHint;
+
+  /// No description provided for @envClearLeaksConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all recorded leak events?'**
+  String get envClearLeaksConfirm;
+
+  /// No description provided for @envClearExitsConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all recorded exit snapshots?'**
+  String get envClearExitsConfirm;
+
+  /// No description provided for @envNoExitSnapshots.
+  ///
+  /// In en, this message translates to:
+  /// **'No exit history recorded yet'**
+  String get envNoExitSnapshots;
+
+  /// No description provided for @envNoExitSnapshotsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Run a checkup to start tracking exit IP and region changes over time.'**
+  String get envNoExitSnapshotsHint;
+
+  /// No description provided for @envLeakKindSensitiveDirect.
+  ///
+  /// In en, this message translates to:
+  /// **'Sensitive direct leak'**
+  String get envLeakKindSensitiveDirect;
+
+  /// No description provided for @envLeakKindExitDrift.
+  ///
+  /// In en, this message translates to:
+  /// **'Sensitive exit drift'**
+  String get envLeakKindExitDrift;
+
+  /// No description provided for @envLeakKindStunDirect.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct STUN / WebRTC'**
+  String get envLeakKindStunDirect;
+
+  /// No description provided for @envLeakKindDnsBypass.
+  ///
+  /// In en, this message translates to:
+  /// **'DNS bypass (DoT / DoH)'**
+  String get envLeakKindDnsBypass;
+
+  /// No description provided for @envLeakKindDnsDomestic.
+  ///
+  /// In en, this message translates to:
+  /// **'Domestic DNS leak'**
+  String get envLeakKindDnsDomestic;
+
+  /// No description provided for @envHitCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}x'**
+  String envHitCount(Object count);
+
+  /// No description provided for @envEventDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Audit event detail'**
+  String get envEventDetail;
+
+  /// No description provided for @envUpstreamDns.
+  ///
+  /// In en, this message translates to:
+  /// **'Upstream DNS'**
+  String get envUpstreamDns;
+
+  /// No description provided for @envCustomFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get envCustomFamily;
+
+  /// No description provided for @envLastSeen.
+  ///
+  /// In en, this message translates to:
+  /// **'Last seen'**
+  String get envLastSeen;
+
+  /// No description provided for @envFirstSeen.
+  ///
+  /// In en, this message translates to:
+  /// **'First seen'**
+  String get envFirstSeen;
+
+  /// No description provided for @envSearchLeaksHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search host, process, outbound, DNS'**
+  String get envSearchLeaksHint;
+
+  /// No description provided for @envProxyEnvVars.
+  ///
+  /// In en, this message translates to:
+  /// **'Shell proxy variables'**
+  String get envProxyEnvVars;
+
+  /// No description provided for @envProxyEnvClean.
+  ///
+  /// In en, this message translates to:
+  /// **'None detected'**
+  String get envProxyEnvClean;
+
+  /// No description provided for @envCopyAiPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy AI fix prompt'**
+  String get envCopyAiPrompt;
+
+  /// No description provided for @envFindingGoogleAuthSplitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Google login and Gemini/AI use different exits'**
+  String get envFindingGoogleAuthSplitTitle;
+
+  /// No description provided for @envFindingGoogleAuthSplitDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin accounts.google.com and oauth2.googleapis.com to the same clean exit as Gemini/Antigravity ({detail}).'**
+  String envFindingGoogleAuthSplitDesc(Object detail);
+
+  /// No description provided for @envFindingShellProxyEnvTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shell proxy environment variables detected'**
+  String get envFindingShellProxyEnvTitle;
+
+  /// No description provided for @envFindingShellProxyEnvDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Detected {detail}. When TUN is active, clearing shell proxy variables avoids proxy fingerprints and split WebSocket routing in Claude Code and AI CLIs.'**
+  String envFindingShellProxyEnvDesc(Object detail);
+
+  /// No description provided for @envFindingTunSystemProxyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Both TUN and desktop system proxy are enabled'**
+  String get envFindingTunSystemProxyTitle;
+
+  /// No description provided for @envFindingTunSystemProxyDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Turning off system proxy while TUN handles routing gives AI desktop apps a cleaner direct-NIC view with minimal impact on domestic apps.'**
+  String get envFindingTunSystemProxyDesc;
+
+  /// No description provided for @envFindingDomesticDoh3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Domestic DNS uses HTTP/3 (h3://)'**
+  String get envFindingDomesticDoh3Title;
+
+  /// No description provided for @envFindingDomesticDoh3Desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Detected {detail}. Domestic carrier and router NATs aggressively drop idle UDP 443; switch to TCP HTTP/2 https:// for stabler resolution.'**
+  String envFindingDomesticDoh3Desc(Object detail);
+
+  /// No description provided for @envFindingMatchDirectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Final MATCH rule routes DIRECT'**
+  String get envFindingMatchDirectTitle;
+
+  /// No description provided for @envFindingMatchDirectDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'In blacklist mode, newly added Claude/OpenAI or feature-flag domains immediately leak your local IP. Route MATCH to a proxy group while keeping domestic domains and IPs direct.'**
+  String get envFindingMatchDirectDesc;
+
+  /// No description provided for @envFindingDesktopGeoipCnTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Desktop China IP rule resolves DNS locally'**
+  String get envFindingDesktopGeoipCnTitle;
+
+  /// No description provided for @envFindingDesktopGeoipCnDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Add no-resolve to GEOIP,CN / CN-IP on desktop so uncatalogued overseas AI domains never trigger domestic DNS lookups. For desktop WeChat mini-programs, allow WeChatAppEx instead.'**
+  String get envFindingDesktopGeoipCnDesc;
+
+  /// No description provided for @envFindingLanNoResolveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'LAN rule lacks no-resolve'**
+  String get envFindingLanNoResolveTitle;
+
+  /// No description provided for @envFindingLanNoResolveDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Add no-resolve to GEOIP,LAN / private IP rules so DNS-poisoned overseas domains returning 127.0.0.1 or 0.0.0.0 cannot match direct.'**
+  String get envFindingLanNoResolveDesc;
+
+  /// No description provided for @envFindingWechatMainDirectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole WeChat process is set to DIRECT'**
+  String get envFindingWechatMainDirectTitle;
+
+  /// No description provided for @envFindingWechatMainDirectDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Narrowing the rule to the mini-program subprocess (WeChatAppEx / WeChatAppEx.exe) keeps mini-programs direct while links opened in chats still route properly.'**
+  String get envFindingWechatMainDirectDesc;
+
+  /// No description provided for @envFindingQuicNotBlockedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Outbound QUIC (UDP 443) is not blocked'**
+  String get envFindingQuicNotBlockedTitle;
+
+  /// No description provided for @envFindingQuicNotBlockedDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejecting outbound UDP 443 forces browsers and AI clients to fall back cleanly to TCP/HTTPS through the tunnel, reducing UDP leak and transport issues.'**
+  String get envFindingQuicNotBlockedDesc;
+
+  /// No description provided for @envPromptIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Audit and harden my Clash / Mihomo / Concord proxy rules based on this desensitized Environment Inspector report (no secrets, passwords, subscription links, or local domestic IP are included).'**
+  String get envPromptIntro;
+
+  /// No description provided for @envPromptSnapshotHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Environment snapshot'**
+  String get envPromptSnapshotHeading;
+
+  /// No description provided for @envPromptServicesHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Service probe results'**
+  String get envPromptServicesHeading;
+
+  /// No description provided for @envPromptFindingsHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Checkup findings'**
+  String get envPromptFindingsHeading;
+
+  /// No description provided for @envPromptLeaksHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent leak events (deduplicated)'**
+  String get envPromptLeaksHeading;
+
+  /// No description provided for @envPromptRequirementsHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Hardening requirements'**
+  String get envPromptRequirementsHeading;
+
+  /// No description provided for @envPromptRequirementsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'1. Do NOT break domestic daily work: keep mainland China domains, domestic IPs, corporate/office apps, and WeChat mini-programs direct (on desktop, allow only WeChatAppEx / WeChatAppEx.exe instead of the whole WeChat process).\n2. Prioritize hardening Claude (anthropic.com, claude.ai, claude.com, clau.de, claudeusercontent.com), OpenAI (openai.com, chatgpt.com, oaistatic.com, oaiusercontent.com, sora.com), Gemini/Antigravity (gemini.google.com, aistudio.google.com, generativelanguage.googleapis.com, antigravity.google, cloudcode-pa.googleapis.com), Google Auth (accounts.google.com, oauth2.googleapis.com), and AI feature-flag hosts (statsigapi.net, featuregates.org) onto a single pinned clean exit group (never DIRECT or auto-switching).\n3. Keep desktop GEOIP,CN and LAN rules with no-resolve, ensure MATCH does not point to DIRECT, replace domestic h3:// DoH3 with TCP https:// DoH, keep IPv6 disabled, block outbound QUIC (UDP 443), and remind me to clear shell proxy env vars if TUN is enabled.\n4. Output minimal, ready-to-paste Clash/Mihomo YAML snippets with clear comments, and never invent subscription URLs or credentials.'**
+  String get envPromptRequirementsBody;
+
+  /// No description provided for @quicBlockedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'QUIC blocked'**
+  String get quicBlockedLabel;
+
+  /// No description provided for @quicAgingNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked immediately; timer is UDP idle cleanup'**
+  String get quicAgingNote;
 }
 
 class _AppLocalizationsDelegate

@@ -5095,4 +5095,417 @@ class AppLocalizationsZh extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get envInspector => '环境监察';
+
+  @override
+  String get envRunCheckup => '开始体检';
+
+  @override
+  String get envChecking => '正在体检环境…';
+
+  @override
+  String get envTabOverview => '环境体检';
+
+  @override
+  String get envTabWatchlist => '专项护航';
+
+  @override
+  String get envTabLeaks => '泄露记录';
+
+  @override
+  String get envTabExitLog => '出口轨迹';
+
+  @override
+  String envGradeLabel(Object grade) {
+    return '评级 $grade';
+  }
+
+  @override
+  String get envNotCheckedYet => '尚未执行体检';
+
+  @override
+  String get envNotCheckedHint =>
+      '点击开始体检，将检测多出口分流、EDNS 解析器归属、IPv6 泄露与重点服务环境，不会修改你的现有规则。';
+
+  @override
+  String get envNoFindingsTitle => '当前环境未发现明显异常';
+
+  @override
+  String envFindingsSummary(Object count) {
+    return '发现 $count 项需关注';
+  }
+
+  @override
+  String get envExitMatrix => '多出口分流对比';
+
+  @override
+  String get envDirectExit => '国内直连出口';
+
+  @override
+  String get envProxyExit => '默认代理出口';
+
+  @override
+  String get envIpv6Exit => 'IPv6 出口';
+
+  @override
+  String get envEdnsResolver => 'EDNS DNS 解析器';
+
+  @override
+  String get envHostLocale => '本机语言与时区';
+
+  @override
+  String get envUnavailable => '不可用';
+
+  @override
+  String get envIpv6SafeNone => '未暴露（仅 IPv4）';
+
+  @override
+  String get envFindingsSection => '风险体检与加固建议';
+
+  @override
+  String get envSeverityHigh => '高危';
+
+  @override
+  String get envSeverityMedium => '中危';
+
+  @override
+  String get envSeverityInfo => '提示';
+
+  @override
+  String get envImpactNone => '国内工作：无影响';
+
+  @override
+  String get envImpactLow => '国内工作：低影响';
+
+  @override
+  String get envImpactCaution => '国内工作：可能影响通话或内网';
+
+  @override
+  String get envFindingDirectModeTitle => '当前处于直连模式';
+
+  @override
+  String get envFindingDirectModeDesc => '所有流量均直连出网，重点服务会直接暴露本机 IP。';
+
+  @override
+  String get envFindingRestrictedAiTitle => '重点服务落入受限地区';
+
+  @override
+  String envFindingRestrictedAiDesc(Object subject, Object detail) {
+    return '$subject 识别到受限地区 $detail，建议锁定到支持地区的固定节点。';
+  }
+
+  @override
+  String get envFindingSplitAiTitle => 'AI 服务出口 IP 不一致';
+
+  @override
+  String envFindingSplitAiDesc(Object detail) {
+    return '不同 AI 服务走到了不同出口（$detail），建议固定到同一干净出口。';
+  }
+
+  @override
+  String get envFindingAutoGroupTitle => '高敏服务使用了自动切换策略组';
+
+  @override
+  String envFindingAutoGroupDesc(Object detail) {
+    return '测速或负载均衡组可能在会话中自动切节点（$detail），建议改为手动固定节点。';
+  }
+
+  @override
+  String get envFindingDnsMismatchTitle => 'EDNS 解析器地区与代理出口不一致';
+
+  @override
+  String envFindingDnsMismatchDesc(Object detail) {
+    return 'DNS 解析器归属地与代理出口不一致（$detail），存在 DNS 泄露或分流错位风险。';
+  }
+
+  @override
+  String get envFindingDnsDomesticTitle => 'DNS 覆盖仅配置了国内上游';
+
+  @override
+  String get envFindingDnsDomesticDesc =>
+      '未开启 respect-rules 且无海外 fallback，海外域名解析可能泄露给国内 DNS。';
+
+  @override
+  String get envFindingIpv6LeakTitle => '检测到 IPv6 出口泄露或错位';
+
+  @override
+  String envFindingIpv6LeakDesc(Object detail) {
+    return 'IPv6 通过 $detail 出网，与 IPv4 代理出口不一致。';
+  }
+
+  @override
+  String get envFindingDatacenterTitle => '代理出口 IP 为机房或高风险段';
+
+  @override
+  String envFindingDatacenterDesc(Object detail) {
+    return 'Claude、Meta 等高风控平台对机房或高风险 IP 更敏感（$detail）。';
+  }
+
+  @override
+  String get envFindingLocaleTitle => '本机语言/时区与出口地区不一致';
+
+  @override
+  String envFindingLocaleDesc(Object detail) {
+    return '本机环境为 $detail，高风控网站可能交叉比对浏览器语言、时区与 IP 归属地。';
+  }
+
+  @override
+  String get envFindingMitmTitle => 'HTTPS 解密命中了高敏域名';
+
+  @override
+  String envFindingMitmDesc(Object detail) {
+    return '对高敏域名（$detail）开启 MITM 解密会改变 TLS 指纹，强烈建议从解密列表排除。';
+  }
+
+  @override
+  String get envFindingTunStrictTitle => 'TUN 严格路由（strict-route）未开启';
+
+  @override
+  String get envFindingTunStrictDesc =>
+      '开启可减少系统路由绕过，但使用公司内网 VPN 或局域网设备时需注意排除网段。';
+
+  @override
+  String get envFindingTunIcmpTitle => 'TUN 的 ICMP 默认由宿主直连发出';
+
+  @override
+  String get envFindingTunIcmpDesc =>
+      '开启禁用 ICMP 转发可避免直连探测暴露本机网络，仅影响常规 ping 排障。';
+
+  @override
+  String get envFindingTunFakeIpTitle => 'TUN 使用默认 198.18.x.x 网段';
+
+  @override
+  String envFindingTunFakeIpDesc(Object detail) {
+    return '部分站点可通过本地网络枚举识别 $detail 为代理虚拟网卡，需要强伪装时建议在浏览器限制非代理 WebRTC UDP。';
+  }
+
+  @override
+  String get envFindingRecentLeaksTitle => '黑匣子中存在高危历史泄露记录';
+
+  @override
+  String envFindingRecentLeaksDesc(Object detail) {
+    return '已捕获 $detail 条高危直连或国内 DNS 泄露记录，请在「泄露记录」中核查。';
+  }
+
+  @override
+  String get envWatchlistHeader => '重点护航服务族';
+
+  @override
+  String get envCustomDomains => '自定义监控域名';
+
+  @override
+  String get envAddCustomDomain => '添加监控域名';
+
+  @override
+  String get envCustomDomainHint => '输入域名后缀，例如 example.com';
+
+  @override
+  String get envNoCustomDomains => '暂未添加自定义域名';
+
+  @override
+  String get envFamilyPinned => '固定节点组';
+
+  @override
+  String envFamilyAutoGroup(Object group) {
+    return '自动切换组：$group';
+  }
+
+  @override
+  String envFamilyLastExit(Object exit) {
+    return '近期出口：$exit';
+  }
+
+  @override
+  String get envFamilyNoTraffic => '暂未观测到近期流量';
+
+  @override
+  String envFamilyLeakCount(Object count) {
+    return '$count 条告警';
+  }
+
+  @override
+  String get envLeakFilterAll => '全部';
+
+  @override
+  String get envLeakFilterRequest => '直连泄露';
+
+  @override
+  String get envLeakFilterDns => 'DNS 泄露';
+
+  @override
+  String get envLeakFilterDrift => '节点漂移';
+
+  @override
+  String get envLeakFilterStunDoh => 'STUN / DoH';
+
+  @override
+  String get envScanHistory => '回溯扫描历史';
+
+  @override
+  String envScanHistoryDone(Object count) {
+    return '回溯完成：在近期历史连接中检出 $count 条疑似泄露。';
+  }
+
+  @override
+  String get envNoLeaks => '暂未记录到泄露事件';
+
+  @override
+  String get envNoLeaksHint =>
+      '后台将自动旁路记录高敏域名直连、出口漂移、直连 STUN、DoT/DoH 绕过与国内 DNS 解析泄露。';
+
+  @override
+  String get envClearLeaksConfirm => '清空所有历史泄露记录？';
+
+  @override
+  String get envClearExitsConfirm => '清空所有出口轨迹记录？';
+
+  @override
+  String get envNoExitSnapshots => '暂无出口轨迹记录';
+
+  @override
+  String get envNoExitSnapshotsHint => '执行环境体检后，会自动记录各服务的出口 IP 与地区变化轨迹。';
+
+  @override
+  String get envLeakKindSensitiveDirect => '高敏域名直连泄露';
+
+  @override
+  String get envLeakKindExitDrift => '高敏服务出口漂移';
+
+  @override
+  String get envLeakKindStunDirect => '直连 STUN / WebRTC';
+
+  @override
+  String get envLeakKindDnsBypass => '绕过内核 DNS（DoT/DoH）';
+
+  @override
+  String get envLeakKindDnsDomestic => '高敏域名国内 DNS 泄露';
+
+  @override
+  String envHitCount(Object count) {
+    return '$count 次';
+  }
+
+  @override
+  String get envEventDetail => '泄露事件详情';
+
+  @override
+  String get envUpstreamDns => '上游 DNS';
+
+  @override
+  String get envCustomFamily => '自定义';
+
+  @override
+  String get envLastSeen => '最近触发';
+
+  @override
+  String get envFirstSeen => '首次触发';
+
+  @override
+  String get envSearchLeaksHint => '搜索域名、进程、出口或 DNS';
+
+  @override
+  String get envProxyEnvVars => 'Shell 代理环境变量';
+
+  @override
+  String get envProxyEnvClean => '未检测到（干净）';
+
+  @override
+  String get envCopyAiPrompt => '复制 AI 加固提示词';
+
+  @override
+  String get envFindingGoogleAuthSplitTitle => 'Google 登录域与 Gemini/AI 出口不一致';
+
+  @override
+  String envFindingGoogleAuthSplitDesc(Object detail) {
+    return '建议将 accounts.google.com、oauth2.googleapis.com 与 Gemini/Antigravity 锁在同一干净出口（$detail），避免反复验证且不影响国内工作。';
+  }
+
+  @override
+  String get envFindingShellProxyEnvTitle => '检测到 Shell 代理环境变量';
+
+  @override
+  String envFindingShellProxyEnvDesc(Object detail) {
+    return '检测到 $detail。开启 TUN 时建议清空这些变量，避免 Claude Code 等终端 AI 工具暴露代理指纹或产生 WebSocket 旁路。';
+  }
+
+  @override
+  String get envFindingTunSystemProxyTitle => 'TUN 与桌面系统代理同时开启';
+
+  @override
+  String get envFindingTunSystemProxyDesc =>
+      'TUN 已接管路由时，关闭系统代理可减少桌面 AI 客户端与浏览器暴露的代理特征，对国内常规软件直连几乎无影响。';
+
+  @override
+  String get envFindingDomesticDoh3Title => '国内加密 DNS 使用了 h3://（DoH3）';
+
+  @override
+  String envFindingDomesticDoh3Desc(Object detail) {
+    return '检测到 $detail。国内宽带与路由对 UDP 443 空闲回收较激进，易触发超时中断，建议换回 TCP HTTP/2（https://）。';
+  }
+
+  @override
+  String get envFindingMatchDirectTitle => '最终兜底规则（MATCH）指向直连';
+
+  @override
+  String get envFindingMatchDirectDesc =>
+      '黑名单兜底会导致 Claude/OpenAI 新域名或特性开关域直接用本机 IP 裸连。建议将 MATCH 指向代理组，由国内域名与 IP 规则保障国内办公直连。';
+
+  @override
+  String get envFindingDesktopGeoipCnTitle => '桌面端中国大陆 IP 规则缺少 no-resolve';
+
+  @override
+  String get envFindingDesktopGeoipCnDesc =>
+      '桌面端建议给底部 GEOIP,CN / CN-IP 加上 no-resolve，避免未收录的海外 AI 域名触发本地国内 DNS 解析；电脑微信小程序可单独放行 WeChatAppEx 进程直连。';
+
+  @override
+  String get envFindingLanNoResolveTitle => '局域网（LAN）规则缺少 no-resolve';
+
+  @override
+  String get envFindingLanNoResolveDesc =>
+      '建议为 GEOIP,LAN / 局域网规则加上 no-resolve，防止被污染的海外域名返回 127.0.0.1 或 0.0.0.0 时误中局域网直连。';
+
+  @override
+  String get envFindingWechatMainDirectTitle => '微信主进程被整体设为直连';
+
+  @override
+  String get envFindingWechatMainDirectDesc =>
+      '建议将直连规则收窄为小程序独立子进程（WeChatAppEx / WeChatAppEx.exe），既保证小程序秒开，又不影响聊天窗口打开海外链接。';
+
+  @override
+  String get envFindingQuicNotBlockedTitle => '未拦截外网 QUIC（UDP 443）';
+
+  @override
+  String get envFindingQuicNotBlockedDesc =>
+      '拦截外网 UDP 443 可让浏览器与 AI 客户端毫秒级回退 TCP/HTTPS 走代理，降低 UDP 泄漏与 QUIC 抖动风险，不影响国内直连工作。';
+
+  @override
+  String get envPromptIntro =>
+      '请根据以下脱敏后的环境体检报告，审计并给出 Clash / Mihomo / Concord 加固配置建议（已脱敏，不含密码、订阅链接及国内宽带真实 IP）。';
+
+  @override
+  String get envPromptSnapshotHeading => '当前环境摘要';
+
+  @override
+  String get envPromptServicesHeading => '重点服务探测结果';
+
+  @override
+  String get envPromptFindingsHeading => '本次体检发现项';
+
+  @override
+  String get envPromptLeaksHeading => '近期泄露记录（已去重）';
+
+  @override
+  String get envPromptRequirementsHeading => '加固约束与输出要求';
+
+  @override
+  String get envPromptRequirementsBody =>
+      '1. 严守底线——不影响国内日常工作：保持国内域名、国内 IP、国内办公软件与微信小程序直连（桌面端仅放行 WeChatAppEx / WeChatAppEx.exe 小程序子进程，不要放行整个微信主进程）。\n2. 重点加固 Claude（anthropic.com、claude.ai、claude.com、clau.de、claudeusercontent.com）、OpenAI（openai.com、chatgpt.com、oaistatic.com、oaiusercontent.com、sora.com）、Gemini/Antigravity（gemini.google.com、aistudio.google.com、generativelanguage.googleapis.com、antigravity.google、cloudcode-pa.googleapis.com）、Google 登录态（accounts.google.com、oauth2.googleapis.com）以及 AI 特性开关域（statsigapi.net、featuregates.org），统一锁进固定干净出口组（严禁 DIRECT 或自动切换组）。\n3. 全链路防泄漏：桌面端底部 GEOIP,CN 与 LAN 规则保留 no-resolve，最终 MATCH 不指向 DIRECT；国内加密 DNS 由 h3:// 改为 TCP HTTP/2 的 https://；关闭 IPv6 旁路，拦截外网 QUIC（UDP 443）；若已开 TUN，提醒清理 Shell 中的代理环境变量。\n4. 仅输出可直接替换的最小增量 Clash / Mihomo / Concord YAML 规则与 DNS 片段，保留简洁中文注释，不要编造订阅链接或节点凭据。';
+
+  @override
+  String get quicBlockedLabel => 'QUIC 已拦截';
+
+  @override
+  String get quicAgingNote => '已即时拦截回退 TCP，时长为 UDP 会话老化计时';
 }

@@ -559,6 +559,7 @@ enum PageLabel {
   resources,
   dns,
   usage,
+  envInspector,
 }
 
 enum RuleAction {

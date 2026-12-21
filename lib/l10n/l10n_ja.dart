@@ -5143,4 +5143,419 @@ class AppLocalizationsJa extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get envInspector => '環境監査';
+
+  @override
+  String get envRunCheckup => '診断を実行';
+
+  @override
+  String get envChecking => '環境を診断中…';
+
+  @override
+  String get envTabOverview => '概要診断';
+
+  @override
+  String get envTabWatchlist => '監視対象';
+
+  @override
+  String get envTabLeaks => 'リーク履歴';
+
+  @override
+  String get envTabExitLog => '出口履歴';
+
+  @override
+  String envGradeLabel(Object grade) {
+    return '評価 $grade';
+  }
+
+  @override
+  String get envNotCheckedYet => '未診断';
+
+  @override
+  String get envNotCheckedHint =>
+      '診断を実行すると、既存ルールを変更せずにマルチ出口、EDNS DNS、IPv6 リーク、監視対象サービスの環境を確認できます。';
+
+  @override
+  String get envNoFindingsTitle => '顕著な問題は見つかりませんでした';
+
+  @override
+  String envFindingsSummary(Object count) {
+    return '確認項目 $count 件';
+  }
+
+  @override
+  String get envExitMatrix => '出口比較';
+
+  @override
+  String get envDirectExit => '直接接続出口';
+
+  @override
+  String get envProxyExit => '既定プロキシ出口';
+
+  @override
+  String get envIpv6Exit => 'IPv6 出口';
+
+  @override
+  String get envEdnsResolver => 'EDNS DNS リゾルバ';
+
+  @override
+  String get envHostLocale => '端末の言語とタイムゾーン';
+
+  @override
+  String get envUnavailable => '利用不可';
+
+  @override
+  String get envIpv6SafeNone => '未露出（IPv4 のみ）';
+
+  @override
+  String get envFindingsSection => '診断結果と強化メモ';
+
+  @override
+  String get envSeverityHigh => '高';
+
+  @override
+  String get envSeverityMedium => '中';
+
+  @override
+  String get envSeverityInfo => '注意';
+
+  @override
+  String get envImpactNone => '国内業務への影響：なし';
+
+  @override
+  String get envImpactLow => '国内業務への影響：低';
+
+  @override
+  String get envImpactCaution => '国内業務への影響：通話・LAN に影響の可能性';
+
+  @override
+  String get envFindingDirectModeTitle => '送信モードが Direct です';
+
+  @override
+  String get envFindingDirectModeDesc =>
+      'すべての通信が直接接続され、監視対象サービスにローカル IP が露出します。';
+
+  @override
+  String get envFindingRestrictedAiTitle => '監視対象サービスが制限地域に到達';
+
+  @override
+  String envFindingRestrictedAiDesc(Object subject, Object detail) {
+    return '$subject が制限地域 $detail として認識されました。対応地域の固定ノードを指定してください。';
+  }
+
+  @override
+  String get envFindingSplitAiTitle => 'AI サービスの出口 IP が一致しません';
+
+  @override
+  String envFindingSplitAiDesc(Object detail) {
+    return '関連 AI サービスが異なる出口を通過しています（$detail）。同じ安定した出口に統一してください。';
+  }
+
+  @override
+  String get envFindingAutoGroupTitle => '監視対象が自動切替グループを使用';
+
+  @override
+  String envFindingAutoGroupDesc(Object detail) {
+    return '自動テストや負荷分散グループはセッション途中で出口 IP を変える可能性があります（$detail）。';
+  }
+
+  @override
+  String get envFindingDnsMismatchTitle => 'EDNS リゾルバ地域が出口と不一致';
+
+  @override
+  String envFindingDnsMismatchDesc(Object detail) {
+    return 'DNS リゾルバ地域（$detail）が出口と異なり、DNS リークの可能性があります。';
+  }
+
+  @override
+  String get envFindingDnsDomesticTitle => 'DNS 上書きが国内リゾルバのみです';
+
+  @override
+  String get envFindingDnsDomesticDesc =>
+      'respect-rules を有効にするか海外 fallback を設定し、海外ドメインの国内 DNS リークを防いでください。';
+
+  @override
+  String get envFindingIpv6LeakTitle => 'IPv6 通信が IPv4 プロキシ外へ流出';
+
+  @override
+  String envFindingIpv6LeakDesc(Object detail) {
+    return 'IPv6 が $detail 経由で接続され、IPv4 プロキシ出口と一致しません。';
+  }
+
+  @override
+  String get envFindingDatacenterTitle => '出口 IP がホスティングまたは高リスク判定';
+
+  @override
+  String envFindingDatacenterDesc(Object detail) {
+    return 'Claude や Meta などの厳格なサービスはホスティング IP を制限する場合があります（$detail）。';
+  }
+
+  @override
+  String get envFindingLocaleTitle => '端末の言語・タイムゾーンが出口地域と不一致';
+
+  @override
+  String envFindingLocaleDesc(Object detail) {
+    return '端末設定は $detail です。高リスクサイトは言語・時刻と IP を照合することがあります。';
+  }
+
+  @override
+  String get envFindingMitmTitle => 'HTTPS 復号に監視対象ホストが含まれています';
+
+  @override
+  String envFindingMitmDesc(Object detail) {
+    return '監視対象ホスト（$detail）への MITM 復号は TLS 指紋を変更し、ブロックの原因になります。';
+  }
+
+  @override
+  String get envFindingTunStrictTitle => 'TUN の strict-route が無効です';
+
+  @override
+  String get envFindingTunStrictDesc =>
+      '有効にするとルーティング迂回を減らせますが、社内 VPN や LAN 接続に影響しないか確認してください。';
+
+  @override
+  String get envFindingTunIcmpTitle => 'TUN の ICMP がホストから直接送信されます';
+
+  @override
+  String get envFindingTunIcmpDesc =>
+      'ICMP 転送を無効にすると直接プローブを防げますが、通常の ping は通らなくなります。';
+
+  @override
+  String get envFindingTunFakeIpTitle => 'TUN が既定の 198.18.x.x 範囲を使用';
+
+  @override
+  String envFindingTunFakeIpDesc(Object detail) {
+    return '一部サイトは $detail をプロキシ TUN と判別できます。必要に応じてブラウザで非プロキシ WebRTC UDP を制限してください。';
+  }
+
+  @override
+  String get envFindingRecentLeaksTitle => '高リスクの過去リーク記録があります';
+
+  @override
+  String envFindingRecentLeaksDesc(Object detail) {
+    return '高リスクの接続または DNS リークが $detail 件記録されています。「リーク履歴」を確認してください。';
+  }
+
+  @override
+  String get envWatchlistHeader => '監視サービス群';
+
+  @override
+  String get envCustomDomains => 'カスタム監視ドメイン';
+
+  @override
+  String get envAddCustomDomain => '監視ドメインを追加';
+
+  @override
+  String get envCustomDomainHint => 'ドメイン接尾辞（例: example.com）';
+
+  @override
+  String get envNoCustomDomains => 'カスタムドメインはありません';
+
+  @override
+  String get envFamilyPinned => '固定グループ';
+
+  @override
+  String envFamilyAutoGroup(Object group) {
+    return '自動グループ: $group';
+  }
+
+  @override
+  String envFamilyLastExit(Object exit) {
+    return '直近の出口: $exit';
+  }
+
+  @override
+  String get envFamilyNoTraffic => '最近の通信は観測されていません';
+
+  @override
+  String envFamilyLeakCount(Object count) {
+    return '警告 $count 件';
+  }
+
+  @override
+  String get envLeakFilterAll => 'すべて';
+
+  @override
+  String get envLeakFilterRequest => '直結';
+
+  @override
+  String get envLeakFilterDns => 'DNS';
+
+  @override
+  String get envLeakFilterDrift => '切替';
+
+  @override
+  String get envLeakFilterStunDoh => 'STUN / DoH';
+
+  @override
+  String get envScanHistory => '履歴をスキャン';
+
+  @override
+  String envScanHistoryDone(Object count) {
+    return 'スキャン完了：最近の履歴から $count 件のリーク候補を検出しました。';
+  }
+
+  @override
+  String get envNoLeaks => 'リーク記録はありません';
+
+  @override
+  String get envNoLeaksHint =>
+      '監視対象ドメインの直接接続、出口切替、直接 STUN、DoT/DoH 迂回、国内 DNS リークをバックグラウンドで記録します。';
+
+  @override
+  String get envClearLeaksConfirm => 'すべてのリーク記録を削除しますか？';
+
+  @override
+  String get envClearExitsConfirm => 'すべての出口履歴を削除しますか？';
+
+  @override
+  String get envNoExitSnapshots => '出口履歴はまだありません';
+
+  @override
+  String get envNoExitSnapshotsHint => '診断を実行すると、出口 IP と地域の変化が時系列で記録されます。';
+
+  @override
+  String get envLeakKindSensitiveDirect => '監視ドメイン直接接続';
+
+  @override
+  String get envLeakKindExitDrift => '監視サービス出口切替';
+
+  @override
+  String get envLeakKindStunDirect => '直接 STUN / WebRTC';
+
+  @override
+  String get envLeakKindDnsBypass => 'DNS 迂回（DoT / DoH）';
+
+  @override
+  String get envLeakKindDnsDomestic => '国内 DNS リーク';
+
+  @override
+  String envHitCount(Object count) {
+    return '$count回';
+  }
+
+  @override
+  String get envEventDetail => '監査イベント詳細';
+
+  @override
+  String get envUpstreamDns => '上流 DNS';
+
+  @override
+  String get envCustomFamily => 'カスタム';
+
+  @override
+  String get envLastSeen => '最終検出';
+
+  @override
+  String get envFirstSeen => '初回検出';
+
+  @override
+  String get envSearchLeaksHint => 'ホスト・プロセス・出口・DNS を検索';
+
+  @override
+  String get envProxyEnvVars => 'シェルプロキシ環境変数';
+
+  @override
+  String get envProxyEnvClean => '未検出（クリーン）';
+
+  @override
+  String get envCopyAiPrompt => 'AI 修復プロンプトをコピー';
+
+  @override
+  String get envFindingGoogleAuthSplitTitle => 'Google ログインと Gemini/AI の出口が不一致';
+
+  @override
+  String envFindingGoogleAuthSplitDesc(Object detail) {
+    return 'accounts.google.com と oauth2.googleapis.com を Gemini/Antigravity と同じ固定出口に揃えてください（$detail）。';
+  }
+
+  @override
+  String get envFindingShellProxyEnvTitle => 'シェルプロキシ環境変数を検出';
+
+  @override
+  String envFindingShellProxyEnvDesc(Object detail) {
+    return '$detail を検出しました。TUN 有効時は変数を消去すると Claude Code などのプロキシ指紋や WebSocket 分離を防げます。';
+  }
+
+  @override
+  String get envFindingTunSystemProxyTitle => 'TUN とシステムプロキシが同時に有効';
+
+  @override
+  String get envFindingTunSystemProxyDesc =>
+      'TUN が通信を処理している間はシステムプロキシを無効にすると、AI デスクトップアプリが通常の NIC として動作します。';
+
+  @override
+  String get envFindingDomesticDoh3Title => '国内暗号化 DNS で HTTP/3（h3://）を使用';
+
+  @override
+  String envFindingDomesticDoh3Desc(Object detail) {
+    return '$detail を検出しました。国内回線やルーターの UDP 443 NAT 回収でタイムアウトしやすいため TCP HTTP/2（https://）への切替を推奨します。';
+  }
+
+  @override
+  String get envFindingMatchDirectTitle => '最終 MATCH ルールが DIRECT を指定';
+
+  @override
+  String get envFindingMatchDirectDesc =>
+      'ブラックリスト方式では未登録の Claude/OpenAI や機能フラグドメインがローカル IP で直接通信します。MATCH はプロキシグループへ向けてください。';
+
+  @override
+  String get envFindingDesktopGeoipCnTitle =>
+      'デスクトップの中国 IP ルールに no-resolve がありません';
+
+  @override
+  String get envFindingDesktopGeoipCnDesc =>
+      'デスクトップでは GEOIP,CN / CN-IP に no-resolve を付けて未登録海外 AI ドメインの国内 DNS 問い合わせを防ぎ、WeChat ミニプログラムは WeChatAppEx で許可してください。';
+
+  @override
+  String get envFindingLanNoResolveTitle => 'LAN ルールに no-resolve がありません';
+
+  @override
+  String get envFindingLanNoResolveDesc =>
+      'GEOIP,LAN / プライベート IP ルールに no-resolve を付け、汚染された DNS 応答（127.0.0.1 / 0.0.0.0）による誤直結を防いでください。';
+
+  @override
+  String get envFindingWechatMainDirectTitle => 'WeChat メインプロセス全体が DIRECT に設定';
+
+  @override
+  String get envFindingWechatMainDirectDesc =>
+      'ミニプログラム専用子プロセス（WeChatAppEx / WeChatAppEx.exe）のみに絞ると、ミニプログラム直結とチャット内海外リンクを両立できます。';
+
+  @override
+  String get envFindingQuicNotBlockedTitle => '外向き QUIC（UDP 443）が未ブロック';
+
+  @override
+  String get envFindingQuicNotBlockedDesc =>
+      '外向き UDP 443 を拒否するとブラウザや AI クライアントが即座に TCP/HTTPS へフォールバックし、UDP 漏洩を防げます。';
+
+  @override
+  String get envPromptIntro =>
+      '以下の匿名化済み環境診断レポートに基づき、Clash / Mihomo / Concord のルールを監査・強化してください（パスワード・購読 URL・国内実 IP は含まれません）。';
+
+  @override
+  String get envPromptSnapshotHeading => '環境スナップショット';
+
+  @override
+  String get envPromptServicesHeading => 'サービス検証結果';
+
+  @override
+  String get envPromptFindingsHeading => '診断検出項目';
+
+  @override
+  String get envPromptLeaksHeading => '最近の漏洩イベント（重複除外）';
+
+  @override
+  String get envPromptRequirementsHeading => '強化要件';
+
+  @override
+  String get envPromptRequirementsBody =>
+      '1. 国内の日常業務に影響を与えないこと：中国国内ドメイン・IP・業務アプリ・WeChat ミニプログラムは直結を維持（デスクトップは WeChat 本体ではなく WeChatAppEx のみ許可）。\n2. Claude（anthropic.com, claude.ai, claude.com, clau.de, claudeusercontent.com）、OpenAI、Gemini/Antigravity、Google 認証（accounts.google.com, oauth2.googleapis.com）、AI 機能フラグ（statsigapi.net, featuregates.org）を同一の固定クリーン出口へ集約すること。\n3. デスクトップの GEOIP,CN と LAN に no-resolve を付与、MATCH を DIRECT にしない、国内 DoH を h3:// から https:// へ変更、IPv6 無効化、UDP 443 ブロック、TUN 有効時のシェルプロキシ変数削除を案内すること。\n4. 貼り付け可能な最小限の Clash / Mihomo YAML スニペットのみ出力し、架空の URL や認証情報は作成しないこと。';
+
+  @override
+  String get quicBlockedLabel => 'QUIC ブロック済み';
+
+  @override
+  String get quicAgingNote => '即座に遮断して TCP へ切替済み（経過時間は UDP セッション整理待ち）';
 }

@@ -423,4 +423,31 @@ void main() {
 
     await unmount(tester);
   });
+
+  testWidgets(
+    'annotates rejected UDP 443 QUIC connections with idle cleanup note',
+    (tester) async {
+      final closedAt = _accepted.add(const Duration(seconds: 65));
+      final quic = _tracker(chains: const ['REJECT'], closedAt: closedAt)
+          .copyWith(
+            metadata: const Metadata(
+              network: 'udp',
+              host: 'claude.ai',
+              destinationIP: '160.79.104.10',
+              destinationPort: '443',
+            ),
+          );
+      expect(isRejectedQuicConnection(quic), isTrue);
+      expect(isRejectedQuicConnection(_tracker()), isFalse);
+
+      await pumpTimeline(tester, quic);
+
+      expect(
+        find.text('Blocked immediately; timer is UDP idle cleanup'),
+        findsOneWidget,
+      );
+
+      await unmount(tester);
+    },
+  );
 }

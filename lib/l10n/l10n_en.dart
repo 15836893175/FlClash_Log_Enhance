@@ -5386,4 +5386,435 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get envInspector => 'Environment Inspector';
+
+  @override
+  String get envRunCheckup => 'Run checkup';
+
+  @override
+  String get envChecking => 'Inspecting environment…';
+
+  @override
+  String get envTabOverview => 'Overview';
+
+  @override
+  String get envTabWatchlist => 'Watchlist';
+
+  @override
+  String get envTabLeaks => 'Leak Log';
+
+  @override
+  String get envTabExitLog => 'Exit Trail';
+
+  @override
+  String envGradeLabel(Object grade) {
+    return 'Grade $grade';
+  }
+
+  @override
+  String get envNotCheckedYet => 'No checkup run yet';
+
+  @override
+  String get envNotCheckedHint =>
+      'Run a checkup to inspect multi-exit routing, EDNS DNS alignment, IPv6 leaks, and watched service exposure without changing your rules.';
+
+  @override
+  String get envNoFindingsTitle => 'Environment looks consistent';
+
+  @override
+  String envFindingsSummary(Object count) {
+    return '$count item(s) to review';
+  }
+
+  @override
+  String get envExitMatrix => 'Exit comparison';
+
+  @override
+  String get envDirectExit => 'Direct (domestic)';
+
+  @override
+  String get envProxyExit => 'Default proxy exit';
+
+  @override
+  String get envIpv6Exit => 'IPv6 exit';
+
+  @override
+  String get envEdnsResolver => 'EDNS DNS resolver';
+
+  @override
+  String get envHostLocale => 'Host locale & timezone';
+
+  @override
+  String get envUnavailable => 'Unavailable';
+
+  @override
+  String get envIpv6SafeNone => 'Not exposed (IPv4 only)';
+
+  @override
+  String get envFindingsSection => 'Findings & hardening notes';
+
+  @override
+  String get envSeverityHigh => 'High';
+
+  @override
+  String get envSeverityMedium => 'Medium';
+
+  @override
+  String get envSeverityInfo => 'Notice';
+
+  @override
+  String get envImpactNone => 'Domestic work: no impact';
+
+  @override
+  String get envImpactLow => 'Domestic work: low impact';
+
+  @override
+  String get envImpactCaution => 'Domestic work: may affect calls/LAN';
+
+  @override
+  String get envFindingDirectModeTitle => 'Outbound mode is set to Direct';
+
+  @override
+  String get envFindingDirectModeDesc =>
+      'All traffic bypasses proxies, exposing watched services to your local IP.';
+
+  @override
+  String get envFindingRestrictedAiTitle =>
+      'Watched service landed in a restricted region';
+
+  @override
+  String envFindingRestrictedAiDesc(Object subject, Object detail) {
+    return '$subject saw region $detail. Pin it to a clean supported region.';
+  }
+
+  @override
+  String get envFindingSplitAiTitle => 'AI services use different exit IPs';
+
+  @override
+  String envFindingSplitAiDesc(Object detail) {
+    return 'Keep related AI domains on one stable exit to avoid cross-exit risk: $detail';
+  }
+
+  @override
+  String get envFindingAutoGroupTitle =>
+      'Sensitive family uses an auto-switching group';
+
+  @override
+  String envFindingAutoGroupDesc(Object detail) {
+    return 'Auto-test or load-balance groups can silently change exit IPs mid-session: $detail';
+  }
+
+  @override
+  String get envFindingDnsMismatchTitle =>
+      'EDNS DNS resolver country differs from proxy exit';
+
+  @override
+  String envFindingDnsMismatchDesc(Object detail) {
+    return 'Resolver location ($detail) may expose proxy usage or split DNS.';
+  }
+
+  @override
+  String get envFindingDnsDomesticTitle =>
+      'DNS override uses domestic resolvers only';
+
+  @override
+  String get envFindingDnsDomesticDesc =>
+      'Enable respect-rules or configure foreign fallback resolvers so overseas domains do not leak to domestic DNS.';
+
+  @override
+  String get envFindingIpv6LeakTitle =>
+      'IPv6 traffic leaked outside the IPv4 proxy';
+
+  @override
+  String envFindingIpv6LeakDesc(Object detail) {
+    return 'IPv6 exited via $detail, inconsistent with the IPv4 proxy.';
+  }
+
+  @override
+  String get envFindingDatacenterTitle =>
+      'Proxy exit IP is flagged as hosting or risky';
+
+  @override
+  String envFindingDatacenterDesc(Object detail) {
+    return 'Strict services such as Claude or Meta may challenge hosting IPs ($detail).';
+  }
+
+  @override
+  String get envFindingLocaleTitle =>
+      'Host language or timezone differs from exit region';
+
+  @override
+  String envFindingLocaleDesc(Object detail) {
+    return 'Host reports $detail. High-risk sites can cross-check browser locale and clock against IP.';
+  }
+
+  @override
+  String get envFindingMitmTitle =>
+      'HTTPS decryption includes watched sensitive hosts';
+
+  @override
+  String envFindingMitmDesc(Object detail) {
+    return 'Decrypting watched hosts ($detail) alters TLS fingerprints and can trigger strict blocks.';
+  }
+
+  @override
+  String get envFindingTunStrictTitle => 'TUN strict-route is disabled';
+
+  @override
+  String get envFindingTunStrictDesc =>
+      'Enabling strict-route reduces system route leaks, but verify LAN or corporate VPN access.';
+
+  @override
+  String get envFindingTunIcmpTitle => 'TUN forwards ICMP directly from host';
+
+  @override
+  String get envFindingTunIcmpDesc =>
+      'Enabling disable-icmp-forwarding prevents direct ICMP probes, though ping diagnostics stop working.';
+
+  @override
+  String get envFindingTunFakeIpTitle =>
+      'TUN uses the default 198.18.x.x Fake-IP range';
+
+  @override
+  String envFindingTunFakeIpDesc(Object detail) {
+    return 'Local interface probes can recognize $detail as a proxy TUN adapter; restrict browser non-proxied WebRTC UDP if needed.';
+  }
+
+  @override
+  String get envFindingRecentLeaksTitle =>
+      'Historical high-severity leaks recorded';
+
+  @override
+  String envFindingRecentLeaksDesc(Object detail) {
+    return '$detail high-severity request or DNS leak event(s) were captured. Inspect the Leak Log tab.';
+  }
+
+  @override
+  String get envWatchlistHeader => 'Monitored service families';
+
+  @override
+  String get envCustomDomains => 'Custom watched domains';
+
+  @override
+  String get envAddCustomDomain => 'Add watched domain';
+
+  @override
+  String get envCustomDomainHint => 'Domain suffix, e.g. example.com';
+
+  @override
+  String get envNoCustomDomains => 'No custom domains yet';
+
+  @override
+  String get envFamilyPinned => 'Pinned group';
+
+  @override
+  String envFamilyAutoGroup(Object group) {
+    return 'Auto group: $group';
+  }
+
+  @override
+  String envFamilyLastExit(Object exit) {
+    return 'Observed exit: $exit';
+  }
+
+  @override
+  String get envFamilyNoTraffic => 'No recent traffic observed';
+
+  @override
+  String envFamilyLeakCount(Object count) {
+    return '$count alert(s)';
+  }
+
+  @override
+  String get envLeakFilterAll => 'All';
+
+  @override
+  String get envLeakFilterRequest => 'Direct';
+
+  @override
+  String get envLeakFilterDns => 'DNS';
+
+  @override
+  String get envLeakFilterDrift => 'Drift';
+
+  @override
+  String get envLeakFilterStunDoh => 'STUN / DoH';
+
+  @override
+  String get envScanHistory => 'Scan history';
+
+  @override
+  String envScanHistoryDone(Object count) {
+    return 'Scan complete: $count leak event(s) found in recent history.';
+  }
+
+  @override
+  String get envNoLeaks => 'No leak events recorded';
+
+  @override
+  String get envNoLeaksHint =>
+      'Background auditing records direct leaks of watched domains, exit drifts, direct STUN, DoT/DoH bypasses, and domestic DNS leaks.';
+
+  @override
+  String get envClearLeaksConfirm => 'Clear all recorded leak events?';
+
+  @override
+  String get envClearExitsConfirm => 'Clear all recorded exit snapshots?';
+
+  @override
+  String get envNoExitSnapshots => 'No exit history recorded yet';
+
+  @override
+  String get envNoExitSnapshotsHint =>
+      'Run a checkup to start tracking exit IP and region changes over time.';
+
+  @override
+  String get envLeakKindSensitiveDirect => 'Sensitive direct leak';
+
+  @override
+  String get envLeakKindExitDrift => 'Sensitive exit drift';
+
+  @override
+  String get envLeakKindStunDirect => 'Direct STUN / WebRTC';
+
+  @override
+  String get envLeakKindDnsBypass => 'DNS bypass (DoT / DoH)';
+
+  @override
+  String get envLeakKindDnsDomestic => 'Domestic DNS leak';
+
+  @override
+  String envHitCount(Object count) {
+    return '${count}x';
+  }
+
+  @override
+  String get envEventDetail => 'Audit event detail';
+
+  @override
+  String get envUpstreamDns => 'Upstream DNS';
+
+  @override
+  String get envCustomFamily => 'Custom';
+
+  @override
+  String get envLastSeen => 'Last seen';
+
+  @override
+  String get envFirstSeen => 'First seen';
+
+  @override
+  String get envSearchLeaksHint => 'Search host, process, outbound, DNS';
+
+  @override
+  String get envProxyEnvVars => 'Shell proxy variables';
+
+  @override
+  String get envProxyEnvClean => 'None detected';
+
+  @override
+  String get envCopyAiPrompt => 'Copy AI fix prompt';
+
+  @override
+  String get envFindingGoogleAuthSplitTitle =>
+      'Google login and Gemini/AI use different exits';
+
+  @override
+  String envFindingGoogleAuthSplitDesc(Object detail) {
+    return 'Pin accounts.google.com and oauth2.googleapis.com to the same clean exit as Gemini/Antigravity ($detail).';
+  }
+
+  @override
+  String get envFindingShellProxyEnvTitle =>
+      'Shell proxy environment variables detected';
+
+  @override
+  String envFindingShellProxyEnvDesc(Object detail) {
+    return 'Detected $detail. When TUN is active, clearing shell proxy variables avoids proxy fingerprints and split WebSocket routing in Claude Code and AI CLIs.';
+  }
+
+  @override
+  String get envFindingTunSystemProxyTitle =>
+      'Both TUN and desktop system proxy are enabled';
+
+  @override
+  String get envFindingTunSystemProxyDesc =>
+      'Turning off system proxy while TUN handles routing gives AI desktop apps a cleaner direct-NIC view with minimal impact on domestic apps.';
+
+  @override
+  String get envFindingDomesticDoh3Title => 'Domestic DNS uses HTTP/3 (h3://)';
+
+  @override
+  String envFindingDomesticDoh3Desc(Object detail) {
+    return 'Detected $detail. Domestic carrier and router NATs aggressively drop idle UDP 443; switch to TCP HTTP/2 https:// for stabler resolution.';
+  }
+
+  @override
+  String get envFindingMatchDirectTitle => 'Final MATCH rule routes DIRECT';
+
+  @override
+  String get envFindingMatchDirectDesc =>
+      'In blacklist mode, newly added Claude/OpenAI or feature-flag domains immediately leak your local IP. Route MATCH to a proxy group while keeping domestic domains and IPs direct.';
+
+  @override
+  String get envFindingDesktopGeoipCnTitle =>
+      'Desktop China IP rule resolves DNS locally';
+
+  @override
+  String get envFindingDesktopGeoipCnDesc =>
+      'Add no-resolve to GEOIP,CN / CN-IP on desktop so uncatalogued overseas AI domains never trigger domestic DNS lookups. For desktop WeChat mini-programs, allow WeChatAppEx instead.';
+
+  @override
+  String get envFindingLanNoResolveTitle => 'LAN rule lacks no-resolve';
+
+  @override
+  String get envFindingLanNoResolveDesc =>
+      'Add no-resolve to GEOIP,LAN / private IP rules so DNS-poisoned overseas domains returning 127.0.0.1 or 0.0.0.0 cannot match direct.';
+
+  @override
+  String get envFindingWechatMainDirectTitle =>
+      'Whole WeChat process is set to DIRECT';
+
+  @override
+  String get envFindingWechatMainDirectDesc =>
+      'Narrowing the rule to the mini-program subprocess (WeChatAppEx / WeChatAppEx.exe) keeps mini-programs direct while links opened in chats still route properly.';
+
+  @override
+  String get envFindingQuicNotBlockedTitle =>
+      'Outbound QUIC (UDP 443) is not blocked';
+
+  @override
+  String get envFindingQuicNotBlockedDesc =>
+      'Rejecting outbound UDP 443 forces browsers and AI clients to fall back cleanly to TCP/HTTPS through the tunnel, reducing UDP leak and transport issues.';
+
+  @override
+  String get envPromptIntro =>
+      'Audit and harden my Clash / Mihomo / Concord proxy rules based on this desensitized Environment Inspector report (no secrets, passwords, subscription links, or local domestic IP are included).';
+
+  @override
+  String get envPromptSnapshotHeading => 'Environment snapshot';
+
+  @override
+  String get envPromptServicesHeading => 'Service probe results';
+
+  @override
+  String get envPromptFindingsHeading => 'Checkup findings';
+
+  @override
+  String get envPromptLeaksHeading => 'Recent leak events (deduplicated)';
+
+  @override
+  String get envPromptRequirementsHeading => 'Hardening requirements';
+
+  @override
+  String get envPromptRequirementsBody =>
+      '1. Do NOT break domestic daily work: keep mainland China domains, domestic IPs, corporate/office apps, and WeChat mini-programs direct (on desktop, allow only WeChatAppEx / WeChatAppEx.exe instead of the whole WeChat process).\n2. Prioritize hardening Claude (anthropic.com, claude.ai, claude.com, clau.de, claudeusercontent.com), OpenAI (openai.com, chatgpt.com, oaistatic.com, oaiusercontent.com, sora.com), Gemini/Antigravity (gemini.google.com, aistudio.google.com, generativelanguage.googleapis.com, antigravity.google, cloudcode-pa.googleapis.com), Google Auth (accounts.google.com, oauth2.googleapis.com), and AI feature-flag hosts (statsigapi.net, featuregates.org) onto a single pinned clean exit group (never DIRECT or auto-switching).\n3. Keep desktop GEOIP,CN and LAN rules with no-resolve, ensure MATCH does not point to DIRECT, replace domestic h3:// DoH3 with TCP https:// DoH, keep IPv6 disabled, block outbound QUIC (UDP 443), and remind me to clear shell proxy env vars if TUN is enabled.\n4. Output minimal, ready-to-paste Clash/Mihomo YAML snippets with clear comments, and never invent subscription URLs or credentials.';
+
+  @override
+  String get quicBlockedLabel => 'QUIC blocked';
+
+  @override
+  String get quicAgingNote => 'Blocked immediately; timer is UDP idle cleanup';
 }

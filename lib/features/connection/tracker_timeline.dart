@@ -232,24 +232,42 @@ List<TimelineEvent> trackerTimelineEvents(
         at: timing == null ? null : first.start,
         onPressed: onOpenRequests,
       ),
-    if (trackerInfo.isActive)
-      TimelineEvent(
-        kind: appLocalizations.status,
-        titleOf: (lifetime) =>
-            '${appLocalizations.connectionsActive} $lifetime',
-        notes: notes(traffic),
-        mark: RailMark.end,
-        now: true,
-      )
-    else
-      TimelineEvent(
-        kind: appLocalizations.status,
-        titleOf: (lifetime) => '${appLocalizations.connectionClosed} $lifetime',
-        notes: notes([end?.reason.label, ...traffic]),
-        at: timing == null ? null : trackerInfo.endedAt,
-        mark: failed ? RailMark.error : RailMark.end,
-      ),
+    _statusTimelineEvent(
+      appLocalizations,
+      trackerInfo,
+      notes: notes,
+      traffic: traffic,
+      failed: failed,
+    ),
   ];
+}
+
+TimelineEvent _statusTimelineEvent(
+  AppLocalizations appLocalizations,
+  TrackerInfo trackerInfo, {
+  required List<(String, RecordTone)> Function(List<String?>) notes,
+  required List<String> traffic,
+  required bool failed,
+}) {
+  final quicNote = isRejectedQuicConnection(trackerInfo)
+      ? appLocalizations.quicAgingNote
+      : null;
+  if (trackerInfo.isActive) {
+    return TimelineEvent(
+      kind: appLocalizations.status,
+      titleOf: (lifetime) => '${appLocalizations.connectionsActive} $lifetime',
+      notes: notes([quicNote, ...traffic]),
+      mark: RailMark.end,
+      now: true,
+    );
+  }
+  return TimelineEvent(
+    kind: appLocalizations.status,
+    titleOf: (lifetime) => '${appLocalizations.connectionClosed} $lifetime',
+    notes: notes([quicNote, trackerInfo.end?.reason.label, ...traffic]),
+    at: trackerInfo.timing == null ? null : trackerInfo.endedAt,
+    mark: failed ? RailMark.error : RailMark.end,
+  );
 }
 
 /// What happened to a connection, step by step from its address to now; the

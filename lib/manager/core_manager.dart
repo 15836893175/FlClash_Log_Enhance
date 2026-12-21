@@ -9,6 +9,7 @@ import 'package:fl_clash/providers/app.dart';
 import 'package:fl_clash/providers/config.dart';
 import 'package:fl_clash/providers/core.dart';
 import 'package:fl_clash/providers/database.dart';
+import 'package:fl_clash/providers/env_inspector.dart';
 import 'package:fl_clash/providers/mitm.dart';
 import 'package:fl_clash/providers/state.dart';
 import 'package:flutter/widgets.dart';
@@ -125,6 +126,7 @@ class _CoreContainerState extends ConsumerState<CoreManager> {
         ref.read(connectionBookProvider).clear();
         ref.read(requestsProvider.notifier).closeAll();
         unawaited(ref.read(requestHistoryRecorderProvider).endSession());
+        unawaited(ref.read(envAuditRecorderProvider).flush());
       }
       _syncUsage();
     }, fireImmediately: true);
@@ -184,9 +186,9 @@ class _CoreContainerState extends ConsumerState<CoreManager> {
     ref.read(requestsProvider.notifier).startOver();
     ref.read(dnsQueriesProvider.notifier).startOver();
     _feed('dns', api.watchDns(), (batch) {
-      ref
-          .read(dnsQueriesProvider.notifier)
-          .addQueries(batch.entries.map(dnsQueryOf).toList());
+      final queries = batch.entries.map(dnsQueryOf).toList();
+      ref.read(dnsQueriesProvider.notifier).addQueries(queries);
+      ref.read(envAuditRecorderProvider).applyDnsQueries(queries);
       ref
           .read(dnsQueryCountProvider.notifier)
           .update((count) => count + batch.entries.length + batch.dropped);
@@ -447,6 +449,7 @@ class _CoreContainerState extends ConsumerState<CoreManager> {
 
   void _onHistoryConnections(ConnectionUpdate update) {
     ref.read(requestHistoryRecorderProvider).apply(update);
+    ref.read(envAuditRecorderProvider).applyConnections(update);
   }
 
   Future<void> _onLoaded(String providerName) async {

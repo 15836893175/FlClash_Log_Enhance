@@ -68,6 +68,12 @@ class Navigation implements NavigationPort {
             : [NavigationItemMode.more],
       ),
       NavigationItem(
+        glyph: AppGlyphs.radar,
+        label: PageLabel.envInspector,
+        builder: (_) => const EnvInspectorView(),
+        modes: const [NavigationItemMode.desktop, NavigationItemMode.more],
+      ),
+      NavigationItem(
         glyph: AppGlyphs.tools,
         label: PageLabel.tools,
         builder: (_) => const ToolsView(),

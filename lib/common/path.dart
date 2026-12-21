@@ -99,6 +99,11 @@ class AppPath {
     return join(mHomeDirPath, 'history', 'request_history.sqlite');
   }
 
+  Future<String> get envAuditDatabasePath async {
+    final mHomeDirPath = await homeDirPath;
+    return join(mHomeDirPath, 'history', 'env_audit.sqlite');
+  }
+
   Future<String> get tempFilePath async {
     final mTempDir = await _tempDir.value;
     return join(mTempDir.path, 'temp$uniqueId');

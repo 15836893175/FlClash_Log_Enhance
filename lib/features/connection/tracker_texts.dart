@@ -264,6 +264,19 @@ class TrackerRepeats extends InheritedModel<int> {
   ) => dependencies.any((id) => counts[id] != oldWidget.counts[id]);
 }
 
+const Set<String> _quicRejectTargets = {'REJECT', 'REJECT-DROP'};
+
+bool isRejectedQuicConnection(TrackerInfo trackerInfo) {
+  final metadata = trackerInfo.metadata;
+  if (metadata.network.toLowerCase() != 'udp' ||
+      metadata.destinationPort != '443' ||
+      trackerInfo.download != 0 ||
+      trackerInfo.chains.isEmpty) {
+    return false;
+  }
+  return _quicRejectTargets.contains(trackerInfo.chains.first.toUpperCase());
+}
+
 List<Widget> trackerLabels(
   BuildContext context,
   TrackerInfo trackerInfo, {
@@ -275,6 +288,8 @@ List<Widget> trackerLabels(
       if (trackerInfo.failure case final failure?)
         RecordLabel(label: failure.kind.label, tone: RecordTone.error),
     if (repeats > 1) RecordLabel(label: '×$repeats'),
+    if (isRejectedQuicConnection(trackerInfo))
+      RecordLabel(label: context.appLocalizations.quicBlockedLabel),
     if (trackerInfo.metadata.mitm) const RecordLabel(label: 'MITM'),
   ];
 }
