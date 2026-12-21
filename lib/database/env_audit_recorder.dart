@@ -5,6 +5,7 @@ import 'package:fl_clash/core/api/core_api.dart';
 import 'package:fl_clash/database/env_audit.dart';
 import 'package:fl_clash/database/request_history.dart';
 import 'package:fl_clash/enum/enum.dart';
+import 'package:fl_clash/features/env_inspector/env_ai_guard.dart';
 import 'package:fl_clash/features/env_inspector/env_watch_rules.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:flutter/foundation.dart';
@@ -72,18 +73,20 @@ class EnvAuditRecorder extends ChangeNotifier {
     }
   }
 
-  void applyConnections(ConnectionUpdate update) {
+  List<EnvLiveLeakAlert> applyConnections(ConnectionUpdate update) {
     if (_disposed) {
-      return;
+      return const [];
     }
+    final isLiveDelta = update is ConnectionsChanged;
     final items = switch (update) {
       ConnectionsReset(:final snapshot) => snapshot.connections,
       ConnectionsChanged(:final delta) => delta.opened,
     };
     if (items.isEmpty) {
-      return;
+      return const [];
     }
     var observedChanged = false;
+    final alerts = <EnvLiveLeakAlert>[];
     for (final info in items) {
       final host = info.host?.isNotEmpty == true
           ? info.host!
@@ -98,13 +101,26 @@ class EnvAuditRecorder extends ChangeNotifier {
         chains: info.chains,
         timestamp: DateTime.fromMillisecondsSinceEpoch(info.start),
       );
-      if (_inspectRecord(record)) {
+      final (:changed, :events) = _inspectRecord(record);
+      if (changed) {
         observedChanged = true;
+      }
+      if (isLiveDelta && events.isNotEmpty) {
+        for (final event in events) {
+          alerts.add(
+            EnvLiveLeakAlert(
+              connectionId: info.id,
+              event: event,
+              isCoreAi: isCoreAiGuardFamily(event.familyId),
+            ),
+          );
+        }
       }
     }
     if (observedChanged) {
       _bump();
     }
+    return alerts;
   }
 
   void applyDnsQueries(List<DnsQuery> queries) {
@@ -280,7 +296,9 @@ class EnvAuditRecorder extends ChangeNotifier {
     super.dispose();
   }
 
-  bool _inspectRecord(EnvConnectionRecord record) {
+  ({bool changed, List<EnvAuditEvent> events}) _inspectRecord(
+    EnvConnectionRecord record,
+  ) {
     final familyId = matchWatchedFamilyId(
       record.host,
       customDomains: _customDomains,
@@ -306,11 +324,11 @@ class EnvAuditRecorder extends ChangeNotifier {
       }
     }
     if (familyId == null || isRejectedOutbound(record.chains)) {
-      return false;
+      return (changed: false, events: events);
     }
     final outbound = exitNodeOf(record.chains);
     if (outbound.isEmpty) {
-      return false;
+      return (changed: false, events: events);
     }
     final nextHosts = {
       ...?prev?.recentHosts,
@@ -329,7 +347,7 @@ class EnvAuditRecorder extends ChangeNotifier {
       recentHosts: nextHosts.take(12).toSet(),
       recentExits: nextExits.take(8).toSet(),
     );
-    return true;
+    return (changed: true, events: events);
   }
 
   void _stage(EnvAuditEvent event) {

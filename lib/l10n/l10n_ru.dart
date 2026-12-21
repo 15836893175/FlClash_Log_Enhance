@@ -5910,4 +5910,94 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get quicAgingNote =>
       'Заблокировано мгновенно; таймер — очистка неактивной UDP-сессии';
+
+  @override
+  String get envCopyYamlPatch => 'Скопировать YAML-патч';
+
+  @override
+  String get envCopyJsScript => 'Скопировать JS-скрипт';
+
+  @override
+  String get envAnthropicApi => 'Anthropic API';
+
+  @override
+  String get envClaudeCliProxy => 'Прокси Claude CLI';
+
+  @override
+  String get envWslNetwork => 'Сеть WSL 2';
+
+  @override
+  String get envWslMirrored => 'Зеркальный режим (mirrored)';
+
+  @override
+  String get envWslNat => 'NAT (не mirrored)';
+
+  @override
+  String envClaudeProxyListening(Object endpoint) {
+    return 'Слушает · $endpoint';
+  }
+
+  @override
+  String envClaudeProxyUnreachable(Object endpoint) {
+    return 'Не слушает · $endpoint';
+  }
+
+  @override
+  String get envGuardSection => 'Защита ИИ от утечек';
+
+  @override
+  String get envGuardAlertTitle =>
+      'Уведомления об утечках ИИ в реальном времени';
+
+  @override
+  String get envGuardAlertDesc =>
+      'Оповещать только при прямой утечке или смене выхода для Claude, OpenAI, Gemini и AI-флагов. Локальные рабочие приложения не затрагиваются.';
+
+  @override
+  String get envGuardAutoCloseTitle =>
+      'Автоматически закрывать прямые утечки ИИ';
+
+  @override
+  String get envGuardAutoCloseDesc =>
+      'Немедленно разрывать только активные подключения ИИ через DIRECT, не затрагивая остальной трафик.';
+
+  @override
+  String envGuardDirectBanner(Object host) {
+    return 'Обнаружена прямая утечка ИИ: $host';
+  }
+
+  @override
+  String envGuardClosedBanner(Object host) {
+    return 'Прямое подключение ИИ разорвано: $host';
+  }
+
+  @override
+  String envGuardDriftBanner(Object family, Object host) {
+    return 'Смена выхода $family на $host';
+  }
+
+  @override
+  String get envFindingAnthropicApiTitle => 'Нет доступа к api.anthropic.com';
+
+  @override
+  String envFindingAnthropicApiDesc(Object detail) {
+    return 'Для запуска Claude Code нужен HTTPS-доступ к api.anthropic.com ($detail). Проверьте TUN, правила или выделенный порт.';
+  }
+
+  @override
+  String get envFindingClaudeProxyPortTitle =>
+      'Порт прокси из настроек Claude не слушает';
+
+  @override
+  String envFindingClaudeProxyPortDesc(Object detail) {
+    return '~/.claude/settings.json указывает на $detail, но порт отклоняет подключения. Если его создаёт скрипт подписки, включите «Доверять подписке» в настройках профиля (требуется с v0.9.7) или удалите старые ключи прокси для работы через TUN.';
+  }
+
+  @override
+  String get envFindingWslMirroredTitle =>
+      'WSL 2 в Windows не использует режим mirrored';
+
+  @override
+  String get envFindingWslMirroredDesc =>
+      'В режиме NAT CLI внутри WSL 2 могут обходить TUN хоста. Добавьте networkingMode=mirrored в секцию [wsl2] файла %USERPROFILE%\\.wslconfig.';
 }

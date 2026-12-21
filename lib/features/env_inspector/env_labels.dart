@@ -76,33 +76,37 @@ String envFamilyLabel(AppLocalizations l, String familyId) {
   return envWatchFamilyById(familyId)?.label ?? familyId;
 }
 
-String envFindingTitle(AppLocalizations l, EnvFinding finding) =>
-    switch (finding.code) {
-      EnvFindingCode.directMode => l.envFindingDirectModeTitle,
-      EnvFindingCode.restrictedAiRegion => l.envFindingRestrictedAiTitle,
-      EnvFindingCode.splitAiExit => l.envFindingSplitAiTitle,
-      EnvFindingCode.autoSwitchingGroup => l.envFindingAutoGroupTitle,
-      EnvFindingCode.dnsLeakCountryMismatch => l.envFindingDnsMismatchTitle,
-      EnvFindingCode.dnsDomesticConfig => l.envFindingDnsDomesticTitle,
-      EnvFindingCode.ipv6DirectLeak => l.envFindingIpv6LeakTitle,
-      EnvFindingCode.datacenterExitIp => l.envFindingDatacenterTitle,
-      EnvFindingCode.localeTimezoneMismatch => l.envFindingLocaleTitle,
-      EnvFindingCode.mitmOnSensitiveHost => l.envFindingMitmTitle,
-      EnvFindingCode.tunStrictRouteOff => l.envFindingTunStrictTitle,
-      EnvFindingCode.tunIcmpDirect => l.envFindingTunIcmpTitle,
-      EnvFindingCode.tunFakeIpSignature => l.envFindingTunFakeIpTitle,
-      EnvFindingCode.recentHighLeaks => l.envFindingRecentLeaksTitle,
-      EnvFindingCode.googleAuthAiSplit => l.envFindingGoogleAuthSplitTitle,
-      EnvFindingCode.shellProxyEnvSet => l.envFindingShellProxyEnvTitle,
-      EnvFindingCode.tunSystemProxyOverlap => l.envFindingTunSystemProxyTitle,
-      EnvFindingCode.dnsDomesticDoh3 => l.envFindingDomesticDoh3Title,
-      EnvFindingCode.matchDirectFallback => l.envFindingMatchDirectTitle,
-      EnvFindingCode.desktopGeoipCnResolving => l.envFindingDesktopGeoipCnTitle,
-      EnvFindingCode.lanRuleMissingNoResolve => l.envFindingLanNoResolveTitle,
-      EnvFindingCode.wechatMainProcessDirect =>
-        l.envFindingWechatMainDirectTitle,
-      EnvFindingCode.quicNotBlocked => l.envFindingQuicNotBlockedTitle,
-    };
+String envFindingTitle(
+  AppLocalizations l,
+  EnvFinding finding,
+) => switch (finding.code) {
+  EnvFindingCode.directMode => l.envFindingDirectModeTitle,
+  EnvFindingCode.restrictedAiRegion => l.envFindingRestrictedAiTitle,
+  EnvFindingCode.splitAiExit => l.envFindingSplitAiTitle,
+  EnvFindingCode.autoSwitchingGroup => l.envFindingAutoGroupTitle,
+  EnvFindingCode.dnsLeakCountryMismatch => l.envFindingDnsMismatchTitle,
+  EnvFindingCode.dnsDomesticConfig => l.envFindingDnsDomesticTitle,
+  EnvFindingCode.ipv6DirectLeak => l.envFindingIpv6LeakTitle,
+  EnvFindingCode.datacenterExitIp => l.envFindingDatacenterTitle,
+  EnvFindingCode.localeTimezoneMismatch => l.envFindingLocaleTitle,
+  EnvFindingCode.mitmOnSensitiveHost => l.envFindingMitmTitle,
+  EnvFindingCode.tunStrictRouteOff => l.envFindingTunStrictTitle,
+  EnvFindingCode.tunIcmpDirect => l.envFindingTunIcmpTitle,
+  EnvFindingCode.tunFakeIpSignature => l.envFindingTunFakeIpTitle,
+  EnvFindingCode.recentHighLeaks => l.envFindingRecentLeaksTitle,
+  EnvFindingCode.googleAuthAiSplit => l.envFindingGoogleAuthSplitTitle,
+  EnvFindingCode.shellProxyEnvSet => l.envFindingShellProxyEnvTitle,
+  EnvFindingCode.tunSystemProxyOverlap => l.envFindingTunSystemProxyTitle,
+  EnvFindingCode.dnsDomesticDoh3 => l.envFindingDomesticDoh3Title,
+  EnvFindingCode.matchDirectFallback => l.envFindingMatchDirectTitle,
+  EnvFindingCode.desktopGeoipCnResolving => l.envFindingDesktopGeoipCnTitle,
+  EnvFindingCode.lanRuleMissingNoResolve => l.envFindingLanNoResolveTitle,
+  EnvFindingCode.wechatMainProcessDirect => l.envFindingWechatMainDirectTitle,
+  EnvFindingCode.quicNotBlocked => l.envFindingQuicNotBlockedTitle,
+  EnvFindingCode.anthropicApiUnreachable => l.envFindingAnthropicApiTitle,
+  EnvFindingCode.claudeProxyPortUnreachable => l.envFindingClaudeProxyPortTitle,
+  EnvFindingCode.wslNotMirrored => l.envFindingWslMirroredTitle,
+};
 
 String envFindingDescription(
   AppLocalizations l,
@@ -148,6 +152,13 @@ String envFindingDescription(
   EnvFindingCode.lanRuleMissingNoResolve => l.envFindingLanNoResolveDesc,
   EnvFindingCode.wechatMainProcessDirect => l.envFindingWechatMainDirectDesc,
   EnvFindingCode.quicNotBlocked => l.envFindingQuicNotBlockedDesc,
+  EnvFindingCode.anthropicApiUnreachable => l.envFindingAnthropicApiDesc(
+    finding.detail,
+  ),
+  EnvFindingCode.claudeProxyPortUnreachable => l.envFindingClaudeProxyPortDesc(
+    finding.detail,
+  ),
+  EnvFindingCode.wslNotMirrored => l.envFindingWslMirroredDesc,
 };
 
 String formatEnvTime(DateTime time) {

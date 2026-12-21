@@ -5640,4 +5640,90 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get quicAgingNote => '即座に遮断して TCP へ切替済み（経過時間は UDP セッション整理待ち）';
+
+  @override
+  String get envCopyYamlPatch => 'YAML パッチをコピー';
+
+  @override
+  String get envCopyJsScript => 'JS スクリプトをコピー';
+
+  @override
+  String get envAnthropicApi => 'Anthropic API';
+
+  @override
+  String get envClaudeCliProxy => 'Claude CLI プロキシ';
+
+  @override
+  String get envWslNetwork => 'WSL 2 ネットワーク';
+
+  @override
+  String get envWslMirrored => 'ミラーモード (mirrored)';
+
+  @override
+  String get envWslNat => 'NAT（未ミラー）';
+
+  @override
+  String envClaudeProxyListening(Object endpoint) {
+    return '待機中 · $endpoint';
+  }
+
+  @override
+  String envClaudeProxyUnreachable(Object endpoint) {
+    return '未接続 · $endpoint';
+  }
+
+  @override
+  String get envGuardSection => 'AI リークガード';
+
+  @override
+  String get envGuardAlertTitle => 'AI リークのリアルタイム通知';
+
+  @override
+  String get envGuardAlertDesc =>
+      'Claude、OpenAI、Gemini、AI フラグの直接接続リークや出口変動時のみ通知します。国内アプリには影響しません。';
+
+  @override
+  String get envGuardAutoCloseTitle => '直接接続リークした AI 通信を自動切断';
+
+  @override
+  String get envGuardAutoCloseDesc =>
+      'DIRECT 経由になった AI 通信のみを即時切断し、通常の業務通信には一切影響しません。';
+
+  @override
+  String envGuardDirectBanner(Object host) {
+    return 'AI の直接接続リークを検出: $host';
+  }
+
+  @override
+  String envGuardClosedBanner(Object host) {
+    return '直接接続リークした AI 通信を切断しました: $host';
+  }
+
+  @override
+  String envGuardDriftBanner(Object family, Object host) {
+    return '$family の出口が変動しました: $host';
+  }
+
+  @override
+  String get envFindingAnthropicApiTitle => 'api.anthropic.com に接続できません';
+
+  @override
+  String envFindingAnthropicApiDesc(Object detail) {
+    return 'Claude Code には api.anthropic.com への HTTPS 接続が必要です（$detail）。TUN、ルール、または専用リスナーを確認してください。';
+  }
+
+  @override
+  String get envFindingClaudeProxyPortTitle => 'Claude 設定のプロキシポートが待機していません';
+
+  @override
+  String envFindingClaudeProxyPortDesc(Object detail) {
+    return '~/.claude/settings.json が指す $detail が接続を拒否しました。URL サブスクリプションのスクリプトでリスナーを作成している場合は「このサブスクリプションを信頼」（v0.9.7 以降必須）を有効にするか、古いプロキシ設定を削除して TUN を使用してください。';
+  }
+
+  @override
+  String get envFindingWslMirroredTitle => 'Windows WSL 2 がミラーネットワークではありません';
+
+  @override
+  String get envFindingWslMirroredDesc =>
+      'NAT モードの WSL 2 では AI CLI がホスト TUN を迂回する場合があります。%USERPROFILE%\\.wslconfig の [wsl2] に networkingMode=mirrored を追加してください。';
 }

@@ -101,6 +101,31 @@ abstract final class EnvPromptExporter {
       ..writeln('- Proxy exit region: $proxyRegion$qualityNote')
       ..writeln('- EDNS resolver region: $ednsRegion')
       ..writeln('- IPv6 exposure: $ipv6Summary');
+    final desktop = report.desktopProbes;
+    if (desktop.anthropicApi.status != EnvApiEndpointStatus.skipped) {
+      final api = desktop.anthropicApi;
+      final parts = [
+        api.status.name,
+        if (api.statusCode > 0) 'HTTP ${api.statusCode}',
+        if (api.cfPop.isNotEmpty) api.cfPop,
+        if (api.delayMs > 0) '${api.delayMs}ms',
+        if (api.via.isNotEmpty) 'via ${api.via}',
+        if (api.error.isNotEmpty) api.error,
+      ].join(', ');
+      buf.writeln('- Anthropic API (api.anthropic.com): $parts');
+    }
+    if (desktop.claudeProxy.configured) {
+      final cp = desktop.claudeProxy;
+      final note = cp.subscriptionUntrusted ? ', untrusted subscription' : '';
+      buf.writeln(
+        '- Claude settings proxy (${cp.envKey}): ${cp.status.name} (${cp.endpoint}$note)',
+      );
+    }
+    if (desktop.wsl.installed) {
+      buf.writeln(
+        '- Windows WSL 2: ${desktop.wsl.mirrored ? 'mirrored' : 'NAT (not mirrored)'}',
+      );
+    }
     final sanitizedDns = [
       for (final item in config.dns.nameserver) sanitizeUpstreamDisplay(item),
     ];

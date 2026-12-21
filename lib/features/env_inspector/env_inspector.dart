@@ -1,4 +1,6 @@
+export 'env_ai_guard.dart';
 export 'env_checkup.dart';
+export 'env_hardening_snippets.dart';
 export 'env_labels.dart';
 export 'env_leaks_tab.dart';
 export 'env_overview_tab.dart';

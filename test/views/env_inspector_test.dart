@@ -155,11 +155,14 @@ void main() {
 
     expect(find.text('Environment Inspector'), findsOneWidget);
     expect(find.text('Run checkup'), findsOneWidget);
+    expect(find.text('AI Leak Guard'), findsOneWidget);
 
     await tester.tap(find.text('Run checkup'));
     await tester.pumpAndSettle();
     expect(find.text('Exit comparison'), findsOneWidget);
     expect(find.text('Copy AI fix prompt'), findsOneWidget);
+    expect(find.text('Copy YAML patch'), findsOneWidget);
+    expect(find.text('Copy JS script'), findsOneWidget);
     expect(find.text('Shell proxy variables'), findsOneWidget);
     expect(find.textContaining('114.1.1.1'), findsOneWidget);
     expect(find.textContaining('172.71.0.1'), findsOneWidget);

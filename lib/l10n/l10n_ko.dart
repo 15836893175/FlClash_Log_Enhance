@@ -5728,4 +5728,90 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get quicAgingNote => '즉시 차단되어 TCP로 전환됨(시간은 UDP 유휴 세션 정리 대기)';
+
+  @override
+  String get envCopyYamlPatch => 'YAML 패치 복사';
+
+  @override
+  String get envCopyJsScript => 'JS 스크립트 복사';
+
+  @override
+  String get envAnthropicApi => 'Anthropic API';
+
+  @override
+  String get envClaudeCliProxy => 'Claude CLI 프록시';
+
+  @override
+  String get envWslNetwork => 'WSL 2 네트워크';
+
+  @override
+  String get envWslMirrored => '미러 모드 (mirrored)';
+
+  @override
+  String get envWslNat => 'NAT(미러 꺼짐)';
+
+  @override
+  String envClaudeProxyListening(Object endpoint) {
+    return '수신 중 · $endpoint';
+  }
+
+  @override
+  String envClaudeProxyUnreachable(Object endpoint) {
+    return '수신 안 함 · $endpoint';
+  }
+
+  @override
+  String get envGuardSection => 'AI 유출 실시간 보호';
+
+  @override
+  String get envGuardAlertTitle => 'AI 유출 실시간 알림';
+
+  @override
+  String get envGuardAlertDesc =>
+      'Claude, OpenAI, Gemini 및 AI 플래그 도메인의 직통 유출이나 출구 드리프트 시에만 알립니다. 국내 앱에는 영향을 주지 않습니다.';
+
+  @override
+  String get envGuardAutoCloseTitle => '직통 유출된 AI 연결 자동 차단';
+
+  @override
+  String get envGuardAutoCloseDesc =>
+      'DIRECT로 라우팅된 활성 AI 연결만 즉시 종료하며 일상 업무 트래픽은 그대로 유지합니다.';
+
+  @override
+  String envGuardDirectBanner(Object host) {
+    return 'AI 직통 유출 감지됨: $host';
+  }
+
+  @override
+  String envGuardClosedBanner(Object host) {
+    return '직통 유출 AI 연결 차단됨: $host';
+  }
+
+  @override
+  String envGuardDriftBanner(Object family, Object host) {
+    return '$family 출구 변경 감지: $host';
+  }
+
+  @override
+  String get envFindingAnthropicApiTitle => 'api.anthropic.com에 연결할 수 없습니다';
+
+  @override
+  String envFindingAnthropicApiDesc(Object detail) {
+    return 'Claude Code는 api.anthropic.com에 대한 HTTPS 연결이 필요합니다($detail). TUN, 규칙 또는 전용 리스너 포트를 확인하세요.';
+  }
+
+  @override
+  String get envFindingClaudeProxyPortTitle => 'Claude 설정 프록시 포트가 열려 있지 않습니다';
+
+  @override
+  String envFindingClaudeProxyPortDesc(Object detail) {
+    return '~/.claude/settings.json이 가리키는 $detail에서 연결이 거부되었습니다. 스크립트 리스너를 쓰는 경우 구독 설정에서 \"이 구독 신뢰\"(v0.9.7부터 필수)를 켜거나 오래된 프록시 키를 제거해 TUN을 사용하세요.';
+  }
+
+  @override
+  String get envFindingWslMirroredTitle => 'Windows WSL 2가 미러 네트워크 모드가 아닙니다';
+
+  @override
+  String get envFindingWslMirroredDesc =>
+      'NAT 모드의 WSL 2에서는 AI CLI가 호스트 TUN을 우회할 수 있습니다. %USERPROFILE%\\.wslconfig의 [wsl2] 아래에 networkingMode=mirrored를 추가하세요.';
 }

@@ -201,17 +201,47 @@ class _EnvInspectorViewState extends ConsumerState<EnvInspectorView> {
     await dialogs.copy(prompt);
   }
 
-  Widget _buildTabBody(EnvCheckupState checkup) {
+  Future<void> _copyHardeningSnippet(
+    EnvCheckupReport report, {
+    required bool jsScript,
+  }) async {
+    final snippets = EnvHardeningSnippets.build(
+      report: report,
+      observations: _recorder.observations,
+      recentLeaks: _events,
+    );
+    await dialogs.copy(jsScript ? snippets.script : snippets.yaml);
+  }
+
+  Widget _buildTabBody(
+    EnvCheckupState checkup,
+    EnvGuardSettings guardSettings,
+  ) {
     final report = checkup.report;
     return switch (_tab) {
       _EnvInspectorTab.overview => EnvOverviewTab(
         state: checkup,
         auditStats: _stats,
+        guardSettings: guardSettings,
         isDesktop: system.isDesktop,
         onRunCheckup: () => unawaited(_runCheckup()),
         onCopyAiPrompt: report == null
             ? null
             : () => unawaited(_copyAiPrompt(report)),
+        onCopyYamlPatch: report == null
+            ? null
+            : () => unawaited(_copyHardeningSnippet(report, jsScript: false)),
+        onCopyJsScript: report == null
+            ? null
+            : () => unawaited(_copyHardeningSnippet(report, jsScript: true)),
+        onToggleGuardAlert: (value) => unawaited(
+          ref.read(envGuardSettingsProvider.notifier).setAlertEnabled(value),
+        ),
+        onToggleGuardAutoClose: (value) => unawaited(
+          ref
+              .read(envGuardSettingsProvider.notifier)
+              .setAutoCloseLeakingAi(value),
+        ),
       ),
       _EnvInspectorTab.watchlist => EnvWatchlistTab(
         report: checkup.report,
@@ -246,6 +276,7 @@ class _EnvInspectorViewState extends ConsumerState<EnvInspectorView> {
   Widget build(BuildContext context) {
     final l = context.appLocalizations;
     final checkup = ref.watch(envCheckupProvider);
+    final guardSettings = ref.watch(envGuardSettingsProvider);
     final showClear =
         (_tab == _EnvInspectorTab.leaks && _events.isNotEmpty) ||
         (_tab == _EnvInspectorTab.exitLog && _snapshots.isNotEmpty);
@@ -311,7 +342,7 @@ class _EnvInspectorViewState extends ConsumerState<EnvInspectorView> {
                   ),
                 ),
               ),
-              Expanded(child: _buildTabBody(checkup)),
+              Expanded(child: _buildTabBody(checkup, guardSettings)),
             ],
           );
         },

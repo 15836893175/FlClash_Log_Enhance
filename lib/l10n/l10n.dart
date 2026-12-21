@@ -10310,6 +10310,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Blocked immediately; timer is UDP idle cleanup'**
   String get quicAgingNote;
+
+  /// No description provided for @envCopyYamlPatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy YAML patch'**
+  String get envCopyYamlPatch;
+
+  /// No description provided for @envCopyJsScript.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy JS script'**
+  String get envCopyJsScript;
+
+  /// No description provided for @envAnthropicApi.
+  ///
+  /// In en, this message translates to:
+  /// **'Anthropic API'**
+  String get envAnthropicApi;
+
+  /// No description provided for @envClaudeCliProxy.
+  ///
+  /// In en, this message translates to:
+  /// **'Claude CLI proxy'**
+  String get envClaudeCliProxy;
+
+  /// No description provided for @envWslNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'WSL 2 network'**
+  String get envWslNetwork;
+
+  /// No description provided for @envWslMirrored.
+  ///
+  /// In en, this message translates to:
+  /// **'Mirrored'**
+  String get envWslMirrored;
+
+  /// No description provided for @envWslNat.
+  ///
+  /// In en, this message translates to:
+  /// **'NAT (not mirrored)'**
+  String get envWslNat;
+
+  /// No description provided for @envClaudeProxyListening.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening · {endpoint}'**
+  String envClaudeProxyListening(Object endpoint);
+
+  /// No description provided for @envClaudeProxyUnreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'Not listening · {endpoint}'**
+  String envClaudeProxyUnreachable(Object endpoint);
+
+  /// No description provided for @envGuardSection.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Leak Guard'**
+  String get envGuardSection;
+
+  /// No description provided for @envGuardAlertTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Real-time AI leak alerts'**
+  String get envGuardAlertTitle;
+
+  /// No description provided for @envGuardAlertDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Notify only when Claude, OpenAI, Gemini, or AI flag hosts leak direct or drift exits. Domestic apps are never affected.'**
+  String get envGuardAlertDesc;
+
+  /// No description provided for @envGuardAutoCloseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-close direct-leaking AI connections'**
+  String get envGuardAutoCloseTitle;
+
+  /// No description provided for @envGuardAutoCloseDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Immediately close only active AI connections routed DIRECT; domestic work and other traffic stay untouched.'**
+  String get envGuardAutoCloseDesc;
+
+  /// No description provided for @envGuardDirectBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'AI direct leak detected: {host}'**
+  String envGuardDirectBanner(Object host);
+
+  /// No description provided for @envGuardClosedBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed direct-leaking AI connection: {host}'**
+  String envGuardClosedBanner(Object host);
+
+  /// No description provided for @envGuardDriftBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'{family} exit drifted on {host}'**
+  String envGuardDriftBanner(Object family, Object host);
+
+  /// No description provided for @envFindingAnthropicApiTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'api.anthropic.com is unreachable'**
+  String get envFindingAnthropicApiTitle;
+
+  /// No description provided for @envFindingAnthropicApiDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Claude Code requires HTTPS access to api.anthropic.com ({detail}). Check TUN, proxy rules, or your dedicated listener port.'**
+  String envFindingAnthropicApiDesc(Object detail);
+
+  /// No description provided for @envFindingClaudeProxyPortTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Claude settings proxy port is not listening'**
+  String get envFindingClaudeProxyPortTitle;
+
+  /// No description provided for @envFindingClaudeProxyPortDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'~/.claude/settings.json points to {detail}, which refused connections. If a script defines this listener on a URL subscription, enable \"Trust this subscription\" in profile settings (required since v0.9.7), or clear stale proxy keys to use TUN.'**
+  String envFindingClaudeProxyPortDesc(Object detail);
+
+  /// No description provided for @envFindingWslMirroredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Windows WSL 2 is not using mirrored networking'**
+  String get envFindingWslMirroredTitle;
+
+  /// No description provided for @envFindingWslMirroredDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'WSL 2 in NAT mode can bypass host TUN or drop packets for AI CLIs inside WSL. Adding networkingMode=mirrored under [wsl2] in %USERPROFILE%\\.wslconfig improves TUN routing without affecting domestic apps.'**
+  String get envFindingWslMirroredDesc;
 }
 
 class _AppLocalizationsDelegate

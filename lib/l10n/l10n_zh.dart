@@ -5588,4 +5588,90 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get quicAgingNote => '已即时拦截回退 TCP，时长为 UDP 会话老化计时';
+
+  @override
+  String get envCopyYamlPatch => '复制 YAML 片段';
+
+  @override
+  String get envCopyJsScript => '复制 JS 脚本';
+
+  @override
+  String get envAnthropicApi => 'Anthropic API';
+
+  @override
+  String get envClaudeCliProxy => 'Claude CLI 代理';
+
+  @override
+  String get envWslNetwork => 'WSL 2 网络模式';
+
+  @override
+  String get envWslMirrored => '镜像模式 (mirrored)';
+
+  @override
+  String get envWslNat => 'NAT（未开启 mirrored）';
+
+  @override
+  String envClaudeProxyListening(Object endpoint) {
+    return '已监听 · $endpoint';
+  }
+
+  @override
+  String envClaudeProxyUnreachable(Object endpoint) {
+    return '未监听 · $endpoint';
+  }
+
+  @override
+  String get envGuardSection => 'AI 泄露实时守护';
+
+  @override
+  String get envGuardAlertTitle => 'AI 泄露实时提醒';
+
+  @override
+  String get envGuardAlertDesc =>
+      '仅在 Claude、OpenAI、Gemini 及 AI 特性开关域出现直连泄露或出口漂移时弹出提醒，不影响国内应用。';
+
+  @override
+  String get envGuardAutoCloseTitle => '自动断开直连泄露的 AI 连接';
+
+  @override
+  String get envGuardAutoCloseDesc =>
+      '仅立即切断走 DIRECT 直连的 AI 活跃连接，绝不全局断网或影响微信、飞书等国内办公流量。';
+
+  @override
+  String envGuardDirectBanner(Object host) {
+    return '检测到 AI 直连泄露：$host';
+  }
+
+  @override
+  String envGuardClosedBanner(Object host) {
+    return '已自动断开直连泄露的 AI 连接：$host';
+  }
+
+  @override
+  String envGuardDriftBanner(Object family, Object host) {
+    return '$family 出口漂移：$host';
+  }
+
+  @override
+  String get envFindingAnthropicApiTitle => 'api.anthropic.com 无法连通';
+
+  @override
+  String envFindingAnthropicApiDesc(Object detail) {
+    return 'Claude Code 启动需要 HTTPS 连通 api.anthropic.com（$detail），请检查 TUN、分流规则或专用监听口。';
+  }
+
+  @override
+  String get envFindingClaudeProxyPortTitle => 'Claude 配置的本地代理端口未监听';
+
+  @override
+  String envFindingClaudeProxyPortDesc(Object detail) {
+    return '~/.claude/settings.json 指向的 $detail 拒绝连接。若该端口由脚本 listeners 创建，请在订阅设置中开启「信任此订阅」（v0.9.7 起强制要求），或清理旧代理项改走 TUN。';
+  }
+
+  @override
+  String get envFindingWslMirroredTitle => 'Windows WSL 2 未启用镜像网络模式';
+
+  @override
+  String get envFindingWslMirroredDesc =>
+      'WSL 2 默认 NAT 模式可能导致 WSL 内的 AI CLI 绕过宿主机 TUN 或丢包。在 %USERPROFILE%\\.wslconfig 的 [wsl2] 下添加 networkingMode=mirrored 可改善代理接管且不影响国内软件。';
 }

@@ -15,11 +15,13 @@ import 'package:fl_clash/database/env_audit.dart';
 import 'package:fl_clash/database/env_audit_recorder.dart';
 import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/features/env_inspector/env_checkup_models.dart';
+import 'package:fl_clash/features/env_inspector/env_desktop_probes.dart';
 import 'package:fl_clash/features/env_inspector/env_rule_audit.dart';
 import 'package:fl_clash/features/env_inspector/env_watch_rules.dart';
 import 'package:fl_clash/models/models.dart';
 
 export 'env_checkup_models.dart';
+export 'env_desktop_probes.dart';
 export 'env_rule_audit.dart';
 
 const List<ServiceTarget> envCheckupServiceTargets = [
@@ -110,6 +112,7 @@ typedef _ProbeBundle = ({
   Map<ServiceTarget, ServiceCheck> serviceChecks,
   EnvAuditStats auditStats,
   EnvRuleAudit ruleAudit,
+  EnvDesktopProbeBundle desktopProbes,
 });
 
 Future<EnvRuleAudit> _loadRuleAudit(
@@ -159,8 +162,10 @@ Future<EnvRuleAudit> _loadRuleAudit(
 Future<_ProbeBundle> _runParallelProbes(
   CoreController core,
   EnvAuditRecorder recorder, {
+  required bool isDesktop,
   Profile? activeProfile,
   EnvRuleAudit? ruleAuditOverride,
+  EnvDesktopProbeBundle? desktopProbesOverride,
 }) async {
   final nonce = _randomNonce();
   final directFuture = core.api
@@ -231,6 +236,15 @@ Future<_ProbeBundle> _runParallelProbes(
       ? Future.value(ruleAuditOverride)
       : _loadRuleAudit(core, activeProfile: activeProfile);
 
+  final desktopProbesFuture = desktopProbesOverride != null
+      ? Future.value(desktopProbesOverride)
+      : (activeProfile != null
+            ? runDesktopProbes(
+                isDesktop: isDesktop,
+                activeProfile: activeProfile,
+              )
+            : Future.value(const EnvDesktopProbeBundle()));
+
   final (
     directExit,
     proxyExit,
@@ -239,6 +253,7 @@ Future<_ProbeBundle> _runParallelProbes(
     serviceChecks,
     auditStats,
     ruleAudit,
+    desktopProbes,
   ) = await (
     directFuture,
     proxyFuture,
@@ -247,6 +262,7 @@ Future<_ProbeBundle> _runParallelProbes(
     servicesFuture,
     recorder.stats(),
     ruleAuditFuture,
+    desktopProbesFuture,
   ).wait;
 
   return (
@@ -257,6 +273,7 @@ Future<_ProbeBundle> _runParallelProbes(
     serviceChecks: serviceChecks,
     auditStats: auditStats,
     ruleAudit: ruleAudit,
+    desktopProbes: desktopProbes,
   );
 }
 
@@ -270,13 +287,16 @@ Future<EnvCheckupReport> runEnvCheckup({
   Profile? activeProfile,
   EnvHostContext? hostContext,
   EnvRuleAudit? ruleAudit,
+  EnvDesktopProbeBundle? desktopProbes,
   Dio? dio,
 }) async {
   final probed = await _runParallelProbes(
     core,
     recorder,
+    isDesktop: isDesktop,
     activeProfile: activeProfile,
     ruleAuditOverride: ruleAudit,
+    desktopProbesOverride: desktopProbes,
   );
 
   IpQuality? proxyQuality;
@@ -320,6 +340,7 @@ Future<EnvCheckupReport> runEnvCheckup({
     edns: probed.edns,
     serviceChecks: probed.serviceChecks,
     ruleAudit: probed.ruleAudit,
+    desktopProbes: probed.desktopProbes,
     observations: recorder.observations,
     googleAuthExit: recorder.lastGoogleAuthExit,
   );
@@ -339,6 +360,7 @@ Future<EnvCheckupReport> runEnvCheckup({
     findings: findings,
     autoGroupWarnings: autoGroups,
     ruleAudit: probed.ruleAudit,
+    desktopProbes: probed.desktopProbes,
   );
 }
 

@@ -4,7 +4,10 @@ import 'package:collection/collection.dart';
 
 import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/core/core.dart';
+import 'package:fl_clash/database/env_audit.dart';
 import 'package:fl_clash/enum/enum.dart';
+import 'package:fl_clash/features/env_inspector/env_ai_guard.dart';
+import 'package:fl_clash/features/env_inspector/env_labels.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/providers/action.dart';
 import 'package:fl_clash/providers/app.dart';
@@ -457,7 +460,46 @@ class _CoreContainerState extends ConsumerState<CoreManager> {
 
   void _onHistoryConnections(ConnectionUpdate update) {
     ref.read(requestHistoryRecorderProvider).apply(update);
-    ref.read(envAuditRecorderProvider).applyConnections(update);
+    final alerts = ref.read(envAuditRecorderProvider).applyConnections(update);
+    if (alerts.isNotEmpty) {
+      _handleEnvAiGuard(alerts);
+    }
+  }
+
+  void _handleEnvAiGuard(List<EnvLiveLeakAlert> alerts) {
+    final settings = ref.read(envGuardSettingsProvider);
+    final decision = ref
+        .read(envAiGuardProvider)
+        .evaluate(alerts, settings: settings);
+    if (decision.closeConnectionIds.isNotEmpty) {
+      unawaited(
+        _core.api
+            .closeConnections(ids: decision.closeConnectionIds)
+            .catchError((Object _) {}),
+      );
+    }
+    final closedSet = decision.closeConnectionIds.toSet();
+    final l = currentAppLocalizations;
+    for (final alert in decision.bannerAlerts) {
+      final target = alert.event.host.isNotEmpty
+          ? alert.event.host
+          : envFamilyLabel(l, alert.event.familyId);
+      final wasClosed = closedSet.contains(alert.connectionId);
+      final message = wasClosed
+          ? l.envGuardClosedBanner(target)
+          : alert.event.kind == EnvLeakKind.sensitiveDirect
+          ? l.envGuardDirectBanner(target)
+          : l.envGuardDriftBanner(
+              envFamilyLabel(l, alert.event.familyId),
+              target,
+            );
+      dialogs.showBanner(
+        message,
+        level: alert.event.kind == EnvLeakKind.sensitiveDirect
+            ? BannerLevel.error
+            : BannerLevel.warning,
+      );
+    }
   }
 
   Future<void> _onLoaded(String providerName) async {

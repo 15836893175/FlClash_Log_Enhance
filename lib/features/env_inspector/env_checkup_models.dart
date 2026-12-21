@@ -5,9 +5,13 @@ import 'package:fl_clash/core/service_probe.dart';
 import 'package:fl_clash/database/env_audit.dart';
 import 'package:fl_clash/database/env_audit_recorder.dart';
 import 'package:fl_clash/enum/enum.dart';
+import 'package:fl_clash/features/env_inspector/env_desktop_probes.dart';
+import 'package:fl_clash/features/env_inspector/env_geo_lookup.dart';
 import 'package:fl_clash/features/env_inspector/env_rule_audit.dart';
 import 'package:fl_clash/features/env_inspector/env_watch_rules.dart';
 import 'package:fl_clash/models/models.dart';
+
+export 'env_geo_lookup.dart';
 
 enum EnvGrade { a, b, c, d, f }
 
@@ -37,6 +41,9 @@ enum EnvFindingCode {
   lanRuleMissingNoResolve,
   wechatMainProcessDirect,
   quicNotBlocked,
+  anthropicApiUnreachable,
+  claudeProxyPortUnreachable,
+  wslNotMirrored,
 }
 
 class EnvFinding {
@@ -155,6 +162,7 @@ class EnvCheckupReport {
   final List<EnvFinding> findings;
   final Map<String, String> autoGroupWarnings;
   final EnvRuleAudit ruleAudit;
+  final EnvDesktopProbeBundle desktopProbes;
 
   const EnvCheckupReport({
     required this.checkedAt,
@@ -170,94 +178,8 @@ class EnvCheckupReport {
     this.findings = const [],
     this.autoGroupWarnings = const {},
     this.ruleAudit = const EnvRuleAudit(),
+    this.desktopProbes = const EnvDesktopProbeBundle(),
   });
-}
-
-const _countryOffsets = <String, (double min, double max)>{
-  'US': (-10, -4),
-  'CA': (-8, -3.5),
-  'GB': (0, 1),
-  'DE': (1, 2),
-  'FR': (1, 2),
-  'NL': (1, 2),
-  'JP': (9, 9),
-  'KR': (9, 9),
-  'SG': (8, 8),
-  'HK': (8, 8),
-  'TW': (8, 8),
-  'CN': (8, 8),
-  'AU': (8, 11),
-  'IN': (5.5, 5.5),
-  'BR': (-5, -2),
-  'RU': (2, 12),
-};
-
-const _countryLanguages = <String, Set<String>>{
-  'US': {'en', 'es'},
-  'CA': {'en', 'fr'},
-  'GB': {'en'},
-  'AU': {'en'},
-  'JP': {'ja'},
-  'KR': {'ko'},
-  'DE': {'de'},
-  'FR': {'fr'},
-  'NL': {'nl'},
-  'CN': {'zh'},
-  'HK': {'zh', 'en'},
-  'TW': {'zh'},
-  'SG': {'en', 'zh'},
-};
-
-const _geoCountryPatterns = <String, String>{
-  'china': 'CN',
-  'hong kong': 'HK',
-  'macao': 'MO',
-  'macau': 'MO',
-  'taiwan': 'TW',
-  'united states': 'US',
-  'japan': 'JP',
-  'singapore': 'SG',
-  'united kingdom': 'GB',
-  'germany': 'DE',
-  'france': 'FR',
-  'netherlands': 'NL',
-  'canada': 'CA',
-  'australia': 'AU',
-  'south korea': 'KR',
-  'korea': 'KR',
-  'russia': 'RU',
-  'india': 'IN',
-  'brazil': 'BR',
-};
-
-String normalizeCountryCode(String raw) {
-  final trimmed = raw.trim();
-  if (trimmed.isEmpty) {
-    return '';
-  }
-  final upper = trimmed.toUpperCase();
-  if (upper.length == 2 && RegExp(r'^[A-Z]{2}$').hasMatch(upper)) {
-    return upper;
-  }
-  final lower = trimmed.toLowerCase();
-  if (lower.startsWith('中国') || lower.contains('中国')) {
-    if (lower.contains('香港')) {
-      return 'HK';
-    }
-    if (lower.contains('台湾')) {
-      return 'TW';
-    }
-    if (lower.contains('澳门')) {
-      return 'MO';
-    }
-    return 'CN';
-  }
-  for (final MapEntry(:key, :value) in _geoCountryPatterns.entries) {
-    if (lower.contains(key)) {
-      return value;
-    }
-  }
-  return '';
 }
 
 ({EnvGrade grade, int score}) computeEnvGrade(List<EnvFinding> findings) {
@@ -332,6 +254,7 @@ List<EnvFinding> evaluateEnvironmentFindings({
   EnvEdnsReading? edns,
   Map<ServiceTarget, ServiceCheck> serviceChecks = const {},
   EnvRuleAudit ruleAudit = const EnvRuleAudit(),
+  EnvDesktopProbeBundle desktopProbes = const EnvDesktopProbeBundle(),
   Map<String, FamilyObservation> observations = const {},
   String googleAuthExit = '',
 }) {
@@ -369,6 +292,7 @@ List<EnvFinding> evaluateEnvironmentFindings({
     isDesktop: isDesktop,
     hostContext: hostContext,
     ruleAudit: ruleAudit,
+    desktopProbes: desktopProbes,
   );
   findings.sort((a, b) => a.severity.index.compareTo(b.severity.index));
   return findings;
@@ -585,8 +509,8 @@ void _collectHostAndTunFindings(
 }) {
   final proxyCountry = proxyExit?.country ?? '';
   if (proxyCountry.isNotEmpty && proxyCountry != 'CN') {
-    final expectedTz = _countryOffsets[proxyCountry];
-    final expectedLangs = _countryLanguages[proxyCountry];
+    final expectedTz = envCountryOffsets[proxyCountry];
+    final expectedLangs = envCountryLanguages[proxyCountry];
     final lang = hostContext.localeTag
         .split(RegExp(r'[-_]'))
         .first
@@ -677,7 +601,47 @@ void _collectRuleAndProxyEnvFindings(
   required bool isDesktop,
   required EnvHostContext hostContext,
   required EnvRuleAudit ruleAudit,
+  required EnvDesktopProbeBundle desktopProbes,
 }) {
+  final claudeProxy = desktopProbes.claudeProxy;
+  if (claudeProxy.status == EnvClaudeProxyStatus.unreachable) {
+    final hint = claudeProxy.subscriptionUntrusted
+        ? '${claudeProxy.endpoint} (untrusted subscription)'
+        : claudeProxy.endpoint;
+    findings.add(
+      EnvFinding(
+        code: EnvFindingCode.claudeProxyPortUnreachable,
+        severity: EnvSeverity.high,
+        impact: DomesticWorkImpact.none,
+        detail: hint,
+      ),
+    );
+  }
+  final api = desktopProbes.anthropicApi;
+  if (api.status == EnvApiEndpointStatus.unreachable ||
+      api.status == EnvApiEndpointStatus.blocked) {
+    final detail = [
+      if (api.via.isNotEmpty) 'via ${api.via}',
+      if (api.error.isNotEmpty) api.error,
+    ].join(' · ');
+    findings.add(
+      EnvFinding(
+        code: EnvFindingCode.anthropicApiUnreachable,
+        severity: EnvSeverity.high,
+        impact: DomesticWorkImpact.none,
+        detail: detail,
+      ),
+    );
+  }
+  if (isDesktop && desktopProbes.wsl.needsMirroredMode) {
+    findings.add(
+      const EnvFinding(
+        code: EnvFindingCode.wslNotMirrored,
+        severity: EnvSeverity.info,
+        impact: DomesticWorkImpact.low,
+      ),
+    );
+  }
   if (isDesktop && hostContext.proxyEnvVars.isNotEmpty) {
     findings.add(
       EnvFinding(

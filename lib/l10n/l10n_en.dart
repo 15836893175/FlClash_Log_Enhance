@@ -5902,4 +5902,93 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quicAgingNote => 'Blocked immediately; timer is UDP idle cleanup';
+
+  @override
+  String get envCopyYamlPatch => 'Copy YAML patch';
+
+  @override
+  String get envCopyJsScript => 'Copy JS script';
+
+  @override
+  String get envAnthropicApi => 'Anthropic API';
+
+  @override
+  String get envClaudeCliProxy => 'Claude CLI proxy';
+
+  @override
+  String get envWslNetwork => 'WSL 2 network';
+
+  @override
+  String get envWslMirrored => 'Mirrored';
+
+  @override
+  String get envWslNat => 'NAT (not mirrored)';
+
+  @override
+  String envClaudeProxyListening(Object endpoint) {
+    return 'Listening · $endpoint';
+  }
+
+  @override
+  String envClaudeProxyUnreachable(Object endpoint) {
+    return 'Not listening · $endpoint';
+  }
+
+  @override
+  String get envGuardSection => 'AI Leak Guard';
+
+  @override
+  String get envGuardAlertTitle => 'Real-time AI leak alerts';
+
+  @override
+  String get envGuardAlertDesc =>
+      'Notify only when Claude, OpenAI, Gemini, or AI flag hosts leak direct or drift exits. Domestic apps are never affected.';
+
+  @override
+  String get envGuardAutoCloseTitle =>
+      'Auto-close direct-leaking AI connections';
+
+  @override
+  String get envGuardAutoCloseDesc =>
+      'Immediately close only active AI connections routed DIRECT; domestic work and other traffic stay untouched.';
+
+  @override
+  String envGuardDirectBanner(Object host) {
+    return 'AI direct leak detected: $host';
+  }
+
+  @override
+  String envGuardClosedBanner(Object host) {
+    return 'Closed direct-leaking AI connection: $host';
+  }
+
+  @override
+  String envGuardDriftBanner(Object family, Object host) {
+    return '$family exit drifted on $host';
+  }
+
+  @override
+  String get envFindingAnthropicApiTitle => 'api.anthropic.com is unreachable';
+
+  @override
+  String envFindingAnthropicApiDesc(Object detail) {
+    return 'Claude Code requires HTTPS access to api.anthropic.com ($detail). Check TUN, proxy rules, or your dedicated listener port.';
+  }
+
+  @override
+  String get envFindingClaudeProxyPortTitle =>
+      'Claude settings proxy port is not listening';
+
+  @override
+  String envFindingClaudeProxyPortDesc(Object detail) {
+    return '~/.claude/settings.json points to $detail, which refused connections. If a script defines this listener on a URL subscription, enable \"Trust this subscription\" in profile settings (required since v0.9.7), or clear stale proxy keys to use TUN.';
+  }
+
+  @override
+  String get envFindingWslMirroredTitle =>
+      'Windows WSL 2 is not using mirrored networking';
+
+  @override
+  String get envFindingWslMirroredDesc =>
+      'WSL 2 in NAT mode can bypass host TUN or drop packets for AI CLIs inside WSL. Adding networkingMode=mirrored under [wsl2] in %USERPROFILE%\\.wslconfig improves TUN routing without affecting domestic apps.';
 }

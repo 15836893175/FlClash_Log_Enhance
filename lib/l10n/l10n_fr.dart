@@ -5964,4 +5964,94 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get quicAgingNote =>
       'Bloqué immédiatement ; le compteur correspond à l’expiration UDP';
+
+  @override
+  String get envCopyYamlPatch => 'Copier le patch YAML';
+
+  @override
+  String get envCopyJsScript => 'Copier le script JS';
+
+  @override
+  String get envAnthropicApi => 'API Anthropic';
+
+  @override
+  String get envClaudeCliProxy => 'Proxy Claude CLI';
+
+  @override
+  String get envWslNetwork => 'Réseau WSL 2';
+
+  @override
+  String get envWslMirrored => 'Mode miroir (mirrored)';
+
+  @override
+  String get envWslNat => 'NAT (non miroir)';
+
+  @override
+  String envClaudeProxyListening(Object endpoint) {
+    return 'À l’écoute · $endpoint';
+  }
+
+  @override
+  String envClaudeProxyUnreachable(Object endpoint) {
+    return 'Port fermé · $endpoint';
+  }
+
+  @override
+  String get envGuardSection => 'Garde anti-fuite IA';
+
+  @override
+  String get envGuardAlertTitle => 'Alertes de fuite IA en temps réel';
+
+  @override
+  String get envGuardAlertDesc =>
+      'Avertir uniquement si Claude, OpenAI, Gemini ou les hôtes de flags IA fuient en direct ou changent de sortie. Aucun impact sur les apps locales.';
+
+  @override
+  String get envGuardAutoCloseTitle =>
+      'Fermer automatiquement les fuites IA directes';
+
+  @override
+  String get envGuardAutoCloseDesc =>
+      'Ferme immédiatement uniquement les connexions IA actives routées en DIRECT sans toucher au trafic quotidien.';
+
+  @override
+  String envGuardDirectBanner(Object host) {
+    return 'Fuite directe IA détectée : $host';
+  }
+
+  @override
+  String envGuardClosedBanner(Object host) {
+    return 'Connexion IA en fuite directe fermée : $host';
+  }
+
+  @override
+  String envGuardDriftBanner(Object family, Object host) {
+    return 'Dérive de sortie $family sur $host';
+  }
+
+  @override
+  String get envFindingAnthropicApiTitle =>
+      'api.anthropic.com est inaccessible';
+
+  @override
+  String envFindingAnthropicApiDesc(Object detail) {
+    return 'Claude Code nécessite un accès HTTPS à api.anthropic.com ($detail). Vérifiez le TUN, les règles ou le port dédié.';
+  }
+
+  @override
+  String get envFindingClaudeProxyPortTitle =>
+      'Le port proxy configuré dans Claude n’écoute pas';
+
+  @override
+  String envFindingClaudeProxyPortDesc(Object detail) {
+    return '~/.claude/settings.json pointe vers $detail, qui refuse la connexion. Si un script crée ce listener sur un abonnement URL, activez « Faire confiance à cet abonnement » (requis depuis v0.9.7), ou supprimez les clés proxy obsolètes pour utiliser le TUN.';
+  }
+
+  @override
+  String get envFindingWslMirroredTitle =>
+      'WSL 2 Windows n’utilise pas le mode réseau miroir';
+
+  @override
+  String get envFindingWslMirroredDesc =>
+      'En mode NAT, les CLI IA dans WSL 2 peuvent contourner le TUN. Ajoutez networkingMode=mirrored sous [wsl2] dans %USERPROFILE%\\.wslconfig.';
 }

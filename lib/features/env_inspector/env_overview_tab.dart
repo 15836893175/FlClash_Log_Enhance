@@ -1,5 +1,6 @@
 import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/database/env_audit.dart';
+import 'package:fl_clash/features/env_inspector/env_ai_guard.dart';
 import 'package:fl_clash/features/env_inspector/env_checkup.dart';
 import 'package:fl_clash/features/env_inspector/env_labels.dart';
 import 'package:fl_clash/features/ip_quality/labels.dart';
@@ -13,17 +14,27 @@ import 'package:flutter/widgets.dart';
 class EnvOverviewTab extends StatelessWidget {
   final EnvCheckupState state;
   final EnvAuditStats auditStats;
+  final EnvGuardSettings guardSettings;
   final bool isDesktop;
   final VoidCallback onRunCheckup;
   final VoidCallback? onCopyAiPrompt;
+  final VoidCallback? onCopyYamlPatch;
+  final VoidCallback? onCopyJsScript;
+  final ValueChanged<bool>? onToggleGuardAlert;
+  final ValueChanged<bool>? onToggleGuardAutoClose;
 
   const EnvOverviewTab({
     super.key,
     required this.state,
     required this.auditStats,
+    this.guardSettings = const EnvGuardSettings(),
     this.isDesktop = true,
     required this.onRunCheckup,
     this.onCopyAiPrompt,
+    this.onCopyYamlPatch,
+    this.onCopyJsScript,
+    this.onToggleGuardAlert,
+    this.onToggleGuardAutoClose,
   });
 
   @override
@@ -32,8 +43,11 @@ class EnvOverviewTab extends StatelessWidget {
     if (report == null && !state.running) {
       return _IdleOverview(
         auditStats: auditStats,
+        guardSettings: guardSettings,
         error: state.error,
         onRunCheckup: onRunCheckup,
+        onToggleGuardAlert: onToggleGuardAlert,
+        onToggleGuardAutoClose: onToggleGuardAutoClose,
       );
     }
     return ListView(
@@ -48,6 +62,8 @@ class EnvOverviewTab extends StatelessWidget {
           error: state.error,
           onRunCheckup: onRunCheckup,
           onCopyAiPrompt: onCopyAiPrompt,
+          onCopyYamlPatch: onCopyYamlPatch,
+          onCopyJsScript: onCopyJsScript,
         ),
         if (report != null) ...[
           const SizedBox(height: 16),
@@ -55,6 +71,12 @@ class EnvOverviewTab extends StatelessWidget {
           const SizedBox(height: 16),
           _FindingsSection(findings: report.findings),
         ],
+        const SizedBox(height: 16),
+        _AiGuardSection(
+          settings: guardSettings,
+          onToggleAlert: onToggleGuardAlert,
+          onToggleAutoClose: onToggleGuardAutoClose,
+        ),
       ],
     );
   }
@@ -62,13 +84,19 @@ class EnvOverviewTab extends StatelessWidget {
 
 class _IdleOverview extends StatelessWidget {
   final EnvAuditStats auditStats;
+  final EnvGuardSettings guardSettings;
   final String? error;
   final VoidCallback onRunCheckup;
+  final ValueChanged<bool>? onToggleGuardAlert;
+  final ValueChanged<bool>? onToggleGuardAutoClose;
 
   const _IdleOverview({
     required this.auditStats,
+    required this.guardSettings,
     required this.error,
     required this.onRunCheckup,
+    this.onToggleGuardAlert,
+    this.onToggleGuardAutoClose,
   });
 
   @override
@@ -141,6 +169,12 @@ class _IdleOverview extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 16),
+        _AiGuardSection(
+          settings: guardSettings,
+          onToggleAlert: onToggleGuardAlert,
+          onToggleAutoClose: onToggleGuardAutoClose,
+        ),
+        const SizedBox(height: 16),
         generateSection(
           title: l.envExitMatrix,
           items: [
@@ -161,6 +195,8 @@ class _HeroGradeCard extends StatelessWidget {
   final String? error;
   final VoidCallback onRunCheckup;
   final VoidCallback? onCopyAiPrompt;
+  final VoidCallback? onCopyYamlPatch;
+  final VoidCallback? onCopyJsScript;
 
   const _HeroGradeCard({
     required this.report,
@@ -168,6 +204,8 @@ class _HeroGradeCard extends StatelessWidget {
     required this.error,
     required this.onRunCheckup,
     this.onCopyAiPrompt,
+    this.onCopyYamlPatch,
+    this.onCopyJsScript,
   });
 
   @override
@@ -226,17 +264,35 @@ class _HeroGradeCard extends StatelessWidget {
                 ),
               ],
             ),
-            if (current != null && onCopyAiPrompt != null)
+            if (current != null &&
+                (onCopyAiPrompt != null ||
+                    onCopyYamlPatch != null ||
+                    onCopyJsScript != null))
               Wrap(
                 spacing: 8,
                 runSpacing: 8,
                 children: [
-                  TonalButton(
-                    size: TonalButtonSize.bar,
-                    glyph: AppGlyphs.copy,
-                    label: l.envCopyAiPrompt,
-                    onPressed: onCopyAiPrompt,
-                  ),
+                  if (onCopyAiPrompt != null)
+                    TonalButton(
+                      size: TonalButtonSize.bar,
+                      glyph: AppGlyphs.copy,
+                      label: l.envCopyAiPrompt,
+                      onPressed: onCopyAiPrompt,
+                    ),
+                  if (onCopyYamlPatch != null)
+                    TonalButton(
+                      size: TonalButtonSize.bar,
+                      glyph: AppGlyphs.code,
+                      label: l.envCopyYamlPatch,
+                      onPressed: onCopyYamlPatch,
+                    ),
+                  if (onCopyJsScript != null)
+                    TonalButton(
+                      size: TonalButtonSize.bar,
+                      glyph: AppGlyphs.code,
+                      label: l.envCopyJsScript,
+                      onPressed: onCopyJsScript,
+                    ),
                 ],
               ),
             if (error != null)
@@ -365,6 +421,87 @@ class _ExitMatrixSection extends StatelessWidget {
                 ? l.envProxyEnvClean
                 : report.hostContext.proxyEnvVars.join(', '),
           ),
+        if (report.desktopProbes.anthropicApi.status !=
+            EnvApiEndpointStatus.skipped)
+          DetailRow.stacked(
+            title: l.envAnthropicApi,
+            value: _formatAnthropicApi(l, report.desktopProbes.anthropicApi),
+          ),
+        if (report.desktopProbes.claudeProxy.configured)
+          DetailRow.text(
+            title: l.envClaudeCliProxy,
+            value: _formatClaudeProxy(l, report.desktopProbes.claudeProxy),
+          ),
+        if (report.desktopProbes.wsl.installed)
+          DetailRow.text(
+            title: l.envWslNetwork,
+            value: report.desktopProbes.wsl.mirrored
+                ? l.envWslMirrored
+                : l.envWslNat,
+          ),
+      ],
+    );
+  }
+
+  String _formatAnthropicApi(AppLocalizations l, EnvApiProbeReading api) {
+    if (api.ok) {
+      return [
+        if (api.statusCode > 0) 'HTTP ${api.statusCode}',
+        if (api.cfPop.isNotEmpty) api.cfPop,
+        if (api.delayMs > 0) '${api.delayMs} ms',
+        if (api.via.isNotEmpty) api.via,
+      ].join(' · ');
+    }
+    return [
+      l.envUnavailable,
+      if (api.via.isNotEmpty) api.via,
+      if (api.error.isNotEmpty) api.error,
+    ].join(' · ');
+  }
+
+  String _formatClaudeProxy(AppLocalizations l, EnvClaudeProxyCheck check) {
+    return switch (check.status) {
+      EnvClaudeProxyStatus.listening => l.envClaudeProxyListening(
+        check.endpoint,
+      ),
+      EnvClaudeProxyStatus.unreachable => l.envClaudeProxyUnreachable(
+        check.endpoint,
+      ),
+      EnvClaudeProxyStatus.nonLoopback => check.endpoint,
+      EnvClaudeProxyStatus.none => l.envProxyEnvClean,
+    };
+  }
+}
+
+class _AiGuardSection extends StatelessWidget {
+  final EnvGuardSettings settings;
+  final ValueChanged<bool>? onToggleAlert;
+  final ValueChanged<bool>? onToggleAutoClose;
+
+  const _AiGuardSection({
+    required this.settings,
+    this.onToggleAlert,
+    this.onToggleAutoClose,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.appLocalizations;
+    return generateSection(
+      title: l.envGuardSection,
+      items: [
+        ListItem.toggle(
+          title: Text(l.envGuardAlertTitle),
+          subtitle: Text(l.envGuardAlertDesc),
+          value: settings.alertEnabled,
+          onChanged: onToggleAlert,
+        ),
+        ListItem.toggle(
+          title: Text(l.envGuardAutoCloseTitle),
+          subtitle: Text(l.envGuardAutoCloseDesc),
+          value: settings.autoCloseLeakingAi,
+          onChanged: onToggleAutoClose,
+        ),
       ],
     );
   }

@@ -1910,5 +1910,34 @@
   "envPromptRequirementsHeading": "Hardening requirements",
   "envPromptRequirementsBody": "1. Do NOT break domestic daily work: keep mainland China domains, domestic IPs, corporate/office apps, and WeChat mini-programs direct (on desktop, allow only WeChatAppEx / WeChatAppEx.exe instead of the whole WeChat process).\n2. Prioritize hardening Claude (anthropic.com, claude.ai, claude.com, clau.de, claudeusercontent.com), OpenAI (openai.com, chatgpt.com, oaistatic.com, oaiusercontent.com, sora.com), Gemini/Antigravity (gemini.google.com, aistudio.google.com, generativelanguage.googleapis.com, antigravity.google, cloudcode-pa.googleapis.com), Google Auth (accounts.google.com, oauth2.googleapis.com), and AI feature-flag hosts (statsigapi.net, featuregates.org) onto a single pinned clean exit group (never DIRECT or auto-switching).\n3. Keep desktop GEOIP,CN and LAN rules with no-resolve, ensure MATCH does not point to DIRECT, replace domestic h3:// DoH3 with TCP https:// DoH, keep IPv6 disabled, block outbound QUIC (UDP 443), and remind me to clear shell proxy env vars if TUN is enabled.\n4. Output minimal, ready-to-paste Clash/Mihomo YAML snippets with clear comments, and never invent subscription URLs or credentials.",
   "quicBlockedLabel": "QUIC blocked",
-  "quicAgingNote": "Blocked immediately; timer is UDP idle cleanup"
+  "quicAgingNote": "Blocked immediately; timer is UDP idle cleanup",
+  "envCopyYamlPatch": "Copy YAML patch",
+  "envCopyJsScript": "Copy JS script",
+  "envAnthropicApi": "Anthropic API",
+  "envClaudeCliProxy": "Claude CLI proxy",
+  "envWslNetwork": "WSL 2 network",
+  "envWslMirrored": "Mirrored",
+  "envWslNat": "NAT (not mirrored)",
+  "envClaudeProxyListening": "Listening · {endpoint}",
+  "envClaudeProxyUnreachable": "Not listening · {endpoint}",
+  "envGuardSection": "AI Leak Guard",
+  "envGuardAlertTitle": "Real-time AI leak alerts",
+  "envGuardAlertDesc": "Notify only when Claude, OpenAI, Gemini, or AI flag hosts leak direct or drift exits. Domestic apps are never affected.",
+  "envGuardAutoCloseTitle": "Auto-close direct-leaking AI connections",
+  "envGuardAutoCloseDesc": "Immediately close only active AI connections routed DIRECT; domestic work and other traffic stay untouched.",
+  "envGuardDirectBanner": "AI direct leak detected: {host}",
+  "envGuardClosedBanner": "Closed direct-leaking AI connection: {host}",
+  "envGuardDriftBanner": "{family} exit drifted on {host}",
+  "@envGuardDriftBanner": {
+    "placeholders": {
+      "family": {},
+      "host": {}
+    }
+  },
+  "envFindingAnthropicApiTitle": "api.anthropic.com is unreachable",
+  "envFindingAnthropicApiDesc": "Claude Code requires HTTPS access to api.anthropic.com ({detail}). Check TUN, proxy rules, or your dedicated listener port.",
+  "envFindingClaudeProxyPortTitle": "Claude settings proxy port is not listening",
+  "envFindingClaudeProxyPortDesc": "~/.claude/settings.json points to {detail}, which refused connections. If a script defines this listener on a URL subscription, enable \"Trust this subscription\" in profile settings (required since v0.9.7), or clear stale proxy keys to use TUN.",
+  "envFindingWslMirroredTitle": "Windows WSL 2 is not using mirrored networking",
+  "envFindingWslMirroredDesc": "WSL 2 in NAT mode can bypass host TUN or drop packets for AI CLIs inside WSL. Adding networkingMode=mirrored under [wsl2] in %USERPROFILE%\\.wslconfig improves TUN routing without affecting domestic apps."
 }
